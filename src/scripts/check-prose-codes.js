@@ -39,7 +39,6 @@ const ROMAN = /^(?=[MDCLXVI])M*(C[MD]|D?C{0,3})(X[CL]|L?X{0,3})(I[XV]|V?I{0,3})$
 
 // Each adjacency hit that is not a code, keyed `<entity>.<field-path>:<token>`.
 const ALLOWED = {
-  'quest:quest_wis_06.hint:WIS': '"at VS to choose: accept (WIS Insight DC 14)" — VS is Visby Underground; WIS is the ability',
   'node:SPB.text:WORK': '"HONEST WORK IN THE EAST" — THE is a live node (Thessaloniki); WORK is a stencilled word',
   'node:SPB.text:EAST': '"HONEST WORK IN THE EAST" — THE is a live node (Thessaloniki); EAST is a stencilled word',
 };
