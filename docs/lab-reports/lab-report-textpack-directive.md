@@ -139,6 +139,16 @@ because a rev is a hash of content. Four edit packs were merged into one file,
 | `ada02` (5) | *Ramayana*, Uttara Kanda: Sita returns to the earth | 21 | Title cut at 30 chars restored ("…Isn't for the Court"). The ordeal is staged as a second judicial review; Maryam's study now has a **bare packed-earth floor** (act 3), which Sweelinck's untouched line in act 5 pays off: "The earth was her choice of court." |
 | ADA titles (9) | *Ramayana* episodes the titles name | 9 | Cut titles completed from the episode: the crow's eye and the grass-blade arrow that **could not be recalled**; Bharata's speech to the sandals, **someone who could not answer**; the sage's wish-cow feeding the **army** |
 
+### IV-C. Third pass — the Birka originals, applied by the agent (2026-12-02)
+
+With the server up, these two arcs ran the full loop in-session: pull, edit, dry run, apply,
+read back. Both are original Birka arcs; their stylisation is the point and was kept.
+
+| Arc | Fields | What the pass did |
+|---|---:|---|
+| `quest_inn` (6) | 8 | Three `desc`s narrated the outcome before the player acted ("You came back in the morning."): rewritten as offers. Typo "The Innmother Hall" fixed. A brass key on its own nail, planted in `_06`'s `desc`, closes the arc and returns to `_01`'s room ("the second bed still works"). Quests 02–04, all vignettes and the "kindness meter moves" feedback untouched |
+| `quest_cat` (6) | 8 | Gangster-film parody, patter kept. Bare quota `desc`s became scenes; Jimmy's fishbone toothpick opens (`_01`) and closes (`_06`) the arc. `_04`'s "THREE more past the fish market" plant already paid off in `_06`. **Open:** `_06` is titled "Tommy:" while its NPC is `jimmy`; left as written, question to the user |
+
 ## V. Considerations
 
 1. **Text is interface.** The field table is written per moment of play, not per quest. A
@@ -815,6 +825,131 @@ the text reads without changing what the game does. The remaining arcs are §TEX
 > *Original:* The Serpent Noose — The Vulnerability Classificati
 >
 > *Revised:* The Serpent Noose — The Vulnerability Classification
+
+## Appendix C — third pass, original and revised
+
+
+### `quest_inn_01`
+
+**`desc`**
+
+> *Original:* The room is at the end of the hall. The second bed is the one that works. Sleep happens — not comfortably, not badly. You came back in the morning.
+>
+> *Revised:* The Innmother hands you the key to the room at the end of the hall, the one guests do not ask for twice. The second bed is the one that works. She does not say whether anyone has come down from it in the morning.
+
+**`passText`**
+
+> *Original:* You slept in the bad room and came back in the morning. No one does that.
+>
+> *Revised:* You slept in the bad room and came down in the morning. She looks up from the ledger as if checking a sum. No one does that.
+
+**`failText`**
+
+> *Original:* The room at the end of the hall is still waiting. You have not slept at The Innmother Hall yet.
+>
+> *Revised:* The room at the end of the hall is still waiting, its key on the nail. You have not slept at The Innmother's Hall yet.
+
+
+### `quest_inn_05`
+
+**`desc`**
+
+> *Original:* You left the hall. You came back. She notes this.
+>
+> *Revised:* The Innmother watches the door the way some people watch weather. Guests leave through it. She stopped expecting the other half a long time ago.
+
+**`passText`**
+
+> *Original:* You came back. No one has come back before you. She notes this.
+>
+> *Revised:* You came back. No one has come back before you. She notes this in the ledger, in ink.
+
+
+### `quest_inn_06`
+
+**`desc`**
+
+> *Original:* The Kindness Meter has reached its threshold. She gives you the key. Sleep is free here for the remainder of the run.
+>
+> *Revised:* A brass key hangs behind the desk on a nail of its own. It is not for rent. The Innmother has never said what it is for, and nobody has stayed long enough to ask twice.
+
+**`passText`**
+
+> *Original:* She gives you the key. Sleep is free here for the remainder of the run.
+>
+> *Revised:* She takes the brass key off its nail and puts it in your hand without a word. Sleep is free here for the remainder of the run. The room at the end of the hall is yours, and the second bed still works.
+
+**`failText`**
+
+> *Original:* The Kindness Meter has not yet reached its threshold. The key is still behind the desk.
+>
+> *Revised:* The brass key is still on its nail behind the desk.
+
+
+### `quest_cat_01`
+
+**`desc`**
+
+> *Original:* Jimmy Two-Tails wants the Cat Quarter settled. Clear the riff-raff — 5 strays and 3 fluffies.
+>
+> *Revised:* Jimmy Two-Tails picks his teeth with a fishbone on an upturned crate and tells you the Cat Quarter is getting noisy. Noisy is bad for business. "Five strays, three fluffies. Settle 'em, kid, and then we talk."
+
+
+### `quest_cat_02`
+
+**`desc`**
+
+> *Original:* Three Beefy Toms are running muscle for a rival outfit. Take them down and collect the proof.
+>
+> *Revised:* Three Beefy Toms have been leaning on the fishmongers, and Jimmy does not like the cut of their collars. "Muscle for somebody else's outfit. Take 'em down. Bring me the claws, so I know."
+
+
+### `quest_cat_03`
+
+**`desc`**
+
+> *Original:* A Capo and a Boss Lady are circling each other. Kill them SEPARATE — let them merge and you're dealing with a Taz Devil.
+>
+> *Revised:* Sandy talks fast and keeps one eye on the rooftops. "A Capo and a Boss Lady, circling each other like they're picking a song. Kill 'em SEPARATE. Let 'em merge and you got a Taz Devil, and nobody wants a Taz Devil."
+
+
+### `quest_cat_04`
+
+**`desc`**
+
+> *Original:* Two Honchos merged. A Taz Devil — Furball Tornado — is loose in the Cat Quarter. Take it down.
+>
+> *Revised:* Somebody let them merge. A Taz Devil — Furball Tornado — is spinning through the Cat Quarter, and the washing lines are going with it.
+
+
+### `quest_cat_05`
+
+**`desc`**
+
+> *Original:* The Fat Merchant Cats are using Corrupted Cats as enforcers. Sandy wants Don Fluffissimo gone.
+>
+> *Revised:* The Fat Merchant Cats smell of sardine oil and good brandy, and lately they have hired Corrupted Cats as enforcers: void-touched, working for coin. Sandy wants Don Fluffissimo gone from her neighborhood.
+
+**`passText`**
+
+> *Original:* The merchants used Corrupted Cats as enforcers. Void-touched kitties doing dirty work for coin. Sandy does not like it in her neighborhood. Don Fluffissimo is down.
+>
+> *Revised:* Don Fluffissimo goes down in a cloud of expensive fur. Void-touched kitties doing dirty work for coin — Sandy does not like it in her neighborhood, and now there is less of it.
+
+
+### `quest_cat_06`
+
+**`desc`**
+
+> *Original:* Three Taz Devils merged at the fish market. The Cat-King has awoken. You're the hero. You go.
+>
+> *Revised:* Three Taz Devils merged at the fish market, just like Jimmy said they would. The Cat-King has woken, and the gulls have left town. "You're the hero," Jimmy says. "You go."
+
+**`passText`**
+
+> *Original:* You did good. Real good. You are honorary Ally Cat now. Do not tell nobody. It is not a thing they advertise.
+>
+> *Revised:* Jimmy flicks the fishbone away. "You did good. Real good. You are honorary Ally Cat now. Do not tell nobody. It is not a thing they advertise."
 
 ---
 

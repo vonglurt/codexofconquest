@@ -11855,13 +11855,13 @@ const QUEST_DB = { // → doc: quest.md §Quest Format
   },
   // — Inn (INN) —
   quest_inn_01: { id:'quest_inn_01', type:'side', schema:'UQF-1.0', gate:{}, bits:[], completion:{ flagsPath:['sleptAtNodes.INN'] }, title:'The First Night',
-    desc:'The room is at the end of the hall. The second bed is the one that works. Sleep happens — not comfortably, not badly. You came back in the morning.',
+    desc:"The Innmother hands you the key to the room at the end of the hall, the one guests do not ask for twice. The second bed is the one that works. She does not say whether anyone has come down from it in the morning.",
     hint:'Sleep at The Innmother\'s Hall.',
     activateNode:'INN', 
     onComplete:[ { kind:'_legacy_fn', fn:() => _innKindness(1) } ],
     disposition:'"You slept in the bad room and came back in the morning. No one does that." — The Innmother\'s Hall',
-    passText:"You slept in the bad room and came back in the morning. No one does that.",
-    failText:"The room at the end of the hall is still waiting. You have not slept at The Innmother Hall yet.",
+    passText:"You slept in the bad room and came down in the morning. She looks up from the ledger as if checking a sum. No one does that.",
+    failText:"The room at the end of the hall is still waiting, its key on the nail. You have not slept at The Innmother's Hall yet.",
     npc:"the_innmother",
   },
   quest_inn_02: { id:'quest_inn_02', schema:'UQF-1.0', type:'skill_check', title:'The Unrequested Thing',
@@ -11901,22 +11901,22 @@ const QUEST_DB = { // → doc: quest.md §Quest Format
     npc:"the_innmother",
   },
   quest_inn_05: { id:'quest_inn_05', type:'side', schema:'UQF-1.0', gate:{ sleptAt:['INN'] }, bits:[], completion:{flagsPath:['departedNodes.INN'],atNode:'INN'}, title:'The Return',
-    desc:'You left the hall. You came back. She notes this.',
+    desc:"The Innmother watches the door the way some people watch weather. Guests leave through it. She stopped expecting the other half a long time ago.",
     hint:'Leave The Innmother\'s Hall and return.',
     activateNode:'INN', 
     onComplete:[ { kind:'_legacy_fn', fn:() => _innKindness(1) } ],
     disposition:'"You came back. No one has come back before you." — The Innmother\'s Hall',
-    passText:"You came back. No one has come back before you. She notes this.",
+    passText:"You came back. No one has come back before you. She notes this in the ledger, in ink.",
     failText:"You have not yet left the hall and returned. She is waiting to note it.",
     npc:"the_innmother",
   },
   quest_inn_06: { id:'quest_inn_06', type:'side', schema:'UQF-1.0', gate:{countMin:[{path:'innmotherKindness',min:5}]}, bits:[], completion:{ flags:['freeBookingUnlocked'] }, title:'The Free Booking',
-    desc:'The Kindness Meter has reached its threshold. She gives you the key. Sleep is free here for the remainder of the run.',
+    desc:"A brass key hangs behind the desk on a nail of its own. It is not for rent. The Innmother has never said what it is for, and nobody has stayed long enough to ask twice.",
     hint:'Reach Kindness ≥ 5 through genuine acts at the Inn and the Crown domains.',
     activateNode:'INN',
     disposition:'"Sleep is free. The meals are still what they are." — The Innmother\'s Hall',
-    passText:"She gives you the key. Sleep is free here for the remainder of the run.",
-    failText:"The Kindness Meter has not yet reached its threshold. The key is still behind the desk.",
+    passText:"She takes the brass key off its nail and puts it in your hand without a word. Sleep is free here for the remainder of the run. The room at the end of the hall is yours, and the second bed still works.",
+    failText:"The brass key is still on its nail behind the desk.",
     npc:"the_innmother",
   },
 
@@ -13660,7 +13660,7 @@ const QUEST_DB = { // → doc: quest.md §Quest Format
   // ── Layer 44 — Ally Cat Arc quests ──
   quest_cat_01: { id:'quest_cat_01', type:'side', schema:'UQF-1.0', gate:{}, bits:[], completion:{ countMin:[{ path:'catKills.stray_alley_cat', min:5 },{ path:'catKills.fluffy_cat', min:3 }] }, title:'Jimmy: The New Scratch',
     onComplete:[ { kind:'reward', gold:200 }, { kind:'narrative', msg:'💰 +200gp from Jimmy. The Cat Quarter breathes easier.' } ], // §ARCH-01 W7c
-    desc:"Jimmy Two-Tails wants the Cat Quarter settled. Clear the riff-raff — 5 strays and 3 fluffies.",
+    desc:"Jimmy Two-Tails picks his teeth with a fishbone on an upturned crate and tells you the Cat Quarter is getting noisy. Noisy is bad for business. \"Five strays, three fluffies. Settle 'em, kid, and then we talk.\"",
     hint:'Fight in the Cat Quarter until the quota is filled.',
     killGoals:[{key:'stray_alley_cat',need:5,label:'Stray'},{key:'fluffy_cat',need:3,label:'Fluffy'}],
     activateNode:'CDG', // §VM-01-G3 — the Layer-44 storyRender stanzas are retired; the chain sequencing lives in the gates below (the appended duplicate activateNode fields had made the whole chain activate at once)
@@ -13673,7 +13673,7 @@ const QUEST_DB = { // → doc: quest.md §Quest Format
   },
   quest_cat_02: { id:'quest_cat_02', type:'side', schema:'UQF-1.0', gate:{ questsDone:['quest_cat_01'] }, bits:[], completion:{ countMin:[{ path:'catKills.beefy_tom', min:3 }], itemsAll:[{ name:'Cracked Claw', min:3 }] }, title:'Jimmy: Beefy Business',
     onComplete:[ { kind:'reward', gold:350 }, { kind:'narrative', msg:'💰 +350gp from Jimmy. Sandy Scratchpad Mewlino has joined the Cat Quarter.' } ], // §ARCH-01 W7c
-    desc:"Three Beefy Toms are running muscle for a rival outfit. Take them down and collect the proof.",
+    desc:"Three Beefy Toms have been leaning on the fishmongers, and Jimmy does not like the cut of their collars. \"Muscle for somebody else's outfit. Take 'em down. Bring me the claws, so I know.\"",
     hint:'Kill 3 Beefy Toms and collect their Cracked Claws.',
     killGoals:[{key:'beefy_tom',need:3,label:'Beefy Tom'}],
     activateNode:'CDG',
@@ -13687,7 +13687,7 @@ const QUEST_DB = { // → doc: quest.md §Quest Format
   quest_cat_03: { id:'quest_cat_03', type:'side', schema:'UQF-1.0', gate:{ questsDone:['quest_cat_02'] }, bits:[], completion:{ countMin:[{ path:'catKills.honcho_cat_m', min:1 },{ path:'catKills.honcho_cat_f', min:1 }] }, title:'Sandy: Honcho Problems',
     onComplete:[ { kind:'reward', gold:500 }, { kind:'narrative', msg:'💰 +500gp + Rhinestone Collar trophy.' } ], // §ARCH-01 W7c
     itemChain:[{action:'grant',name:'Rhinestone Collar',icon:'💎',type:'trophy',sell:0,silent:true}], // §EDITOR-01-D-FU(b) b2a
-    desc:"A Capo and a Boss Lady are circling each other. Kill them SEPARATE — let them merge and you\'re dealing with a Taz Devil.",
+    desc:"Sandy talks fast and keeps one eye on the rooftops. \"A Capo and a Boss Lady, circling each other like they're picking a song. Kill 'em SEPARATE. Let 'em merge and you got a Taz Devil, and nobody wants a Taz Devil.\"",
     hint:'Kill 1 Honcho Cat (Capo) and 1 Boss Lady Honcho.',
     killGoals:[{key:'honcho_cat_m',need:1,label:'Honcho Capo'},{key:'honcho_cat_f',need:1,label:'Boss Lady'}],
     activateNode:'CDG',
@@ -13701,7 +13701,7 @@ const QUEST_DB = { // → doc: quest.md §Quest Format
   quest_cat_04: { id:'quest_cat_04', type:'side', schema:'UQF-1.0', gate:{ questsDone:['quest_cat_03'] }, bits:[], completion:{ battles:['CQ_TAZ'] }, title:'Jimmy: When the Tornado Comes',
     onComplete:[ { kind:'reward', gold:750 }, { kind:'narrative', msg:'💰 +750gp + Furball Crown trophy. Tommy No-Ears has seen enough.' } ], // §ARCH-01 W7c
     itemChain:[{action:'grant',name:'Furball Crown',icon:'🌀',type:'trophy',sell:0,silent:true}], // §EDITOR-01-D-FU(b) b2a
-    desc:"Two Honchos merged. A Taz Devil — Furball Tornado — is loose in the Cat Quarter. Take it down.",
+    desc:"Somebody let them merge. A Taz Devil — Furball Tornado — is spinning through the Cat Quarter, and the washing lines are going with it.",
     hint:'Defeat the Taz Devil at the Cat Quarter.',
     activateNode:'CDG', onActivate:null,
     waypointNode:'CDG', reward:750,
@@ -13713,26 +13713,26 @@ const QUEST_DB = { // → doc: quest.md §Quest Format
   quest_cat_05: { id:'quest_cat_05', type:'side', schema:'UQF-1.0', gate:{ questsDone:['quest_cat_02'] }, bits:[], completion:{ countMin:[{ path:'catKills.fat_merchant_cat', min:4 }], battles:['CQ_BOSS'] }, title:"Sandy: Fat Cats Don't Tip",
     onComplete:[ { kind:'reward', gold:900 }, { kind:'narrative', msg:"💰 +900gp + The Don's Signet Ring. Kenickie's Black Market is open." } ], // §ARCH-01 W7c
     itemChain:[{action:'grant',name:"The Don's Signet Ring",icon:'💍',type:'trophy',sell:35,silent:true}], // §EDITOR-01-D-FU(b) b2a
-    desc:"The Fat Merchant Cats are using Corrupted Cats as enforcers. Sandy wants Don Fluffissimo gone.",
+    desc:"The Fat Merchant Cats smell of sardine oil and good brandy, and lately they have hired Corrupted Cats as enforcers: void-touched, working for coin. Sandy wants Don Fluffissimo gone from her neighborhood.",
     hint:'Kill 4 Fat Merchant Cats and defeat Don Fluffissimo.',
     killGoals:[{key:'fat_merchant_cat',need:4,label:'Merchant Cat'}],
     activateNode:'CDG', onActivate:null, // cat_03's onActivate speaks for the 03/05/void trio
     waypointNode:'CDG', reward:900,
     disposition:'"The merchants have been using Corrupted Cats as enforcers. Void-touched kitties doing dirty work for coin. I don\'t like it in my neighborhood." — Sandy Scratchpad Mewlino',
-    passText:"The merchants used Corrupted Cats as enforcers. Void-touched kitties doing dirty work for coin. Sandy does not like it in her neighborhood. Don Fluffissimo is down.",
+    passText:"Don Fluffissimo goes down in a cloud of expensive fur. Void-touched kitties doing dirty work for coin — Sandy does not like it in her neighborhood, and now there is less of it.",
     failText:"Don Fluffissimo and the Fat Merchant Cats still run the corrupted enforcer ring. Kill all four merchants and the Don.",
     npc:"sandy_cat",
   },
   quest_cat_06: { id:'quest_cat_06', type:'side', schema:'UQF-1.0', gate:{ questsDone:['quest_cat_04','quest_cat_05'] }, bits:[], completion:{ flags:['catKingDefeated'] }, title:'Tommy: The Cat-King Cometh',
     onComplete:[ { kind:'reward', gold:1500 }, { kind:'narrative', msg:"💰 +1500gp + Cat-King's Claw Fragment. You are honorary Ally Cat." } ], // §ARCH-01 W7c
     itemChain:[{action:'grant',name:"Cat-King's Claw Fragment",icon:'👑',type:'trophy',sell:50,silent:true}], // §EDITOR-01-D-FU(b) b2a
-    desc:"Three Taz Devils merged at the fish market. The Cat-King has awoken. You\'re the hero. You go.",
+    desc:"Three Taz Devils merged at the fish market, just like Jimmy said they would. The Cat-King has woken, and the gulls have left town. \"You're the hero,\" Jimmy says. \"You go.\"",
     hint:'Defeat The Cat-King at the Cat Quarter.',
     activateNode:'CDG',
     onActivate:{ msg:'Tommy No-Ears DeVito is pacing at the alley entrance, fur standing on end.\n\n"Three Taz Devils merged at the fish market. THREE. It\'s a KING. I\'m not going anywhere near that. You\'re the hero. You go."', delayMs:600 },
     waypointNode:'CDG', reward:1500,
     disposition:'"Listen. I want you to know something. You did good. Real good. You\'re like... honorary Ally Cat now. Don\'t tell nobody. It ain\'t a thing we advertise." — Jimmy Two-Tails',
-    passText:"You did good. Real good. You are honorary Ally Cat now. Do not tell nobody. It is not a thing they advertise.",
+    passText:"Jimmy flicks the fishbone away. \"You did good. Real good. You are honorary Ally Cat now. Do not tell nobody. It is not a thing they advertise.\"",
     failText:"The Cat-King merged from three Taz Devils is still loose at the Cat Quarter. You are the hero. You go.",
     npc:"jimmy",
   },
