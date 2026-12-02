@@ -189,6 +189,47 @@ named elsewhere, no flag of theirs read outside the family, nothing downstream; 
 deleted through `./bin/api del` (`2a66188f`). Quests 2,853 → 2,788, arcs 670 → 657,
 shared-`passText` groups 13 → 0.
 
+### IV-F. Sixth pass — the fuller Odyssey (2026-12-02)
+
+`zth_08`–`zth_11` are the twins kept by §TEXT-03. A defect scan over all 20 quests found
+**none** of the stub patterns (no DC in prose, no "the Fighter", no phantom fight, no meta
+"Act" reference). What they lacked was a `hint` on every quest. The pass added 20 hints and
+changed nothing else; decision D14 below explains why the long `desc`s were not trimmed.
+
+| Arc | Source | Fields |
+|---|---|---:|
+| `zth_08` (5) | *Odyssey* V–VII, Ogygia: the tally board against a goddess | 5 hints |
+| `zth_09` (5) | *Odyssey* XII, the mast binding | 5 hints |
+| `zth_10` (5) | *Odyssey* XIII–XIX, the beggar's wallet | 5 hints |
+| `zth_11` (5) | *Odyssey* XXIII–XXIV, the bed that could not be moved | 5 hints |
+
+**Example — a STR hint read from its outcome, not its setup.** `zth_08_act4`'s `desc` has the
+ferryman demanding proof the board is genuine, which reads like a talking check, but the
+quest is `STR DC 14`, and its `passText` resolves it physically: *"You take the pole from him
+and hold the raft steady until he steps back."* The hint follows the data:
+
+> `Hold the ferry steady and make the crossing on your own terms (STR · Athletics, DC 14).`
+
+The same reading gave the other three fourth acts their hints: hold the bridge, get the
+wallet out, stand between the men and the bow rack.
+
+### IV-G. Running totals (2026-12-02)
+
+Every number below is recomputed from `play.html`, not carried forward by hand; a first
+draft that added deltas by hand was wrong on four rows.
+
+| Measure | Start of day | Now |
+|---|---:|---:|
+| Arcs through the pass | 0 | 21 (+10 ADA titles) |
+| Fields written by textpack | 0 | 217 (sum of the apply receipts) |
+| Quests | 2,853 | 2,788 (65 twins retired) |
+| Arcs (textpack rule) | 2,703 (old rule) | 657 |
+| Quests with DC in `desc` | 267 | 180 (41 by rewrite, 46 retired with the twins) |
+| Quests calling the player "the Fighter" | 221 | 214 |
+| `desc`s promising a fight no data runs | 16 | 12 (2 rewritten, 2 retired with the twins) |
+| Twin arc pairs sharing text | 13 | 0 |
+| `check:walk` gates | 45 | 46 (`check:textpack`) |
+
 ## V. Considerations
 
 1. **Text is interface.** The field table is written per moment of play, not per quest. A
@@ -217,6 +258,29 @@ shared-`passText` groups 13 → 0.
 | §TEXT-01 | the pass itself, one arc per increment; census: 267 quests in 70 arcs with DC in `desc`, 221 "the Fighter", ADA-03…48 seed stubs | P3 |
 | §TEXT-02 | 16 `desc`s promise a fight on failure that no data runs | P3 |
 | §TEXT-03 | 13 arcs told twice (`ath`, `flr`, `zth` 08–12 vs `_08`–`_12`) | P3 |
+
+## VI-B. Decision log
+
+Every decision the pass has needed, in the order it was made. **Who** is the user, the
+agent under the directive, or the data (when the game's own fields settled it).
+
+| # | Decision | Who | Evidence | Example |
+|---|---|---|---|---|
+| D1 | A field's token is a content hash, not an issued nonce | agent | needs no server store, survives restarts, identical on every host; lets packs be pulled offline (D15) | `--- desc @7c4c382d` |
+| D2 | Apply is all-or-nothing | agent | a half-applied arc is worse than none; one stale block refuses the pack | re-sending a spent pack: `✗ stale … changed since the pull` |
+| D3 | An arc is the id less its step, in four shapes | agent | the old `_N` rule gave 2,703 groups over 2,853 quests | `ada02_act1` → `ada02`, `ath_c1a1` → `ath_c1` |
+| D4 | `hint` stays plain; drama lives in `desc` and `passText` | agent | a stuck player reads `hint` for mechanics | `(WIS · Insight, DC 12)` |
+| D5 | Parody arcs are treated as written as intended; likeness, never transcription | user | most arcs retell one of 54 public-domain books | `ada02`: the ordeal as a judicial review; the earth floor pays off "The earth was her choice of court." |
+| D6 | Missing or cut text gets a reasonable continuation of the story as written | user | 10 ADA titles cut at 30 characters | "The Arrow That Could Not Be Re" → "…Recalled" |
+| D7 | Mechanics move from `desc` to `hint`, stat and DC read from the `skill_check` bit | agent | 267 quests carried "Insight DC 12" in prose | `zth03_act1` `desc` ends on the image; its hint carries `(INT · History, DC 11)` |
+| D8 | Text may not promise what the data does not run | agent | 16 `desc`s named a fight no `onFail` holds | `zth02_act4`: "Combat 2× AC 13 HP 22" → "Neither of them gets a hand on it." |
+| D9 | No text may close a road | directive (free movement) | `mq_3` `failText` | "The crossing is closed…" → "Draketide's ship is somewhere else tonight, and the beach is only a beach." |
+| D10 | "Reviewed, no change" is a valid outcome | agent | `quest_wane` already met every principle | 0 fields written; the review note is the record |
+| D11 | Who speaks is read from the quest's own data | user + data | `quest_cat_06`: `onActivate` is Tommy, `disposition` is Jimmy | Tommy: "You're the hero. You go." Jimmy: "honorary Ally Cat" |
+| D12 | A reversal that is not deliberate is fixed | user | `quest_wane_02` "You give her the mark back" | → "She gives you the mark, and then does not seem to know what to do with her empty hand." |
+| D13 | Of twin arcs, keep the gated family; census before deleting | user | 52/65 gated vs 0/65; 0 outside ids, flags or downstream | 65 quests deleted, shared-`passText` groups 13 → 0 |
+| D14 | The five-sentence `desc` cap yields to D5 in full-prose arcs | agent | `zth_08`–`11` average 527 chars of working story; trimming cuts story, not padding | 20 hints added, 0 `desc`s touched |
+| D15 | Packs may be pulled offline; applies always go through the server | agent | revs are content hashes (D1), so `emitPack` over `play.html` matches the server | `batch-2026-12-02.txt`: 54 changes planned offline, applied by the user |
 
 ## VII. Conclusion
 
@@ -1693,6 +1757,31 @@ the text reads without changing what the game does. The remaining arcs are §TEX
 > *Original:* *(absent)*
 >
 > *Revised:* Understand what Sweelinck means by "while they were in the house" (WIS · Insight, DC 11).
+
+## Appendix F — sixth pass, hints added
+
+| Quest | Hint |
+|---|---|
+| `zth_08_act1` | Recognize what the tally board is (INT · History, DC 12). |
+| `zth_08_act2` | Help the scribe see why the two records of the same seven years travel together (WIS · Insight, DC 12). |
+| `zth_08_act3` | Ask Nausicaa for the hour on the beach in a way she can answer (CHA · Persuasion, DC 13). |
+| `zth_08_act4` | Hold the ferry steady and make the crossing on your own terms (STR · Athletics, DC 14). |
+| `zth_08_act5` | Account to Sweelinck for every piece of the chain, gaps included (CHA, DC 12). |
+| `zth_09_act1` | Ask the widow for the tablets the way she is waiting to be asked (WIS · Insight, DC 12). |
+| `zth_09_act2` | Win the old sailor's corroboration (CHA · Persuasion, DC 12). |
+| `zth_09_act3` | Answer the logician's paradox without taking the tablets from his hands (CHA · Persuasion, DC 13). |
+| `zth_09_act4` | Hold the bridge against the grieving men (STR · Athletics, DC 14). |
+| `zth_09_act5` | Account to Sweelinck for the tablets and their provenance (CHA, DC 12). |
+| `zth_10_act1` | Let Eumaeus explain why he kept the wallet before he gives it up (WIS · Insight, DC 12). |
+| `zth_10_act2` | Answer Euryclea's question about whether the archive will record that she knew (CHA · Persuasion, DC 12). |
+| `zth_10_act3` | Show Medon why all three cover stories are the record (INT · Investigation, DC 13). |
+| `zth_10_act4` | Get the wallet out of Eupeithes's house intact (STR · Athletics, DC 14). |
+| `zth_10_act5` | Lay the wallet, the statement and the three versions before Sweelinck (CHA, DC 12). |
+| `zth_11_act1` | Recognize the recognition exchange on the water-damaged tablet (INT · History, DC 12). |
+| `zth_11_act2` | Earn Penelope's inside account of the test (CHA · Persuasion, DC 13). |
+| `zth_11_act3` | Hear Laertes past the trees to the hour he wept (WIS · Insight, DC 12). |
+| `zth_11_act4` | Stand between the bow-maker's son and the bow rack (STR · Athletics, DC 14). |
+| `zth_11_act5` | Lay the three recognitions before Sweelinck (CHA, DC 12). |
 
 ---
 
