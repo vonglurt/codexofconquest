@@ -41,6 +41,10 @@
 ---
 ## §BACKLOG — Open Items (Phase 3)
 
+### §TEXT-01 — mission-text pass: every arc rewritten against `docs/story/directive.md` through the textpack (NEW 2026-12-02, user directive, 🟢 one arc per increment)
+
+- [ ] **§TEXT-01 — 670 arcs, one at a time: pull, review note, edit, dry run, apply, verify.** Method: [`docs/story/directive.md`](../story/directive.md). Exchange: [`docs/api/textpack.md`](../api/textpack.md). Record: [`lab-report-textpack-directive.md`](../lab-reports/lab-report-textpack-directive.md) §IV, one row per arc with fields written and the review note. **Done:** `quest_kg` (11 quests, 33 fields, 2026-12-02). **Next:** the main line `mq`, then the six-quest Birka arcs (`quest_inn`, `quest_cat`, `quest_tour`, `quest_glut`, `quest_wane`, `quest_whisper`). Ids, nodes, NPCs, items, flags, numbers and `hint` mechanics stay fixed; only wording moves.
+
 ### §DX-02ml — five Warrant's Board hosts have 12 or fewer postable bounties within 10 legs, where 34 of 39 have 29 or more (NEW 2026-10-07 during §DX-02it, 🟠 author near work, or accept the five)
 
 - [ ] **§DX-02ml — `TVR` 1 · `DNF` 8 · `RUH` 10 · `SSJ` 11 · `TLL` 12 postable bounties within 10 legs, on a fresh game at standing 0.** 🟠 §DX-02it's census (`dx02it-board-near-census.test.js`, which logs these numbers on every run) found that the board is local everywhere except at these five: the median host has **109** within 10 legs. §DX-02ei's reserved seat makes each board exactly as local as its pool, so at `TVR` the near seat has one quest to offer, and at `RUH` one place. **The call:** (a) author short-range work near each of the five (content, with story from the adjacent rows → `docs/story/` + `docs/world/` → `vendor/1367-sources/`); (b) open gates on existing near quests if some are gated only by accident; (c) accept the five and say why in the board lab report. **Measure (b) first:** it is the cheap one, and a gated near quest is already authored. **Verify:** re-run the census test and read its log line; the floor assertion stays at ≥1.
