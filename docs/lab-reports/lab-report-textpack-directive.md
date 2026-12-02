@@ -220,13 +220,13 @@ draft that added deltas by hand was wrong on four rows.
 
 | Measure | Start of day | Now |
 |---|---:|---:|
-| Arcs through the pass | 0 | 37 (+10 ADA titles) |
-| Fields written by textpack | 0 | 335 (sum of the apply receipts) |
+| Arcs through the pass | 0 | 44 (+10 ADA titles) |
+| Fields written by textpack | 0 | 420 (sum of the apply receipts) |
 | Quests | 2,853 | 2,723 (130 twins retired: §TEXT-03 65, §TEXT-05 65) |
 | Arcs (textpack rule) | 2,703 (old rule) | 644 |
-| Quests with DC in `desc` | 267 | 93 (69 by rewrite, 105 retired with the twins), in 29 arcs |
-| Quests calling the player "the Fighter" | 221 | 202 |
-| `desc`s promising a fight no data runs | 16 | 7 (5 rewritten, 4 retired with the twins) |
+| Quests with DC in `desc` | 267 | 58 (104 by rewrite, 105 retired with the twins), in 22 arcs |
+| Quests calling the player "the Fighter" | 221 | 193 |
+| `desc`s promising a fight no data runs | 16 | 6 (6 rewritten, 4 retired with the twins) |
 | Twin arc pairs sharing text | 13 | 0 |
 | Reworded twin arc pairs (§TEXT-05) | 13 | 0 (user deleted the 65 plain quests, `b7a73de9`) |
 | Prefixed skill names | 4 | 0 |
@@ -386,6 +386,58 @@ The hook (P1) moves to the front: fifty years under a floor is a question. The r
 word picture (P3), and the `passText` already pays it off ("The seal is cold from the floor").
 All the appendix entries are in Appendix I.
 
+### IV-K. Tenth pass — Tasso, *Jerusalem Delivered* (2026-12-02)
+
+`jrs01`–`jrs07` retell seven episodes of Tasso's crusade epic as the token cycle. The text names
+its source plainly (Clorinda, Tancred, Erminia, Armida, Ismen, Olindo and Sophronia, Godfrey),
+so no question to the user was needed. 35 quests, all with the DC in `desc`, none with a hint;
+one pack, 85 fields written.
+
+| Arc | Episode (Tasso) | Shape (P4) | Antagonist (P6) | Bookend (P8) |
+|---|---|---|---|---|
+| `jrs01` | Arsetes and Clorinda's birth: the queen's vow to St George (XII) | Hero's journey | every office that would hold or tax a gift in transit | a letter "travelling thirty years" → "She was kept" |
+| `jrs02` | Olindo and Sophronia (II) | Problem–Agitation–Solution | the expedited closure and its official | a false record → "Both will be read" |
+| `jrs03` | Tancred kills Clorinda (XII) | And–But–Therefore | competing claims on the valley | "this is where she died" → a category for such places |
+| `jrs04` | Ismen and the enchanted forest (XIII) | Save the Cat, compressed | the destruction order and its enforcers | "burn it" on the cover → the order filed with the notebook |
+| `jrs05` | Erminia among the shepherds (VI–VII) | Hero's journey | suspicion of the silver armor | "what I look like without armor or wool" → identity records |
+| `jrs06` | Armida's conversion (XX) | And–But–Therefore | the property flag, then Rome | the stylus not moving → "declared as herself" |
+| `jrs07` | Godfrey's dispatch, Raymond's rival account | Problem–Agitation–Solution | Raymond of Toulouse's agent | the eagle seal → a crack whose origin you can testify to |
+
+**Repairs.**
+
+| Repair | Count | Example |
+|---|---:|---|
+| `hint` added | 35 | `jrs02_act2`: *Cite the exclusion clause before he reaches the desk (CHA · Persuasion, DC 13).* |
+| stage-direction `desc` → prose, DC moved out | 35 | `jrs05_act4`: "Road north from Jerusalem — a ford running high from spring snowmelt. … Athletics DC 11: knee-deep, fast current, loose gravel footing, document held above head." → "North of Jerusalem the ford runs high and brown with spring snowmelt, over loose gravel, knee-deep. The grant is parchment and Godfrey's seal is wax." |
+| "the Fighter" → "you" | 9 quests | `jrs01_act1` `passText`: "The Fighter picks it up." → "You take it." |
+| node codes in prose → place names | 2 | `jrs01_act3` "toward SGA" → "toward the Shrine of St. George at Lydda"; `jrs04_act2` "PKR quarter gate" |
+| unbacked combat removed (D19) | 1 | `jrs01_act3` `failText` "Combat: two soldiers, AC 12, HP 14 each." → the servants let go first, under orders not to damage the pouch |
+| meta and mechanics in `failText` | 5 | "argues again at DC 11", "in Act II", "Delay.", "No delay; minor resource cost" |
+| unpaid name planted (P5) | 1 | `jrs03_act2`'s `passText` says "Bernard"; its `desc` said only "a knight". Now he is named where he appears |
+
+**Prose skill against data stat (D20).** In four Weimar quests the prose named an INT skill
+on a WIS check: `jrs03_act5`, `jrs04_act5` and `jrs06_act5` say "Investigation", `jrs05_act5`
+says "Religion". The roll uses the bit (`sc.skill || sc.stat`) and the bits carry WIS with no
+skill, so the game rolls WIS. The hint follows the data: `(WIS · Insight, DC 11)`. Two CHA
+checks keep the prose's "Deception" (`jrs04_act4`, `jrs06_act4`): the hero shrinks a document's
+importance for a man with a papal letter, which is spin, and the arc meant it.
+
+**A payoff the text gained.** `jrs01_act4`'s fail branch used to read "The toll is paid. No
+delay; minor resource cost." The data charges nothing, so the cost had to go; the line now
+pays off the desc's own detail: *"It is a small sum, and it goes to the roof the letter was
+meant to mend."*
+
+```
+$ ./bin/api textpack apply build/textpack/jrs01-07.edit.txt --dry
+✓ dry run — would write 85 field(s) · 0 unchanged
+$ ./bin/api textpack apply build/textpack/jrs01-07.edit.txt
+✓ written 85 field(s) · 0 unchanged · autoSaved
+$ npm run check:walk --prefix src
+✓ 46/46 gates green
+```
+
+Every field is in Appendix J.
+
 ## V. Considerations
 
 1. **Text is interface.** The field table is written per moment of play, not per quest. A
@@ -443,6 +495,7 @@ agent under the directive, or the data (when the game's own fields settled it).
 | D17 | D13's rule (keep the gated twin) is not extended to a new family without the user | permission check + user | the second twin set (§TEXT-05) has the same profile, but an approval for 65 deletions is not an approval for 65 more; the session refused the attempt | §TEXT-05 filed 🟠 ASK with the census attached |
 | D18 | A destructive bulk step the session will not run is handed to the user as one copy-paste line, with the census beside it and the count to expect after | user + agent | the user prefers to run terminal commands; a one-line `for … ./bin/api del` and `count quests → 2,723` let them check the result without trusting the agent | the user ran it; the agent verified 2,723 from disk, gates 46/46, then closed §TEXT-05 |
 | D19 | A combat stat line in a `desc` whose STR check already narrates the fight is removed and the opponents kept; one on a non-STR check loses the fight from every field | agent | §TEXT-02's rule (the text may not promise what the engine does not run), applied the way §IV-I read `flr_09`: a check that resolves a confrontation is the confrontation | `flr02_act4`, `flr06_act3` keep their riders; `flr01_act3`'s soldiers hold the desk; §TEXT-02 10 → 7 |
+| D20 | When the prose names a skill whose ability differs from the bit's stat, the hint follows the bit and picks a skill of that stat | agent | the roll prints `sc.skill \|\| sc.stat`; these bits carry WIS and no skill, so the player rolls WIS whatever the prose says | `jrs03_act5`, `jrs04_act5`, `jrs06_act5` ("Investigation"), `jrs05_act5` ("Religion") → `(WIS · Insight, DC 11)` |
 
 ## VII. Conclusion
 
@@ -2900,6 +2953,625 @@ Every field the `flr01`–`flr07` pack wrote, in pack order. Titles, `passText`s
 > *Original:* *(absent)*
 >
 > *Revised:* Help Sweelinck give the rubbing a category it fits (WIS · Insight, DC 11).
+
+## Appendix J — tenth pass, original and revised
+
+Every field the `jrs01`–`jrs07` pack wrote, in pack order. Fields not listed were left as written.
+
+
+### `jrs01_act1`
+
+**`desc`**
+
+> *Original:* Pilgrim Keeper's Quarter, Jerusalem. Arsetes — old, diminishing — holds a grey linen pouch pressed with a tigress paw. Inside: the Ethiopian queen's sealed letter to the Shrine of St. George, carried thirty years and never delivered. He cannot explain. He holds the pouch out. Insight DC 12: the transfer must happen without ceremony — asking questions would require him to say the things he cannot say.
+>
+> *Revised:* The letter has been travelling for thirty years and has not yet arrived. In the Pilgrim Keeper's Quarter, old Arsetes holds out a grey linen pouch pressed with a tigress paw: the Ethiopian queen's sealed letter to the Shrine of St. George. He cannot explain it, and any question would make him try.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Take the pouch the way he needs it taken, without questions (WIS · Insight, DC 12).
+
+**`passText`**
+
+> *Original:* The Fighter picks it up. Arsetes nods once. His hand stops shaking.
+>
+> *Revised:* You take it. Arsetes nods once. His hand stops shaking.
+
+**`failText`**
+
+> *Original:* The Fighter reaches for it with a question. Arsetes pulls back. After a long silence he pushes it forward again without looking. The token is granted — but Arsetes does not nod. He turns his face to the wall.
+>
+> *Revised:* You reach for it with a question, and Arsetes pulls back. After a long silence he pushes the pouch forward again without looking, and does not nod. He turns his face to the wall.
+
+
+### `jrs01_act2`
+
+**`desc`**
+
+> *Original:* Hospice gate road. A Crusade records officer has logged the pouch as an unclaimed Saracen dispatch. He wants it returned for military intelligence review. The pouch is a votive document — the Latin translation inside establishes Christian religious purpose; the seal is Ethiopian royal, not Saracen military. Persuasion DC 13.
+>
+> *Revised:* On the hospice gate road a Crusade records officer has logged the pouch as an unclaimed Saracen dispatch and wants it back for intelligence review. The seal is Ethiopian and royal, not Saracen and military. The Latin translation inside makes it a votive letter.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Show the officer what the seal and the Latin make it (CHA · Persuasion, DC 13).
+
+**`passText`**
+
+> *Original:* The officer notes it as 'votive document, released to authorized carrier, destination: shrine.' He initials it. The Fighter walks through the gate.
+>
+> *Revised:* The officer writes 'votive document, released to authorized carrier, destination: shrine' and initials it. You walk through the gate.
+
+**`failText`**
+
+> *Original:* The officer keeps the pouch forty-eight hours while an interpreter is found. The Fighter waits, then argues again at DC 11. Delay: half a day.
+>
+> *Revised:* The officer keeps the pouch while an interpreter is found. Half a day goes by before the Latin is read aloud to him and he initials the release.
+
+
+### `jrs01_act3`
+
+**`desc`**
+
+> *Original:* Limestone road toward SGA. Two armed servants of a relic-collecting Crusade knight are waiting. He has sent them to acquire the Ethiopian queen's sealed letter as a relic. The argument: a votive letter is not a relic — its content derives from being delivered, not from being possessed; intercepting it is stealing a payment. Persuasion DC 14; combat 2× AC 12 HP 14 if failed.
+>
+> *Revised:* Two armed servants wait on the white limestone road toward the Shrine of St. George at Lydda. Their master, a Crusade knight who collects relics, wants the queen's letter for his reliquary. A votive letter is not a relic: it is worth something only when delivered, so taking it is stealing a payment.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Talk the servants out of the theft (CHA · Persuasion, DC 14).
+
+**`failText`**
+
+> *Original:* Combat: two soldiers, AC 12, HP 14 each. After combat the pouch is intact — the servants were not authorized to damage it.
+>
+> *Revised:* The servants put their hands on the pouch and you do not let go. Their master told them not to damage it, and in the end that is what makes them let go first. The pouch is intact.
+
+
+### `jrs01_act4`
+
+**`desc`**
+
+> *Original:* Shrine town outer gate. A new town-council regulation taxes sealed documents entering town to fund shrine roof repairs. A votive letter addressed to the shrine as a donation is not cargo in transit but cargo addressed here — taxing it on arrival taxes the donation fund. The gate-keeper is not persuadable; the council wrote 'sealed documents' with no exceptions. Athletics DC 13: a secondary entrance through a low wall in the eastern quarter, no toll, requires a controlled descent without dropping the old cloth.
+>
+> *Revised:* The shrine town has a new toll on sealed documents at its outer gate, to pay for the shrine's roof. The letter is a donation to that same shrine, so the toll would tax the gift on arrival. The gate-keeper will not bend: the council wrote 'sealed documents' and nothing else. In the eastern quarter there is a low wall and no toll.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Climb down over the eastern wall without dropping the old cloth (STR · Athletics, DC 13).
+
+**`passText`**
+
+> *Original:* The Fighter reaches the shrine precincts without engaging the tollgate.
+>
+> *Revised:* You reach the shrine precincts without passing the tollgate.
+
+**`failText`**
+
+> *Original:* The toll is paid. No delay; minor resource cost. But the Fighter arrives from the main entrance.
+>
+> *Revised:* You go in by the main gate and pay the toll. It is a small sum, and it goes to the roof the letter was meant to mend.
+
+
+### `jrs01_act5`
+
+**`desc`**
+
+> *Original:* Shrine of St. George, donation office. Brother Matthias reads the Latin translation. He reads the date. He finds in his register an entry from thirty years past: projected donation from an Ethiopian royal family — marked 'awaited.' Insight DC 12: understand what he means when he says 'She was kept.'
+>
+> *Revised:* In the donation office of the Shrine of St. George, Brother Matthias reads the Latin translation and then the date. He turns back thirty years in his register to an entry: a donation promised by an Ethiopian royal family, marked 'awaited'. He looks up and says, 'She was kept.'
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Understand what Brother Matthias means by 'She was kept' (WIS · Insight, DC 12).
+
+**`passText`**
+
+> *Original:* The Fighter understands: the saint's contract was performed completely across thirty years of war. The letter was late but not refused. Brother Matthias draws a line through 'awaited' and writes the date. He places the letter in the sealed vault. He says: 'She was kept.'
+>
+> *Revised:* You understand: the saint kept his side of the bargain through thirty years of war, and the letter was late but never refused. Brother Matthias draws a line through 'awaited' and writes today's date. He places the letter in the sealed vault.
+
+
+### `jrs02_act1`
+
+**`desc`**
+
+> *Original:* Jerusalem inner quarter. Olindo gives the Fighter his deposition: he ran forward and falsely claimed Sophronia's crime, trying to take her death at the stake. The Saracen court record logs it as theft and conviction — not sacrifice and false confession. The record is being transferred to permanent archive status. A scribe is waiting. WIS DC 11: understand exactly what Olindo needs from the notarized deposition.
+>
+> *Revised:* Olindo once ran forward to confess to Sophronia's crime so that he would burn instead of her. The Saracen court record calls it theft and conviction, not sacrifice and false confession, and it is about to become permanent. In the inner quarter of Jerusalem he has dictated his deposition, and a scribe is waiting to certify it.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Understand exactly what Olindo needs the deposition to say (WIS · Insight, DC 11).
+
+
+### `jrs02_act2`
+
+**`desc`**
+
+> *Original:* Jerusalem archive, outside the land registry. A Crusade administration official wants to file an expedited closure on the conviction record before the deposition can be entered — expedited closure makes permanent filing immediate. There is an exclusion clause in the archive regulations for records under active deposition challenge. Persuasion DC 13: cite the exclusion clause before he reaches the desk.
+>
+> *Revised:* Outside the land registry, a Crusade administration official is walking toward the desk to file an expedited closure on the conviction record. Once it is closed, the deposition can never be entered. The archive regulations exclude records under active deposition challenge.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Cite the exclusion clause before he reaches the desk (CHA · Persuasion, DC 13).
+
+
+### `jrs02_act3`
+
+**`desc`**
+
+> *Original:* Archive registrar Alexios's office. You need the exact window before the conviction record is permanently sealed. WIS DC 11: understand Alexios's answer precisely — he gives the window in archival time, not clock time.
+>
+> *Revised:* In his office, registrar Alexios will tell you how long you have before the conviction record is sealed for good. He answers in archival time, not clock time.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Hear the exact window in Alexios's answer (WIS · Insight, DC 11).
+
+
+### `jrs02_act4`
+
+**`desc`**
+
+> *Original:* Sophronia is in the next room. She has read the deposition. She knows that signing it makes her lie — the false confession that saved the community — a matter of permanent record. WIS DC 12: understand what she means when she says 'Olindo knew what I was doing.'
+>
+> *Revised:* Sophronia has read the deposition in the next room. Signing it puts her own lie on the permanent record: the false confession that saved her community. She says, 'Olindo knew what I was doing.'
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Understand what Sophronia means about Olindo (WIS · Insight, DC 12).
+
+**`passText`**
+
+> *Original:* She says: 'Olindo knew what I was doing.' She picks up the stylus. She signs carefully, her name in full. She hands it back without looking at it.
+>
+> *Revised:* She picks up the stylus and signs carefully, her name in full. She hands it back without looking at it.
+
+**`failText`**
+
+> *Original:* She takes the deposition and signs without speaking. She does not look at the Fighter afterward. She has decided something and is keeping it to herself.
+>
+> *Revised:* She takes the deposition and signs without speaking. She does not look at you afterward. She has decided something and is keeping it to herself.
+
+
+### `jrs02_act5`
+
+**`desc`**
+
+> *Original:* Alexios's desk, within the two-hour window. The dual-signed deposition versus the conviction record. WIS DC 11: understand what 'formal supplementation' means — it places both documents in the permanent record side by side rather than the conviction record alone.
+>
+> *Revised:* Alexios's desk, inside the two-hour window. On one side lies the conviction record; on the other, the deposition with two signatures. Alexios can enter the deposition as formal supplementation, which puts both documents in the permanent record side by side.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Understand what formal supplementation will do (WIS · Insight, DC 11).
+
+
+### `jrs03_act1`
+
+**`desc`**
+
+> *Original:* Jerusalem land allocation session, one hour before close. Tancred's petition tablet: an olive-wood board with five boundary marks of a small valley northwest of the city wall — the valley where he killed Clorinda — and a chapel site request. On the reverse, scratched in haste: 'this is where she died.' Persuasion DC 12: ask the desk clerk to log the petition as received before the session ends.
+>
+> *Revised:* Tancred is asking the city for the valley where he killed Clorinda. His petition is an olive-wood board marked with five boundary points northwest of the wall and a request for a chapel site. On the back, scratched in haste: 'this is where she died.' The land allocation session in Jerusalem closes in an hour.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Get the clerk to log the petition before the session ends (CHA · Persuasion, DC 12).
+
+
+### `jrs03_act2`
+
+**`desc`**
+
+> *Original:* A knight waiting outside has a competing orchard petition for the same valley. History DC 11: the valley is the site of a named combat in the Crusade's military record — that classification makes it unavailable for agricultural allocation.
+>
+> *Revised:* Bernard, a knight waiting outside, has a competing petition: an orchard in the same valley. The valley is listed in the Crusade's military record as the site of a named combat, and that rules it out for agriculture.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Cite the military record's classification (INT · History, DC 11).
+
+
+### `jrs03_act3`
+
+**`desc`**
+
+> *Original:* Constantinople. A Byzantine collector wants the tablet as a relic — the reverse line ('this is where she died'). Insight DC 12: the line requires the five boundary marks to be meaningful; removed from its registry function it becomes grief-decoration without context. He needs a geographer's copy, not the original.
+>
+> *Revised:* In Constantinople a Byzantine collector wants the tablet for one line, the one on the back. Without the five boundary marks the line means nothing; it only becomes grief, framed. A geographer's copy would give him what he wants without taking the original.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Show the collector a copy serves him better (WIS · Insight, DC 12).
+
+
+### `jrs03_act4`
+
+**`desc`**
+
+> *Original:* Byzantine customs requires written authorization for carved objects leaving Constantinople. Athletics DC 12: collect the authorization, return, and reach the evening gate before closure — two trips through a busy customs district without damaging the olive-wood tablet.
+>
+> *Revised:* Byzantine customs will not let a carved object leave Constantinople without written authorization. That means two trips across a crowded customs district before the evening gate closes, with an olive-wood tablet that cannot be knocked.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Fetch the authorization and make the gate in time (STR · Athletics, DC 12).
+
+
+### `jrs03_act5`
+
+**`desc`**
+
+> *Original:* Weimar archive. Sweelinck reads both faces of the tablet. Investigation DC 11: confirm no existing category covers sites whose significance is simultaneous with the event that created them.
+>
+> *Revised:* Sweelinck reads both faces of the tablet in Weimar: the boundary marks, then the line on the back. No category he has holds a place whose meaning was made by the event that happened there.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Confirm that no existing category fits (WIS · Insight, DC 11).
+
+
+### `jrs04_act1`
+
+**`desc`**
+
+> *Original:* Pilgrim's Quarter. Magister Aldo found Ismen's architectural notebook in his quarters after the sorcerer was killed — seventy pages documenting how the enchanted forest was built layer by layer. The destruction order on the cover classifies it as 'materials employed in black art, to be burned.' Aldo's argument: the notebook documents architectural method; it does not employ enchantment. History DC 11: the distinction holds under archive law.
+>
+> *Revised:* The order on the cover says burn it. Magister Aldo found Ismen's notebook in the sorcerer's quarters: seventy pages on how the enchanted forest was built, layer by layer. The order classes it as 'materials employed in black art'. Aldo's argument is that it documents a method and employs nothing.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Make Aldo's distinction your own before anyone asks (INT · History, DC 11).
+
+**`failText`**
+
+> *Original:* You carry the notebook without internalizing the distinction. You will need to make the argument under pressure in Act II without preparation.
+>
+> *Revised:* You carry the notebook without making the argument your own. When someone at the gate asks for it, you will have to find it on the spot.
+
+
+### `jrs04_act2`
+
+**`desc`**
+
+> *Original:* PKR quarter gate. A Crusade captain enforcing the destruction order stops the Fighter. The order reads 'materials employed in black art.' The notebook documents the architecture of enchantment; it does not employ enchantment. Persuasion DC 13: 'employed' requires active use; documentation is passive.
+>
+> *Revised:* At the Pilgrim Keeper's Quarter gate, a Crusade captain enforcing the destruction order stops you. The order says 'materials employed in black art'. The notebook describes how the enchantment was built; it has never been used to cast one.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Argue that 'employed' means use, not record (CHA · Persuasion, DC 13).
+
+**`failText`**
+
+> *Original:* He detains the notebook for twenty-four hours pending council review. The Fighter waits.
+>
+> *Revised:* He holds the notebook for twenty-four hours pending council review. You wait.
+
+
+### `jrs04_act3`
+
+**`desc`**
+
+> *Original:* Venice archive district. A Venetian factor wants to purchase the notebook for a Levantine collector with genuine scholarly interest. Insight DC 12: the scholarly interest deserves the correct answer — the archive provides access to researchers without transferring custody to a private collection where the destruction order's status remains unresolved.
+>
+> *Revised:* In the Venice archive district, a factor offers to buy the notebook for a Levantine collector whose interest is real and scholarly. He deserves the true answer: the archive gives researchers access, and a private collection would leave the destruction order unresolved.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Give the factor the answer his client's interest deserves (WIS · Insight, DC 12).
+
+
+### `jrs04_act4`
+
+**`desc`**
+
+> *Original:* Venice harbor road. A Dominican friar carries a Papal letter authorizing him to collect 'materials related to black magic.' He is polite and believes he is performing a service. Deception DC 13: the notebook is an architectural record of method — not a spellbook or active instrument. His authorization cannot logically cover a technical manual without also covering every alchemical notebook in Venice.
+>
+> *Revised:* On the Venice harbor road a Dominican friar shows you a papal letter: he may collect 'materials related to black magic'. He is polite and sure he is doing good. If his letter covers a technical record of method, it covers every alchemist's notebook in Venice.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Present the notebook as a manual, not a spellbook (CHA · Deception, DC 13).
+
+
+### `jrs04_act5`
+
+**`desc`**
+
+> *Original:* Weimar archive. Sweelinck reads the architectural diagrams. He reads the harmonic sequence tables. He looks at the destruction order on the cover and begins to remove the wax seal. Investigation DC 11: stop him — the order is the central evidence of the notebook's survival and belongs with the record.
+>
+> *Revised:* Sweelinck reads the diagrams in Weimar, then the tables of harmonic sequences. He turns to the destruction order on the cover and starts to lift its wax seal. That order is the proof the notebook survived.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Stop him before the order comes off (WIS · Insight, DC 11).
+
+
+### `jrs05_act1`
+
+**`desc`**
+
+> *Original:* Jerusalem inner quarter. Erminia hands the Fighter Godfrey's estate grant and says: 'He does not know what I look like without armor or wool.' Insight DC 11: the identity problem is not the document's — it is hers. The garrison commander has seen Clorinda's silver armor but not Erminia.
+>
+> *Revised:* Erminia gives you Godfrey's estate grant in Jerusalem's inner quarter and says, 'He does not know what I look like without armor or wool.' The garrison commander has seen Clorinda's silver armor. He has never seen Erminia.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* See that the problem is her face, not the document (WIS · Insight, DC 11).
+
+
+### `jrs05_act2`
+
+**`desc`**
+
+> *Original:* Garrison commander's office. He has a report: Clorinda's silver armor was seen moving through the Christian camp at night. He suspects espionage. Persuasion DC 12: she borrowed the armor to heal Tancred, not gather intelligence; she was lost when the patrol chased her; she found the shepherds. Godfrey's grant was issued on the basis of the full account.
+>
+> *Revised:* The garrison commander has a report on his desk: Clorinda's silver armor, seen moving through the Christian camp at night. He thinks it was a spy. It was Erminia, in borrowed armor, going to heal Tancred; the patrol chased her, she was lost, and the shepherds found her. Godfrey issued the grant knowing all of it.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Walk the commander through what happened that night (CHA · Persuasion, DC 12).
+
+**`failText`**
+
+> *Original:* He forwards the armor question to a Crusade security assessment. The file is open pending review. Delay.
+>
+> *Revised:* He sends the armor question to a Crusade security assessment. The file stays open while it is reviewed.
+
+
+### `jrs05_act3`
+
+**`desc`**
+
+> *Original:* Land registry desk. A records clerk: Erminia's father was a Saracen vassal ruler; estates held by Saracen rulers are subject to administrative review before any grant to Saracen-lineage heirs can be finalized. History DC 12: Godfrey's grant is not a succession instrument — it is a new-administration grant to a specific named person based on her current Christian ally status.
+>
+> *Revised:* The land registry clerk has found Erminia's father: a Saracen vassal ruler. Estates once held by Saracen rulers go to administrative review before any grant to their heirs. But Godfrey's grant is not an inheritance. It is a new grant to a named person, for what she is now.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Show the clerk what kind of grant this is (INT · History, DC 12).
+
+**`failText`**
+
+> *Original:* The clerk files a request for legal opinion. Two weeks.
+>
+> *Revised:* The clerk files a request for a legal opinion. It will take two weeks.
+
+
+### `jrs05_act4`
+
+**`desc`**
+
+> *Original:* Road north from Jerusalem — a ford running high from spring snowmelt. The estate grant is parchment; Godfrey's seal is wax. The document cannot get wet. Athletics DC 11: knee-deep, fast current, loose gravel footing, document held above head.
+>
+> *Revised:* North of Jerusalem the ford runs high and brown with spring snowmelt, over loose gravel, knee-deep. The grant is parchment and Godfrey's seal is wax.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Cross with the grant held above your head (STR · Athletics, DC 11).
+
+
+### `jrs05_act5`
+
+**`desc`**
+
+> *Original:* Weimar archive. Sweelinck reads the grant. He reads the garrison commander's identity verification notation. He says: 'She was a shepherd for how long?' Religion DC 11: the grant references Erminia's father's tomb — under pilgrimage access provisions, tomb access is a separate legal category from property inheritance. Note this before he closes the file.
+>
+> *Revised:* Sweelinck reads the grant, then the garrison commander's note confirming who Erminia is. 'She was a shepherd for how long?' The grant also mentions her father's tomb, and under the pilgrimage provisions, access to a tomb is not the same as inheriting land.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Point out the tomb provision before he closes the file (WIS · Insight, DC 11).
+
+
+### `jrs06_act1`
+
+**`desc`**
+
+> *Original:* Damascus. Armida stands at the window of the house she will not see again. The declaration is on the table — she has already written it. Her stylus is in her hand and she is not moving. Persuasion DC 13: give her the specific distinction — signing opens the process of claiming her Damascus properties under Christian protection, not surrendering them.
+>
+> *Revised:* Armida stands at the window of a Damascus house she will not see again. Her declaration is already written on the table, and the stylus is in her hand, not moving. Signing does not give up her Damascus properties. It starts the process of claiming them under Christian protection.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Give her that distinction (CHA · Persuasion, DC 13).
+
+
+### `jrs06_act2`
+
+**`desc`**
+
+> *Original:* Damascus city gate. A civil official has a contested-property flag on outbound documents naming those estates — his interpretation is that a conversion declaration affecting property rights is a property document. Insight DC 12: a personal religious status declaration is not a property document; it precedes property decisions and is independent of them.
+>
+> *Revised:* At the Damascus city gate a civil official has flagged every outbound document that names those estates. To him, a conversion that touches property is a property document. A declaration of personal religious status comes before any property decision and does not depend on one.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Show him what kind of document it is (WIS · Insight, DC 12).
+
+
+### `jrs06_act3`
+
+**`desc`**
+
+> *Original:* Constantinople Byzantine ecclesiastical administration. The official wants a Bishop's countersignature before ratifying Christian protection for a converted sorceress. Persuasion DC 12: Rinaldo's countersignature under field authority is sufficient — the same authority as all other legal instruments of the campaign; requiring episcopal co-signature retroactively would invalidate them all.
+>
+> *Revised:* The Byzantine ecclesiastical office in Constantinople wants a bishop's countersignature before it ratifies protection for a converted sorceress. Rinaldo countersigned under field authority, as he signed every other legal instrument of the campaign. If his signature needs a bishop now, all of them do.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Defend Rinaldo's field authority (CHA · Persuasion, DC 12).
+
+**`failText`**
+
+> *Original:* He writes a letter requesting episcopal review. The declaration is valid but with a conditional notation. Delay.
+>
+> *Revised:* He writes to request episcopal review. The declaration stands, with a conditional notation that will follow it.
+
+
+### `jrs06_act4`
+
+**`desc`**
+
+> *Original:* Road junction north of Constantinople. A Dominican agent on horseback with Papal instructions to divert the declaration to Rome as a diplomatic precedent. Deception DC 13: it is a private status document — one woman's legal status, not an international precedent. Rome may make a formal archival request if they want a copy.
+>
+> *Revised:* At a road junction north of Constantinople, a Dominican on horseback carries papal instructions to send the declaration to Rome as a diplomatic precedent. It is one woman's legal status, not a precedent. If Rome wants a copy, it can make a formal archival request.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Make the declaration sound as small as it is (CHA · Deception, DC 13).
+
+
+### `jrs06_act5`
+
+**`desc`**
+
+> *Original:* Weimar archive. Sweelinck reads both copies. He looks at the damascene rose impression in the wax — she designed her own seal. He reads the Damascus property attachment. Investigation DC 11: standard conversion categories don't fit; she came as a weapon and declared as herself — the archive needs the category that holds both before and after.
+>
+> *Revised:* Sweelinck reads both copies in Weimar. He looks at the damascene rose pressed into the wax; she designed her own seal. The standard conversion categories do not fit someone who came as a weapon and declared as herself.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Help him find a category that holds her before and after (WIS · Insight, DC 11).
+
+
+### `jrs07_act1`
+
+**`desc`**
+
+> *Original:* Pilgrim hospice back room. The courier has a crossbow bolt wound and beginning fever. He cannot give you the ship departure time, recipient name, or routing instructions. He holds an oiled leather cylinder — Godfrey's eagle seal — and pushes it toward the Fighter. Insight DC 11: the commission is to carry the letter to Rome before the sailing window closes, not to understand it.
+>
+> *Revised:* The courier in the hospice back room has a crossbow bolt wound and the beginning of a fever. He cannot tell you the ship, the recipient or the route. He pushes an oiled leather cylinder across the blanket: Godfrey's eagle seal. What he needs is for it to reach Rome before the sailing window closes. Understanding it can wait.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Take the commission without asking what he cannot answer (WIS · Insight, DC 11).
+
+
+### `jrs07_act2`
+
+**`desc`**
+
+> *Original:* PKR harbor road. Raymond of Toulouse's agent is waiting. He wants to delay you thirty minutes with a false countersignature requirement — long enough for Raymond's own dispatch to be loaded first. Persuasion DC 12: Godfrey's dispatches carry command authority by unanimous election; the blank receipt is a delay mechanism, not a procedural requirement.
+>
+> *Revised:* Raymond of Toulouse's agent is waiting on the harbor road with a blank receipt and a countersignature requirement that does not exist. Thirty minutes is all he needs for Raymond's own dispatch to sail first. Godfrey's dispatches carry command authority by unanimous election.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Refuse the false requirement and keep moving (CHA · Persuasion, DC 12).
+
+
+### `jrs07_act3`
+
+**`desc`**
+
+> *Original:* Vatican archive intake, Rome. The records official wants to file under 'Crusade Administration — General Dispatches' — an uncatalogued section effectively burying it. History DC 12: a commander's dispatch describing the conclusion of a Papal-sanctioned campaign is a primary command document with its own canon law category.
+>
+> *Revised:* The records official at the Vatican archive intake reaches for the shelf marked 'Crusade Administration — General Dispatches', an uncatalogued section where documents go to be forgotten. A commander's dispatch on the end of a papally sanctioned campaign has its own category in canon law.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Name the canon-law category (INT · History, DC 12).
+
+
+### `jrs07_act4`
+
+**`desc`**
+
+> *Original:* Alpine pass north of Rome. A single bridge over the runoff channel — twelve feet, wet planks, slick rope rail, fast channel eight feet below. The oiled leather cylinder must not be submerged. Athletics DC 13: cross with the cylinder held inside your cloak, one hand on the rope rail, weight distributed carefully.
+>
+> *Revised:* In the Alpine pass north of Rome, one bridge crosses the runoff channel: twelve feet of wet planks, a slick rope rail, and fast water eight feet below. The cylinder must not go under.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Cross with the cylinder inside your cloak and one hand on the rail (STR · Athletics, DC 13).
+
+
+### `jrs07_act5`
+
+**`desc`**
+
+> *Original:* Weimar archive. Sweelinck reads the dispatch. He reads the Crusade seal on both ends. He notices a hairline crack across the eagle's wing on the right-side seal. 'This crack — is it new?' Perception DC 11: the crack is from the Alpine crossing; the seal was intact in Jerusalem; the letter was not opened.
+>
+> *Revised:* Sweelinck reads the dispatch in Weimar, then the seals on both ends. A hairline crack runs across the eagle's wing on the right-hand seal. 'This crack — is it new?'
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Remember where the crack happened, and say so (WIS · Perception, DC 11).
 
 
 ---
