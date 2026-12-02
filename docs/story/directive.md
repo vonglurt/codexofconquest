@@ -113,6 +113,39 @@ ending is decorative and must be rewritten to close the opening's loop.
 | `vignetteText` | Pure establishing shot: sense detail and mood, no instruction. | P2 P3 |
 | `rumor` | A hook overheard: a question with no answer attached. | P1 |
 
+## Source likeness: most arcs are parodies
+
+Most arcs retell a public-domain classic: the Ramayana (`ada`), the Iliad and Odyssey
+(`ath`, `zth`), the Arabian Nights (`bgw`, `cai`), the Shah-Nameh (`kya`), Dracula (`clj`),
+the Nibelungenlied (`lbc`), the sagas and Eddas, Dante, Chaucer, Dumas, Scott and more:
+54 source books, one prefix each. The pipeline that wrote them restaged each story in
+1367 as a five-act token cycle: the token is **accepted**, **carried**, defended on the
+**return**, and **recorded** at the Weimar archive by Sweelinck, in a dry, noir register.
+The parody is in that frame: myth handled as paperwork, a goddess's ordeal as a judicial
+review, the Sirens as a chest of wax tablets.
+
+- **Treat the arc as written as intended.** Its beats, its cast, its frame and its joke are
+  decisions, not drafts. The pass changes wording, never the story.
+- **Likeness, not transcription.** Names, events and famous images may come from the
+  source. No passage is lifted. The source is elaboration: it tells you which image the
+  arc is quietly pointing at, so P3 and P8 can point at it more clearly.
+- **Never explain the joke.** The player who knows the source should catch it; the player
+  who does not should still get a complete, plain story.
+- **When the source is unclear, ask.** The source summaries live in `1367-sources/`, which
+  is not on every host. Ask the user for the book and background before guessing.
+
+## Stub repair: pipeline-written arcs
+
+Arcs from the pipeline often carry these defects. Each repair is wording only.
+
+| Defect | Repair |
+|---|---|
+| Mechanics in `desc` ("Insight DC 12") with no `hint` | Move them to `hint` in the house form `(<STAT> · <Skill>, DC <n>)`, after a one-line instruction. Take stat and DC from the quest's `skill_check` bit, never from the prose |
+| The player called "the Fighter" | "you" |
+| Stage-direction `desc` ("Tigris river road checkpoint. Officer has a list.") | Full sentences in the house voice, P2 first |
+| A fight, item or outcome the text promises but the quest's data does not run | Remove it from the text and file a backlog row. The text may not promise what the engine does not do |
+| A title cut mid-word | Restore it when the arc makes the ending certain. Otherwise ask |
+
 ## Procedure, one arc at a time
 
 1. **Pull** the arc: `./bin/api textpack <arc> --out build/textpack/<arc>.txt`. The pack

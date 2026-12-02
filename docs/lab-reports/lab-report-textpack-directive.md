@@ -120,6 +120,25 @@ before answering, so memory never holds half a pack.
 | Gendered pronoun for the player | 1 (02 "his own paperwork") | 0 |
 | Arc rule groups over the corpus | 2,703 | 670 (textpack); `context --arc` still 2,703 (§DX-02ms) |
 
+### IV-B. Second pass — one batch, four scopes (2026-12-02)
+
+The user set the standing rules for the rest of the pass: most arcs parody a public-domain
+classic; each arc is treated as written as intended; missing or cut text gets a reasonable
+continuation of the story as written; sources and background come through the user. The
+directive gained §Source likeness and §Stub repair to carry them.
+
+The server was stopped for the user's Playwright run (passed, 0 failed, 10:38), so the packs
+were pulled **offline**: `emitPack` over `play.html` gives the same revs the server would,
+because a rev is a hash of content. Four edit packs were merged into one file,
+`build/textpack/batch-2026-12-02.txt`, and planned offline: **54 changes, 0 problems**.
+
+| Scope | Source | Fields | What the pass did |
+|---|---|---:|---|
+| `mq` (7) | original frame story | 6 | `mq_6` said "came this far with **six**" when the player holds five: corrected. `mq_3` `failText` said "The crossing is closed", a free-movement violation: rewritten. `mq_1`'s bare "Follow the trail." became a pointing breath (P7). `mq_7` `passText` now lays the bloodstained map from `mq_1` on the stones (P8 bookend across the whole campaign) |
+| `zth01` (5) | *Odyssey* XII, the Sirens | 19 | Stage-direction `desc`s rewritten as prose; DCs moved to new `hint`s from the `skill_check` bits; "the Fighter" → "you"; `act3`'s "combat 2× AC 13 HP 16 if failed" removed, because `onFail` runs nothing (§TEXT-02). Bookend kept: "the gaps are part of it" (act 1) → "Those are the record" (act 5, the original line, untouched) |
+| `ada02` (5) | *Ramayana*, Uttara Kanda: Sita returns to the earth | 21 | Title cut at 30 chars restored ("…Isn't for the Court"). The ordeal is staged as a second judicial review; Maryam's study now has a **bare packed-earth floor** (act 3), which Sweelinck's untouched line in act 5 pays off: "The earth was her choice of court." |
+| ADA titles (9) | *Ramayana* episodes the titles name | 9 | Cut titles completed from the episode: the crow's eye and the grass-blade arrow that **could not be recalled**; Bharata's speech to the sandals, **someone who could not answer**; the sage's wish-cow feeding the **army** |
+
 ## V. Considerations
 
 1. **Text is interface.** The field table is written per moment of play, not per quest. A
@@ -145,7 +164,8 @@ before answering, so memory never holds half a pack.
 |---|---|---|
 | §DX-02ms | `_questArcs` strips only `_\d+$`: 2,703 one-act groups. `context --arc ada02` is 404 while `textpack ada02` pulls 5 | P5 |
 | §DX-02mr | every `./bin/api` command prints the 60-line synopsis to a TTY before its one-line receipt | P5 |
-| §TEXT-01 | the pass itself, 669 arcs remaining, one per increment | P3 |
+| §TEXT-01 | the pass itself, one arc per increment; census: 267 quests in 70 arcs with DC in `desc`, 221 "the Fighter", ADA-03…48 seed stubs | P3 |
+| §TEXT-02 | 16 `desc`s promise a fight on failure that no data runs | P3 |
 
 ## VII. Conclusion
 
@@ -397,6 +417,404 @@ the text reads without changing what the game does. The remaining arcs are §TEX
 >
 > *Revised:* The logs still do not add up. Lena slides them back across the counter. "Look again. The line went quiet on purpose. So did whoever stopped it."
 
+
+## Appendix B — second pass, original and revised
+
+
+### `mq_1`
+
+**`desc`**
+
+> *Original:* A dying courier pressed a map into your hands. He said one word — "Sweelinck" — as if that word would explain everything that came before it. You do not know what came before it. The map is bloodstained on the upper right corner. The blood is not yours. Follow the trail.
+>
+> *Revised:* A dying courier pressed a map into your hands. He said one word — "Sweelinck" — as if that word would explain everything that came before it. You do not know what came before it. The map is bloodstained on the upper right corner, and the blood is not yours. His last breath went toward the south road and the Tilbury docks.
+
+
+### `mq_3`
+
+**`failText`**
+
+> *Original:* Three flashes. No answer. The crossing is closed until conditions change.
+>
+> *Revised:* Three flashes. No answer. Draketide's ship is somewhere else tonight, and the beach is only a beach.
+
+
+### `mq_5`
+
+**`desc`**
+
+> *Original:* Izador al-Rashun has spent eleven years studying the djinn who has held Shard #5 for two centuries. He will take you there — not because he trusts you with it, but because there is no other way to settle a question that has been eating at him for eleven years: whether something that has held a thing for two centuries understands what it is holding, or whether it is simply holding it because no one has yet asked it to stop.
+>
+> *Revised:* Izador al-Rashun has spent eleven years watching the djinn who has held Shard #5 for two centuries, from a caravan tent where the sand gets into the ink. He will take you to it — not because he trusts you, but because one question has been eating at him all eleven years: does the djinn understand what it is holding, or is it holding it only because no one has asked it to stop?
+
+
+### `mq_6`
+
+**`desc`**
+
+> *Original:* Oracle Kassiphane has been holding these coordinates for longer than she will say. She names them now because you have earned the naming — not by asking but by being the kind of person who came this far with six. The Oriental Palace. The Scholars' Quarter. She says them as if they are the last two words of a sentence she has been composing for years.
+>
+> *Revised:* Oracle Kassiphane has been holding these coordinates for longer than she will say. She names them now because you have earned the naming — not by asking but by being the kind of person who came this far with five. The Oriental Palace. The Scholars' Quarter. She says them as if they are the last two words of a sentence she has been composing for years.
+
+
+### `mq_7`
+
+**`desc`**
+
+> *Original:* Sweelinck has been holding the Weimar Fragment since before you were born. He knew it would take this long. He has the method and the shard and now he has the person who earned both. Return to Birka. The Convergence is gathering above the city — the Void does not wait for dawn and Sweelinck says dawn would be better, and what Sweelinck says about timing has never yet been wrong.
+>
+> *Revised:* Sweelinck has held the Weimar Fragment since before you were born. He knew it would take this long. He has the method and the shard, and now he has the person who earned both. Above Birka the Convergence is gathering, and the Void does not wait for dawn. Sweelinck says dawn would be better; he has never yet been wrong about timing.
+
+**`passText`**
+
+> *Original:* The Convergence begins. Sweelinck steps back. This part is yours.
+>
+> *Revised:* The Convergence begins. Sweelinck steps back and lays the bloodstained map on the stones between you, the courier's one word answered at last. This part is yours.
+
+
+### `zth01_act1`
+
+**`desc`**
+
+> *Original:* The scribe's port after the narration at Alcinous's court. The scribe who took dictation holds a chest: the wax tablets of Odysseus's account of the Sirens — including the passages where Odysseus said he could not continue in the usual form, and the scribe recorded those interruptions too. The account is already incomplete; the gaps are part of it. Insight DC 12.
+>
+> *Revised:* Lamp wax drips onto the scribe's sleeve and he does not notice. He took down Odysseus's account of the Sirens at Alcinous's court, and he holds it now in a chest of wax tablets, including every place where Odysseus stopped and could not go on in the usual form. The scribe recorded the stops too. The account is already incomplete, and the gaps are part of it.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Read what the scribe will not say about the tablets (WIS · Insight, DC 12).
+
+**`passText`**
+
+> *Original:* The Fighter takes the tablets with both hands. The scribe exhales.
+>
+> *Revised:* You take the tablets with both hands, the way he holds them. The scribe exhales for the first time since you came in.
+
+**`failText`**
+
+> *Original:* The Fighter asks about the content. The scribe is not going to discuss the content. After a silence he pushes the tablets forward again. TOKEN granted — but the scribe doesn't exhale; he just stops being in the room as quickly as possible.
+>
+> *Revised:* You ask what the tablets say. The scribe will not discuss what they say. After a silence he pushes the chest across to you anyway, and leaves the room as fast as a man can without running.
+
+
+### `zth01_act2`
+
+**`desc`**
+
+> *Original:* A traveling sophist on the port road has heard the tablets exist. He wants to copy them for his school — he calls them 'the most significant piece of experiential philosophy since Tiresias.' The tablets are not the Sirens' song; they are Odysseus's account of what a bound man could receive of it. Copying them without this context would produce exactly the wrong effect. Persuasion DC 13.
+>
+> *Revised:* A traveling sophist stands in the middle of the port road as if he had paid for it. He calls the tablets "the most significant piece of experiential philosophy since Tiresias" and wants them copied for his school. They are not the Sirens' song. They are what a bound man could take in of it, and a copy without that frame would teach exactly the wrong lesson.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Talk the sophist out of copying the tablets (CHA · Persuasion, DC 13).
+
+**`passText`**
+
+> *Original:* The scholar notes the argument and lets the Fighter pass, though he is clearly planning to visit the archive.
+>
+> *Revised:* The sophist writes your argument down, nods, and lets you pass. He is clearly planning to visit the archive.
+
+**`failText`**
+
+> *Original:* He follows, arguing. A delay of half a day before he finally accepts the argument in its reframed form. The tablets are not touched.
+>
+> *Revised:* He follows you half a day down the road, arguing, until he accepts your point in a form he can call his own. The tablets stay untouched.
+
+
+### `zth01_act3`
+
+**`desc`**
+
+> *Original:* A thick, weathered sailor waits at the dock's entrance — he served at the oars the day they passed the Sirens, ears stopped with wax. He has been waiting three days. The tablets are not what the Sirens sang; they are what Odysseus understood while bound, filtered through memory and a scribe's hand. The sailor is asking for something the tablets cannot give him. Persuasion DC 14; combat 2× AC 13 HP 16 if failed.
+>
+> *Revised:* A thick, weathered sailor waits at the dock's entrance with old wax still in the creases of his ears. He pulled an oar the day they passed the Sirens, and he has waited three days to hear what he missed. The tablets cannot give it to him: they hold what Odysseus understood while bound, through memory and a scribe's hand.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Make the oarsman understand what the tablets can and cannot give him (CHA · Persuasion, DC 14).
+
+**`passText`**
+
+> *Original:* The tablets arrive intact.
+>
+> *Revised:* He listens, and then he steps aside. The tablets reach the dock intact, every corner sharp.
+
+**`failText`**
+
+> *Original:* One corner tablet takes a glancing blow; the corner wax is chipped; the text in that corner is partially illegible. At the archive, the Archivus notes: the damaged corner is one of the scribe's interpolated passages, not Odysseus's dictation. The gap made by the corner-chip is another place where the account stops.
+>
+> *Revised:* He grabs for the chest. One corner tablet takes a glancing blow and its wax chips past reading. At the archive, Sweelinck will note that the lost corner was one of the scribe's own additions, not Odysseus's words: one more place where the account stops.
+
+
+### `zth01_act4`
+
+**`desc`**
+
+> *Original:* Harbor loading dock. The tablets must be loaded onto the ship for the northern crossing. A rough crossing is expected; wax softens with heat and impact. Athletics DC 13 to secure the chest without damage.
+>
+> *Revised:* The loading dock smells of tar and sun-hot rope. The chest goes aboard for the northern crossing, and the crossing will be rough; wax softens with heat and with every knock. The tablets survived the Sirens once. Now they have to survive a ship's hold.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Secure the chest for the crossing without damaging the wax (STR · Athletics, DC 13).
+
+**`passText`**
+
+> *Original:* The chest is secured and the tablets arrive at Weimar intact.
+>
+> *Revised:* The chest rides the crossing lashed tight, and the tablets reach Weimar with every letter sharp.
+
+**`failText`**
+
+> *Original:* The crossing is rougher than expected. One tablet face softens slightly at a corner. The text is readable. Sweelinck notes it as a boundary condition.
+>
+> *Revised:* The crossing is rougher than promised. One tablet's face softens at the corner, still readable. Sweelinck will call it a boundary condition.
+
+
+### `zth01_act5`
+
+**`desc`**
+
+> *Original:* Weimar archive intake. File the Wax Account — Odysseus's partial account of the Sirens' song, including the passages where the account fails. The gaps are not defects but boundary conditions: the bound man's record of survivable knowledge. Insight DC 12.
+>
+> *Revised:* Sweelinck clears his desk to the wood before he lets you open the chest. The Wax Account: Odysseus's partial telling of the Sirens' song, with every place it fails. He wants to know whether you see what he sees — that the gaps are not defects but the record of what a bound man could survive knowing.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Help Sweelinck read the gaps for what they are (WIS · Insight, DC 12).
+
+**`failText`**
+
+> *Original:* Filed under Odyssean Narration, Alcinous Court. The tablets are in the archive.
+>
+> *Revised:* Sweelinck files it under Odyssean Narration, Alcinous Court, on the ordinary shelf. The tablets are safe. What they mean waits for a better reading.
+
+
+### `ada02_act1`
+
+**`title`**
+
+> *Original:* Sita Into the Earth — The Letter That Isn't for the
+>
+> *Revised:* Sita Into the Earth — The Letter That Isn't for the Court
+
+**`desc`**
+
+> *Original:* Ahmad ibn Tawfiq's study, Baghdad. Ahmad tests whether you understand the letter is necessary but not sufficient — that the choice to hold remains Maryam's alone. Insight DC 12.
+>
+> *Revised:* Ahmad ibn Tawfiq's study in Baghdad smells of lamp oil and cut reed pens, and the letter on his desk is sealed twice. Maryam al-Basri is under judicial review in Basra, asked once more to prove what she has already proved. Ahmad will not send a courier. He wants to know whether you understand that the letter is necessary but not sufficient: the choice it carries is Maryam's alone.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Show Ahmad you understand whose choice the letter carries (WIS · Insight, DC 12).
+
+**`passText`**
+
+> *Original:* 'Then you understand why I'm sending a person instead of a courier.'
+>
+> *Revised:* "Then you understand why I am sending a person instead of a courier." He presses the letter into your hands, seals up.
+
+**`failText`**
+
+> *Original:* He hands you the letter with minimal context: 'Don't let it be opened.'
+>
+> *Revised:* He gives you the letter with almost no context. "Do not let it be opened."
+
+
+### `ada02_act2`
+
+**`desc`**
+
+> *Original:* Tigris river road checkpoint, south of Baghdad. Officer has a list of persons under judicial review. Asks who the letter is addressed to. Deception DC 12: provide a false addressee description.
+>
+> *Revised:* The checkpoint on the Tigris road south of Baghdad is a table under an awning and an officer with a list of persons under judicial review. Maryam's name is on it. He asks who the letter is for.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Give the officer an addressee who is not on his list (CHA · Deception, DC 12).
+
+**`passText`**
+
+> *Original:* He stamps it 'private correspondence — personal contents' and waves you through.
+>
+> *Revised:* He stamps it "private correspondence — personal contents" and waves you through without looking up.
+
+**`failText`**
+
+> *Original:* Three-day hold. Returned with wax showing signs of examination.
+>
+> *Revised:* Three days in a holding room. The letter comes back to you with its wax showing the marks of a careful knife.
+
+
+### `ada02_act3`
+
+**`desc`**
+
+> *Original:* Maryam al-Basri's study, Basra. Maryam reads the letter, adds a release note, hands both to Fighter. A court official arrives and asks what was handed over. Persuasion DC 13: establish the transaction is complete and not subject to judicial review.
+>
+> *Revised:* Maryam al-Basri reads the letter standing, in a study whose floor is bare packed earth. She writes a release note beneath it and hands both to you without a word. Then a court official is in the doorway, asking what was just handed over.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Persuade the official the exchange is complete and outside his review (CHA · Persuasion, DC 13).
+
+**`passText`**
+
+> *Original:* Official notes it and leaves. Fighter exits with both documents.
+>
+> *Revised:* The official writes one line, finds nothing to add to it, and leaves. You walk out with both documents.
+
+**`failText`**
+
+> *Original:* Official logs 'unknown courier, possible correspondence from Ahmad ibn Tawfiq.' Fighter exits before full inspection.
+>
+> *Revised:* The official logs "unknown courier, possible correspondence from Ahmad ibn Tawfiq." You are gone before he thinks to search you.
+
+
+### `ada02_act4`
+
+**`desc`**
+
+> *Original:* River road north from Basra. Two of the judge's agents on horseback. Warrant to confiscate 'correspondence from Ahmad ibn Tawfiq.'
+>
+> *Revised:* Two of the judge's agents ride you down on the river road north of Basra, dust to their knees and a warrant to confiscate "correspondence from Ahmad ibn Tawfiq." The warrant is real. What it names is in your pack.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Keep both documents out of the agents' hands (STR, DC 13).
+
+**`passText`**
+
+> *Original:* Both documents intact. Warrant recovered.
+>
+> *Revised:* Both documents are intact, and the warrant is in your pack now too.
+
+**`failText`**
+
+> *Original:* Combat loss — documents at risk.
+>
+> *Revised:* They get a hand on the satchel before you break away. Both documents are still yours, but the seal on the letter has cracked.
+
+
+### `ada02_act5`
+
+**`desc`**
+
+> *Original:* Weimar archive intake desk. Sweelinck creates a new category. History DC 11: understand the distinction between justice and vindication as he describes it.
+>
+> *Revised:* The Weimar intake desk has one lamp and nothing else on it. Sweelinck reads Ahmad's letter and Maryam's release note side by side, and then, unusually, opens a new category. He describes the difference between justice and vindication once, and waits to see whether you can say it back.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Follow Sweelinck's distinction between justice and vindication (INT · History, DC 11).
+
+**`failText`**
+
+> *Original:* He files both documents. You leave without the category name.
+>
+> *Revised:* He files both documents and closes the drawer. You leave without the category's name.
+
+
+### `ada05_act5`
+
+**`title`**
+
+> *Original:* The Sandals on the Throne — Speech to Someone Who Could No
+>
+> *Revised:* The Sandals on the Throne — Speech to Someone Who Could Not Answer
+
+
+### `ada16_act5`
+
+**`title`**
+
+> *Original:* The Sage's Feast — The Supply That Stopped the Ar
+>
+> *Revised:* The Sage's Feast — The Supply That Stopped the Army
+
+
+### `ada17_act5`
+
+**`title`**
+
+> *Original:* The Crow's Eye — The Arrow That Could Not Be Re
+>
+> *Revised:* The Crow's Eye — The Arrow That Could Not Be Recalled
+
+
+### `ada18_act5`
+
+**`title`**
+
+> *Original:* Javalin's Retraction — The Argument Without the Retra
+>
+> *Revised:* Javalin's Retraction — The Argument Without the Retraction
+
+
+### `ada23_act5`
+
+**`title`**
+
+> *Original:* Surpanakha's Lecture — The Analysis Without the Speak
+>
+> *Revised:* Surpanakha's Lecture — The Analysis Without the Speaker
+
+
+### `ada28_act1`
+
+**`title`**
+
+> *Original:* The Envoy's Grammar — The Register of Diplomatic Spe
+>
+> *Revised:* The Envoy's Grammar — The Register of Diplomatic Speech
+
+
+### `ada31_act5`
+
+**`title`**
+
+> *Original:* The Hidden Shot — The Standing Question and the
+>
+> *Revised:* The Hidden Shot — The Standing Question and the Record
+
+
+### `ada34_act3`
+
+**`title`**
+
+> *Original:* Trijata's Dream — The Prophetic Evidence Standar
+>
+> *Revised:* Trijata's Dream — The Prophetic Evidence Standard
+
+
+### `ada40_act4`
+
+**`title`**
+
+> *Original:* The Serpent Noose — The Vulnerability Classificati
+>
+> *Revised:* The Serpent Noose — The Vulnerability Classification
 
 ---
 
