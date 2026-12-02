@@ -771,6 +771,52 @@ const CMD = {
     (t.unstandable + t.unwrittenFlags + t.fatalDeadlocks ? console.log : ok)(`traps: unstandable ${t.unstandable} · unwritten flags ${t.unwrittenFlags} · fatal deadlocks ${t.fatalDeadlocks}`);
   },
 
+  // coc-textpack v1 (docs/api/textpack.md): pull an arc's wording as one text file, apply it back.
+  async textpack(pos, flags) {
+    await requireServer();
+    if (pos[1] === 'apply') {
+      const file = pos[2];
+      if (!file) die('Usage: ./bin/api textpack apply <file> [--dry]');
+      if (!fs.existsSync(file)) die(`File not found: ${file}`);
+      const dry = !!(flags.dry || flags['dry-run']);
+      const r = await request('POST', `/api/textpack${dry ? '?dryRun=1' : ''}`, { pack: fs.readFileSync(file, 'utf8') });
+      const b = r.body || {};
+      if (flags.json || flags.raw) { printResult(b, flags); if (r.status >= 400) process.exit(1); return; }
+      for (const e of b.errors || []) console.log(`${C.red}✗${C.reset} ${e}`);
+      for (const p of b.problems || []) console.log(`${C.red}✗ ${p.kind}${C.reset} ${p.error}`);
+      for (const f of b.failed || []) console.log(`${C.red}✗ write${C.reset} ${f.id}.${f.field} — ${f.error}`);
+      for (const c of b.changes || []) {
+        console.log(`${C.bold}${c.action} ${c.id}.${c.field}${C.reset}`);
+        if (c.before != null) console.log(`${C.red}- ${c.before}${C.reset}`);
+        console.log(`${C.green}+ ${c.after}${C.reset}`);
+      }
+      if (r.status >= 400) die(b.error || `HTTP ${r.status}`);
+      ok(`${b.dryRun ? 'dry run — would write' : 'written'} ${b.dryRun ? b.changes.length : b.written} field(s) · ${b.unchanged} unchanged${b.autoSaved ? ' · autoSaved' : ''}`);
+      return;
+    }
+    const arcs = pos.slice(1).filter(Boolean);
+    const ids = typeof flags.ids === 'string' ? flags.ids : '';
+    if (!arcs.length && !ids && !flags.all) {
+      const r = await request('GET', '/api/textpack');
+      if (r.status !== 200) { printError(r); process.exit(1); }
+      if (flags.json || flags.raw) { printResult(r.body, flags); return; }
+      for (const a of r.body.arcs) console.log(`${a.arc.padEnd(28)} ${String(a.count).padStart(3)}  ${a.title || ''}`);
+      ok(`${r.body.count} arcs · pull one: ./bin/api textpack <arc> --out build/textpack/<arc>.txt`);
+      return;
+    }
+    const qs = [arcs.length && `arc=${encodeURIComponent(arcs.join(','))}`, ids && `ids=${encodeURIComponent(ids)}`, flags.all && 'all=1'].filter(Boolean).join('&');
+    const r = await request('GET', `/api/textpack?${qs}`);
+    if (r.status !== 200) { printError(r); process.exit(1); }
+    const text = typeof r.body === 'string' ? r.body : (r.raw || '');
+    if (flags.out) {
+      fs.mkdirSync(path.dirname(path.resolve(flags.out)), { recursive: true });
+      fs.writeFileSync(flags.out, text);
+      ok(`→ ${flags.out}  (${(text.match(/^=== /mg) || []).length} quests · ${(text.match(/^--- /mg) || []).length} fields)`);
+    } else {
+      process.stdout.write(text);
+    }
+  },
+
   // §NAV-01h — road net: GET /api/roads (overlay data) / pins subcommand
   async roads(pos, flags) {
     await requireServer();
@@ -2935,6 +2981,7 @@ const SYNOPSIS = [
   `  ${C.green}speak${C.reset} <npc-id> "<prompt>"           Claude NPC reply  [--state neutral|friendly|dearFriend]`,
   `  ${C.green}import${C.reset} <file.json>                 bulk import nodes + quest cycles`,
   `  ${C.green}audit${C.reset} [--map]                      integrity scan`,
+  `  ${C.green}textpack${C.reset} [arc…] [--out f]           quest wording as one editable file  (apply <f> [--dry] to write back)`,
   `  ${C.green}dialogue${C.reset} <npc> [meta k=v…]      NPC_DIALOGUES entry  (--create pipes {quote,meta,impartial}; --lines to replace an array)`,
   `  ${C.green}loot${C.reset}  [get | put]                 d100 drop table  (put: --index N k=v… | pipe {entries:[…]})`,
   `  ${C.yellow}Directive: always use ./bin/api — never curl. Request a refactor if a feature is missing.${C.reset}`,

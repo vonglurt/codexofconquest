@@ -39,6 +39,7 @@ const Mover     = require('./mover');   // §WALK-2 shared movement kernel (also
 const Rooms     = require('./rooms');   // §NAV-01f shared room-description kernel (also inlined in play.html)
 const Duel      = require('./duel');
 const { questContext, proveDraft, cellOf } = require('./quest-context');   // §EDITOR-04 questline neighbourhood    // §MESH-01j shared duel-resolution kernel (also inlined in play.html)
+const TP = require('./textpack');
 const Anthropic = require('@anthropic-ai/sdk');
 
 // ── Repo layout (this file lives in js/; assets/data are one level up) ────────
@@ -4525,6 +4526,59 @@ async function route(req, res) {
     logRow('traps', `unstandable:${r.traps.unstandable}  unwrittenFlags:${r.traps.unwrittenFlags}  fatalDeadlocks:${r.traps.fatalDeadlocks}`);
     logResponse(method, url.pathname, 200, `${r.quests.length} quests · ${r.npcs.length} npcs · ${Object.keys(r.flags.reads).length} flags read`);
     return json(res, 200, r);
+  }
+
+  // ── Textpack — quest wording out and back in one exchange (docs/api/textpack.md) ──
+  // GET /api/textpack                       arc index
+  // GET /api/textpack?arc=a,b|ids=x,y|all=1 the pack, text/plain
+  // POST /api/textpack[?dryRun=1] {pack}    all-or-nothing apply, one autosave
+  if (parts[0] === 'textpack' && method === 'GET') {
+    const sp = url.searchParams, list = (k) => (sp.get(k) || '').split(',').map((s) => s.trim()).filter(Boolean);
+    const arcs = list('arc'), ids = list('ids'), all = /^(1|true)$/.test(sp.get('all') || '');
+    if (!arcs.length && !ids.length && !all) {
+      const index = TP.arcIndex(WBAPI);
+      logResponse(method, url.pathname, 200, `${index.length} arcs`);
+      return json(res, 200, { ok:true, count:index.length, arcs:index, usage:'GET /api/textpack?arc=<arc>[,<arc>] | ?ids=<id>,<id> | ?all=1' });
+    }
+    let brief = '';
+    try { brief = TP.extractBrief(fs.readFileSync(path.join(ROOT, 'docs', 'story', 'directive.md'), 'utf8')); } catch (e) { brief = ''; }
+    const r = TP.emitPack(WBAPI, { arcs, ids, all }, { brief });
+    if (!r.ok) { logResponse(method, url.pathname, 404, r.error); return json(res, 404, { ok:false, error:r.error }); }
+    logResponse(method, url.pathname, 200, `${r.quests} quests · ${r.fields} fields`);
+    cors(res);
+    res.writeHead(200, { 'Content-Type':'text/plain; charset=utf-8' });
+    return res.end(r.text);
+  }
+  if (parts[0] === 'textpack' && method === 'POST') {
+    let body;
+    try { body = await readBody(req); } catch (e) { return json(res, e.status || 400, { ok:false, error:e.message || 'Invalid JSON' }); }
+    if (typeof body.pack !== 'string') return json(res, 400, { ok:false, error:'body.pack (the pack text) required', usage:'POST /api/textpack[?dryRun=1] {"pack":"#coc-textpack v1\\n…"}' });
+    const dryRun = body.dryRun === true || /^(1|true)$/.test(url.searchParams.get('dryRun') || '');
+    const parsed = TP.parsePack(body.pack);
+    if (!parsed.ok) { logResponse(method, url.pathname, 400, `${parsed.errors.length} format error(s)`); return json(res, 400, { ok:false, error:'pack does not parse', errors:parsed.errors }); }
+    const plan = TP.planApply(WBAPI, parsed.blocks);
+    const summary = { changes:plan.changes, unchanged:plan.unchanged.length, problems:plan.problems };
+    if (!plan.ok) {
+      logResponse(method, url.pathname, 409, `${plan.problems.length} problem(s), nothing written`);
+      return json(res, 409, { ok:false, error:`${plan.problems.length} problem(s); nothing written`, ...summary });
+    }
+    if (dryRun || !plan.changes.length) {
+      logResponse(method, url.pathname, 200, `${dryRun ? 'dry run' : 'no changes'} · ${plan.changes.length} change(s)`);
+      return json(res, 200, { ok:true, dryRun, written:0, ...summary });
+    }
+    const failed = [];
+    for (const c of plan.changes) {
+      const w = WBAPI.editField('quest', c.id, c.field, c.after);
+      if (!w.ok) failed.push({ id:c.id, field:c.field, error:w.error });
+      else logRow(`${c.id}.${c.field}`, `${C.green}✓${C.reset} ${c.action}`);
+    }
+    if (failed.length) {
+      reload();
+      logResponse(method, url.pathname, 422, `${failed.length} write(s) failed, nothing saved`);
+      return json(res, 422, { ok:false, error:`${failed.length} write(s) failed; nothing saved`, failed });
+    }
+    logResponse(method, url.pathname, 200, `${plan.changes.length} field(s) written`);
+    return saveAndRestart(res, 200, { ok:true, dryRun:false, written:plan.changes.length, ...summary });
   }
 
   // POST /api/context/prove  {quests:[…]} — the wizard's Prove step: reads, never writes.
