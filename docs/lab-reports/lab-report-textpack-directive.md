@@ -220,15 +220,43 @@ draft that added deltas by hand was wrong on four rows.
 
 | Measure | Start of day | Now |
 |---|---:|---:|
-| Arcs through the pass | 0 | 21 (+10 ADA titles) |
-| Fields written by textpack | 0 | 217 (sum of the apply receipts) |
+| Arcs through the pass | 0 | 26 (+10 ADA titles) |
+| Fields written by textpack | 0 | 246 (sum of the apply receipts) |
 | Quests | 2,853 | 2,788 (65 twins retired) |
 | Arcs (textpack rule) | 2,703 (old rule) | 657 |
 | Quests with DC in `desc` | 267 | 180 (41 by rewrite, 46 retired with the twins) |
-| Quests calling the player "the Fighter" | 221 | 214 |
+| Quests calling the player "the Fighter" | 221 | 212 |
 | `desc`s promising a fight no data runs | 16 | 12 (2 rewritten, 2 retired with the twins) |
 | Twin arc pairs sharing text | 13 | 0 |
 | `check:walk` gates | 45 | 46 (`check:textpack`) |
+
+### IV-H. Seventh pass — the fuller Iliad (2026-12-02)
+
+`ath_08`–`ath_12`, kept by §TEXT-03, had the same profile as the fuller Odyssey: 25 quests,
+none with a hint, and "the Fighter" in four fields of two STR quests.
+
+| Arc | Source | Fields |
+|---|---|---:|
+| `ath_08` (5) | *Iliad* I, Apollo's plague: mules, then dogs, then men | 5 hints + 1 `desc` |
+| `ath_09` (5) | *Iliad* X, the Doloneia | 5 hints |
+| `ath_10` (5) | *Iliad* XVI–XVIII, Achilles's armor | 5 hints |
+| `ath_11` (5) | *Iliad* XXIV, Priam's ransom | 5 hints |
+| `ath_12` (5) | *Iliad* XVIII, Thetis on the sea floor | 5 hints + 3 fields |
+
+**Example — a contradiction resolved in favor of its payoff.** `ath_08_act4`'s `desc` said the
+ivory tablet "is at no physical risk" and, in the same sentence, that it could "crack on stone
+if dropped". Its `failText` pays off the second ("a corner of the ivory chips"), so the
+revision keeps the risk:
+
+> *Before:* The tablet, being ivory, is at no physical risk, but the Fighter must make camp…
+>
+> *After:* …The ivory tablet is the one thing you cannot set down carelessly: small enough to
+> lose in the dark, hard enough to crack on stone if it falls.
+
+**Finding — prefixed skill names (§TEXT-04).** Choosing hint skills meant checking which skill
+names the corpus actually uses. The census found 24 distinct names over 283 named checks, and
+four that repeat their stat (`"INT Investigation"`, `"WIS Perception"`, `"INT Arcana"` ×2),
+which the roll line prints verbatim. Filed as a 🟢 data fix.
 
 ## V. Considerations
 
@@ -257,7 +285,8 @@ draft that added deltas by hand was wrong on four rows.
 | §DX-02mr | every `./bin/api` command prints the 60-line synopsis to a TTY before its one-line receipt | P5 |
 | §TEXT-01 | the pass itself, one arc per increment; census: 267 quests in 70 arcs with DC in `desc`, 221 "the Fighter", ADA-03…48 seed stubs | P3 |
 | §TEXT-02 | 16 `desc`s promise a fight on failure that no data runs | P3 |
-| §TEXT-03 | 13 arcs told twice (`ath`, `flr`, `zth` 08–12 vs `_08`–`_12`) | P3 |
+| §TEXT-03 | 13 arcs told twice (`ath`, `flr`, `zth` 08–12 vs `_08`–`_12`); closed by deletion | P3 |
+| §TEXT-04 | 4 skill names repeat their stat | P3 |
 
 ## VI-B. Decision log
 
@@ -281,6 +310,7 @@ agent under the directive, or the data (when the game's own fields settled it).
 | D13 | Of twin arcs, keep the gated family; census before deleting | user | 52/65 gated vs 0/65; 0 outside ids, flags or downstream | 65 quests deleted, shared-`passText` groups 13 → 0 |
 | D14 | The five-sentence `desc` cap yields to D5 in full-prose arcs | agent | `zth_08`–`11` average 527 chars of working story; trimming cuts story, not padding | 20 hints added, 0 `desc`s touched |
 | D15 | Packs may be pulled offline; applies always go through the server | agent | revs are content hashes (D1), so `emitPack` over `play.html` matches the server | `batch-2026-12-02.txt`: 54 changes planned offline, applied by the user |
+| D16 | A hint's skill comes from the bit when it names one; otherwise from the scene, and only from the 24 skill names the corpus already uses | agent | bits in these arcs carry a stat and a DC but no skill; inventing a skill name would teach the player a skill that does not exist | `ath_08_act3` (INT, a theologian's argument) → `(INT · Religion, DC 13)`; Religion is used once elsewhere |
 
 ## VII. Conclusion
 
@@ -1782,6 +1812,257 @@ the text reads without changing what the game does. The remaining arcs are §TEX
 | `zth_11_act3` | Hear Laertes past the trees to the hour he wept (WIS · Insight, DC 12). |
 | `zth_11_act4` | Stand between the bow-maker's son and the bow rack (STR · Athletics, DC 14). |
 | `zth_11_act5` | Lay the three recognitions before Sweelinck (CHA, DC 12). |
+
+## Appendix G — seventh pass, original and revised
+
+
+### `ath_08_act1`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Read the order the servant counted in (INT · History, DC 12).
+
+
+### `ath_08_act2`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Show the physicians why the tally is not theirs to keep (WIS · Insight, DC 12).
+
+
+### `ath_08_act3`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Show the theologian the ambiguity is the record's value (INT · Religion, DC 13).
+
+
+### `ath_08_act4`
+
+**`desc`**
+
+> *Original:* A late afternoon rockfall on the Alpine road — a minor slide that blocks the path for a night. The tablet, being ivory, is at no physical risk, but the Fighter must make camp on the exposed road in near-freezing conditions with the tablet as the only item that cannot be set down carelessly — it is small enough to be lost in darkness and heavy enough to crack on stone if dropped.
+>
+> *Revised:* A rockfall closes the Alpine road late in the afternoon, and you make camp on the exposed road in near-freezing cold. The ivory tablet is the one thing you cannot set down carelessly: small enough to lose in the dark, hard enough to crack on stone if it falls.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Keep the tablet safe through a freezing night on the road (STR · Athletics, DC 14).
+
+
+### `ath_08_act5`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Account to Sweelinck for every link in the chain (CHA, DC 12).
+
+
+### `ath_09_act1`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Understand what made Dolon a perfect witness (WIS · Insight, DC 12).
+
+
+### `ath_09_act2`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Persuade the Thracian survivors to let the strip survive (CHA · Persuasion, DC 13).
+
+
+### `ath_09_act3`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Separate the artifact from the scholar's theory (INT · History, DC 12).
+
+
+### `ath_09_act4`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Carry the ox-hide strip across the flooded tributary above the water (STR · Athletics, DC 14).
+
+
+### `ath_09_act5`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Lay the full chain before Sweelinck (CHA, DC 12).
+
+
+### `ath_10_act1`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Follow the armor's chain from divine hands to mortal ones (INT · Religion, DC 12).
+
+
+### `ath_10_act2`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Understand what Andromache needs from the tablet (WIS · Insight, DC 12).
+
+
+### `ath_10_act3`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Answer the dealer with the difference between a gift and a commission (CHA · Persuasion, DC 12).
+
+
+### `ath_10_act4`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Name what the fisherman saw wrong in Hector (WIS · Insight, DC 12).
+
+
+### `ath_10_act5`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Give Sweelinck the full account of the armor (CHA, DC 12).
+
+
+### `ath_11_act1`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Show Idaeus you understand what the ransom list protects (CHA · Persuasion, DC 12).
+
+
+### `ath_11_act2`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Hear what Hecuba wants written, and why (WIS · Insight, DC 12).
+
+
+### `ath_11_act3`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Explain why the manifest cannot be reconciled with the camp's record (INT · Investigation, DC 12).
+
+
+### `ath_11_act4`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Hold the ransom classification against the hospitality argument (CHA · Persuasion, DC 13).
+
+
+### `ath_11_act5`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Lay the full chain before Sweelinck (CHA, DC 12).
+
+
+### `ath_12_act1`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Tell the Nereid, in order, what Thetis did when she heard her son (INT · History, DC 14).
+
+
+### `ath_12_act2`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Give the old soldier the arc of Thetis's record without opening it (WIS · Insight, DC 12).
+
+
+### `ath_12_act3`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Hold the archive's standard against an impossible provenance (CHA · Persuasion, DC 13).
+
+
+### `ath_12_act4`
+
+**`desc`**
+
+> *Original:* The final transit is physical: the cylinder is sealed and will survive cold, but the road north in winter is genuinely dangerous, and Thetis's record — being divine-made — carries a faint cold weight that the Fighter can feel through the wrapping, like holding something that has been at the bottom of the sea. There is a river crossing near the German border, not flooded but frozen, with the ice uncertain in late winter.
+>
+> *Revised:* The last stretch is the road north in winter, and it is genuinely dangerous. The cylinder is sealed and will survive the cold, but Thetis's record, being divine-made, has a faint cold weight you can feel through the wrapping, like something brought up from the bottom of the sea. Near the German border the river is not flooded but frozen, and the ice is uncertain in late winter.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Read the ice and cross the frozen river (STR · Athletics, DC 15).
+
+**`passText`**
+
+> *Original:* The Fighter reads the ice correctly and crosses without breaking through. The cylinder arrives cold and dry and sealed.
+>
+> *Revised:* You read the ice correctly and cross without breaking through. The cylinder arrives cold and dry and sealed.
+
+**`failText`**
+
+> *Original:* The ice gives at the center; the Fighter goes in to the waist; the cylinder is held above water; Thetis's record stays dry but the Fighter arrives at Weimar half-frozen. Sweelinck opens the door and says nothing for a moment.
+>
+> *Revised:* The ice gives at the center and you go in to the waist, the cylinder held above the water. Thetis's record stays dry. You reach Weimar half-frozen, and Sweelinck opens the door and says nothing for a moment.
+
+
+### `ath_12_act5`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Lay the full chain before Sweelinck (CHA, DC 12).
 
 ---
 
