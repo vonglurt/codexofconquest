@@ -220,13 +220,13 @@ draft that added deltas by hand was wrong on four rows.
 
 | Measure | Start of day | Now |
 |---|---:|---:|
-| Arcs through the pass | 0 | 30 (+10 ADA titles) |
-| Fields written by textpack | 0 | 268 (sum of the apply receipts) |
+| Arcs through the pass | 0 | 37 (+10 ADA titles) |
+| Fields written by textpack | 0 | 335 (sum of the apply receipts) |
 | Quests | 2,853 | 2,723 (130 twins retired: §TEXT-03 65, §TEXT-05 65) |
 | Arcs (textpack rule) | 2,703 (old rule) | 644 |
-| Quests with DC in `desc` | 267 | 121 (41 by rewrite, 105 retired with the twins), in 36 arcs |
-| Quests calling the player "the Fighter" | 221 | 207 |
-| `desc`s promising a fight no data runs | 16 | 10 (2 rewritten, 4 retired with the twins) |
+| Quests with DC in `desc` | 267 | 93 (69 by rewrite, 105 retired with the twins), in 29 arcs |
+| Quests calling the player "the Fighter" | 221 | 202 |
+| `desc`s promising a fight no data runs | 16 | 7 (5 rewritten, 4 retired with the twins) |
 | Twin arc pairs sharing text | 13 | 0 |
 | Reworded twin arc pairs (§TEXT-05) | 13 | 0 (user deleted the 65 plain quests, `b7a73de9`) |
 | Prefixed skill names | 4 | 0 |
@@ -317,6 +317,75 @@ Two of §TEXT-02's unbacked-fight quests (`ath01_act3`, `ath02_act4`) left with 
 so that row now lists 10. The hand-off pattern — the agent prepares the census, the exact
 command and the expected count; the user runs it — is D18.
 
+### IV-J. Ninth pass — Dante's first seven stories (2026-12-02)
+
+After §TEXT-05 the census was recounted from disk: **121 quests in 36 arcs** still carried their
+DC in `desc`, and the largest block was Dante, `flr01`–`flr07`: 35 quests, 28 with a DC in the
+prose, none with a hint, and three with a combat stat line that no data runs. This pass took
+all seven arcs as one pack (35 quests, 175 fields pulled, 67 written).
+
+| Arc | Source (Inferno) | Shape (P4) | Antagonist (P6) | Bookend (P8) |
+|---|---|---|---|---|
+| `flr01` | Pier della Vigna, the wood of the suicides (XIII) | Hero's journey, monastery → Weimar | courtiers who forged the treason charge, and every office that would bury the proof | the seal "cold from the floor" → filed in the general section |
+| `flr02` | Brunetto Latini (XV) | Problem–Agitation–Solution | the Venetian dealer's forty-eight-hour guild right | the last line of the *Tesoretto* → "Maestro Brunetto would be glad" |
+| `flr03` | Francesca (V) | And–But–Therefore | the Malatesta heir's representative, category by category | "a French romance, unspecified" → "has no missing page" |
+| `flr04` | Bocca degli Abati (XXXII) | Save the Cat, compressed | the Abati family's challenges | thirty years unheard → a category of his own |
+| `flr05` | the neutrals of the Vestibule (III) | And–But–Therefore | the White Guelph's petition | "abstention" → "the distinction is a date" |
+| `flr06` | Ugolino and Ruggieri (XXXIII) | Problem–Agitation–Solution | the Ruggieri estate and its writ | page three → "The Tower is in Dante" |
+| `flr07` | not certain: no canto is named in the text (§TEXT-01 asks the user) | Hero's journey | the merchants' heirs and their lawyer | the cracking cliff → "objects that outlasted their categories" |
+
+**What changed, by repair (directive §Stub repair).**
+
+| Repair | Count | Example |
+|---|---:|---|
+| `hint` added in the house form | 35 | `flr04_act3`: *Find the category on the wall behind the clerk (WIS · Insight, DC 11).* |
+| stage-direction `desc` → prose, DC moved out | 30 | `flr01_act4`: "A harbor fire blocks the direct route … Athletics DC 13 to navigate the blocked district in time." → "Smoke over the harbor: a warehouse fire has closed the direct road to the city registrar, and the registrar seals his book at the second bell." |
+| "the Fighter" → "you" | 5 | `flr02_act3`: "He asks the Fighter to read him the last line" → "asks you to read him the last line" |
+| combat stat line removed | 3 | `flr02_act4` "Combat 2× AC 12 HP 20.", `flr06_act3` "Combat 2× AC 13 HP 22.", `flr01_act3` "combat 2× AC 13 HP 18 if failed" |
+| text squared with itself | 2 | `flr02_act4` `passText` "Both riders are down" against a `desc` of three riders; `flr01_act3` `failText` "while the fight is happening" with no fight in data |
+
+**Skills (D16).** The prose named the skill in 21 of the 28 DC sentences (Insight, Persuasion,
+Athletics), each consistent with its bit's stat. The seven bare "WIS DC 11/12" sentences and the
+five closing Weimar quests took Insight, which is what every named WIS check in these arcs
+tests; `flr02_act4`, a STR check with no DC in its prose, took Athletics like the other four
+STR quests. No skill name outside the corpus's 24 was used.
+
+**The three fights (D19).** Two of them, `flr02_act4` and `flr06_act3`, are STR checks whose
+`passText` already narrates the riders going down, so the check *is* the fight, as with
+`flr_09`'s retainers in §IV-I; the stat line left, the riders stayed. The third, `flr01_act3`,
+is a CHA check that promised a fight "if failed"; its `failText` now has the soldiers hold the
+desk instead. §TEXT-02 drops from 10 to 7.
+
+```
+$ ./bin/api textpack apply build/textpack/flr01-07.edit.txt --dry
+…
+✓ dry run — would write 67 field(s) · 0 unchanged
+$ ./bin/api textpack apply build/textpack/flr01-07.edit.txt
+✓ written 67 field(s) · 0 unchanged · autoSaved
+$ npm run check:walk --prefix src
+✓ 46/46 gates green
+```
+
+One example in full, `flr01_act1`, the opening of the set:
+
+> *Original `desc`:* The last monk of a dissolving monastery, Brother Tommaso, presents a sealed
+> packet bearing the imperial chancellery device — a sworn deposition naming the courtiers who
+> fabricated the treason charges against Pier della Vigna. The seal has never been broken. The
+> packet has been under the monastery floor for fifty years. Insight DC 12: understand why it
+> must reach the general record, not restricted access.
+>
+> *Revised `desc`:* The packet has been under the monastery floor for fifty years, and the seal
+> has never been broken. Brother Tommaso, the last monk of a dissolving house, sets it on the
+> table: the imperial chancellery device in cracked red wax. Inside is a sworn deposition naming
+> the courtiers who fabricated the treason charges against Pier della Vigna. He will hand it only
+> to someone who understands why it belongs in the general record, not restricted access.
+>
+> *New `hint`:* Show Brother Tommaso you see why the general record matters (WIS · Insight, DC 12).
+
+The hook (P1) moves to the front: fifty years under a floor is a question. The red wax is the
+word picture (P3), and the `passText` already pays it off ("The seal is cold from the floor").
+All the appendix entries are in Appendix I.
+
 ## V. Considerations
 
 1. **Text is interface.** The field table is written per moment of play, not per quest. A
@@ -373,6 +442,7 @@ agent under the directive, or the data (when the game's own fields settled it).
 | D16 | A hint's skill comes from the bit when it names one; otherwise from the scene, and only from the 24 skill names the corpus already uses | agent | bits in these arcs carry a stat and a DC but no skill; inventing a skill name would teach the player a skill that does not exist | `ath_08_act3` (INT, a theologian's argument) → `(INT · Religion, DC 13)`; Religion is used once elsewhere |
 | D17 | D13's rule (keep the gated twin) is not extended to a new family without the user | permission check + user | the second twin set (§TEXT-05) has the same profile, but an approval for 65 deletions is not an approval for 65 more; the session refused the attempt | §TEXT-05 filed 🟠 ASK with the census attached |
 | D18 | A destructive bulk step the session will not run is handed to the user as one copy-paste line, with the census beside it and the count to expect after | user + agent | the user prefers to run terminal commands; a one-line `for … ./bin/api del` and `count quests → 2,723` let them check the result without trusting the agent | the user ran it; the agent verified 2,723 from disk, gates 46/46, then closed §TEXT-05 |
+| D19 | A combat stat line in a `desc` whose STR check already narrates the fight is removed and the opponents kept; one on a non-STR check loses the fight from every field | agent | §TEXT-02's rule (the text may not promise what the engine does not run), applied the way §IV-I read `flr_09`: a check that resolves a confrontation is the confrontation | `flr02_act4`, `flr06_act3` keep their riders; `flr01_act3`'s soldiers hold the desk; §TEXT-02 10 → 7 |
 
 ## VII. Conclusion
 
@@ -2319,6 +2389,518 @@ the text reads without changing what the game does. The remaining arcs are §TEX
 > *Original:* *(absent)*
 >
 > *Revised:* Account to Sweelinck for the register and its comparison (CHA, DC 12).
+
+## Appendix I — ninth pass, original and revised
+
+Every field the `flr01`–`flr07` pack wrote, in pack order. Titles, `passText`s and `failText`s not listed were left as written.
+
+
+### `flr01_act1`
+
+**`desc`**
+
+> *Original:* The last monk of a dissolving monastery, Brother Tommaso, presents a sealed packet bearing the imperial chancellery device — a sworn deposition naming the courtiers who fabricated the treason charges against Pier della Vigna. The seal has never been broken. The packet has been under the monastery floor for fifty years. Insight DC 12: understand why it must reach the general record, not restricted access.
+>
+> *Revised:* The packet has been under the monastery floor for fifty years, and the seal has never been broken. Brother Tommaso, the last monk of a dissolving house, sets it on the table: the imperial chancellery device in cracked red wax. Inside is a sworn deposition naming the courtiers who fabricated the treason charges against Pier della Vigna. He will hand it only to someone who understands why it belongs in the general record, not restricted access.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Show Brother Tommaso you see why the general record matters (WIS · Insight, DC 12).
+
+
+### `flr01_act2`
+
+**`desc`**
+
+> *Original:* A papal courier checking correspondence from dissolved institutions stops the Fighter at the road-gate. He wants to catalogue the packet as dissolved-monastery property subject to papal inventory. The monastery never officially possessed the document — it was stored, not owned. Persuasion DC 13.
+>
+> *Revised:* A papal courier is checking correspondence from dissolved institutions at the Palermo road-gate, and he stops you. He wants the packet catalogued as monastery property, subject to papal inventory. The monastery never owned the document. It only kept it.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Convince the courier the packet was stored, not owned (CHA · Persuasion, DC 13).
+
+
+### `flr01_act3`
+
+**`desc`**
+
+> *Original:* The archive keeper is about to enter the document in restricted intake when a papal notary with two soldiers intervenes. The notary's authority covers documents from imperial chanceries; the deposition is testimony about imperial chancery conduct, not an imperial document itself. Persuasion DC 14; combat 2× AC 13 HP 18 if failed.
+>
+> *Revised:* The archive keeper has the intake book open at the restricted column when a papal notary walks in with two soldiers behind him. His authority covers documents from imperial chanceries. The deposition is not one: it is testimony about how an imperial chancery behaved.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Draw the line for the notary between a chancery document and testimony about one (CHA · Persuasion, DC 14).
+
+**`failText`**
+
+> *Original:* Two soldiers. The archive keeper files it in restricted intake while the fight is happening. You retrieve it from restricted intake one day later through a procedural request. It has been filed — just in the wrong column, for now.
+>
+> *Revised:* The notary does not move, and the soldiers stand between you and the desk while the keeper files the packet as restricted. A procedural request gets it out the next day. It has been filed, only in the wrong column, for now.
+
+
+### `flr01_act4`
+
+**`desc`**
+
+> *Original:* A harbor fire blocks the direct route to the city registrar; the registrar closes at the second bell. Athletics DC 13 to navigate the blocked district in time.
+>
+> *Revised:* Smoke over the harbor: a warehouse fire has closed the direct road to the city registrar, and the registrar seals his book at the second bell.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Find a way through the burning district before the second bell (STR · Athletics, DC 13).
+
+
+### `flr01_act5`
+
+**`desc`**
+
+> *Original:* Weimar archive. Sweelinck must decide between general and restricted filing. Insight DC 12: a specific precedent written on the wall behind the filing clerk gives Sweelinck legal cover for general intake. Recognize it before he asks.
+>
+> *Revised:* Weimar. Sweelinck holds the packet over two trays, general and restricted, and has not yet chosen. A precedent painted on the wall behind his filing clerk would give him cover for general intake, if someone points to it before he has to ask.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Find the precedent on the wall before Sweelinck asks (WIS · Insight, DC 12).
+
+
+### `flr02_act1`
+
+**`desc`**
+
+> *Original:* The late notary's estate, Florence. Executor Bernardo explains the Venetian dealer's advance knowledge and the authentication problem: only Ser Goffredo da Prato can confirm Brunetto's hand, and the dealer's guild right of first examination — filed tomorrow — gives him forty-eight hours to suppress the manuscript's publication. WIS DC 12: understand the forty-eight hour window before Bernardo explains it.
+>
+> *Revised:* A Venetian dealer knew about the manuscript before the notary's family did. In the late notary's house in Florence, executor Bernardo unwraps the oilskin: folios in Brunetto Latini's hand, which only Ser Goffredo da Prato can still confirm. The dealer files his guild right of first examination tomorrow, and that gives him forty-eight hours to bury the manuscript.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Grasp the forty-eight-hour window before Bernardo has to spell it out (WIS · Insight, DC 12).
+
+
+### `flr02_act2`
+
+**`desc`**
+
+> *Original:* The road to Ser Goffredo's villa. The dealer's representative Giacomo intercepts with a reasonable offer: his employer has better archive facilities in Venice. Without Ser Goffredo's authentication, the dealer's archive cannot accept the manuscript as genuine either. Persuasion DC 12.
+>
+> *Revised:* On the road to Ser Goffredo's villa the dealer's man Giacomo rides up beside you with a reasonable offer. His employer has better archive facilities in Venice. His employer also has no way to prove the manuscript genuine without Ser Goffredo.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Turn Giacomo's offer against him (CHA · Persuasion, DC 12).
+
+
+### `flr02_act3`
+
+**`desc`**
+
+> *Original:* Ser Goffredo's hillside villa. He reads the manuscript for twenty minutes. He found the doubled 'l' in villano — Brunetto's characteristic hand. He asks the Fighter to read him the last line of the Tesoretto. Insight DC 12: know the last line.
+>
+> *Revised:* Ser Goffredo reads for twenty minutes in a villa that smells of cut hay. He stops at the doubled 'l' in villano, Brunetto's habit, and smiles. Then he closes his eyes and asks you to read him the last line of the Tesoretto.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Read him the last line, not one near it (WIS · Insight, DC 12).
+
+
+### `flr02_act4`
+
+**`desc`**
+
+> *Original:* Two hours south of the villa, afternoon. Three of the dealer's hired riders in the vineyard section. Combat 2× AC 12 HP 20. The authentication leaf is sealed inside the oilskin — the riders do not know it is there.
+>
+> *Revised:* Two hours south of the villa, in the vineyard rows, three of the dealer's riders are waiting in the afternoon heat. They want the oilskin. They do not know the authentication leaf is sealed inside it.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Get the oilskin past the riders (STR · Athletics, DC 13).
+
+**`passText`**
+
+> *Original:* Both riders are down. The oilskin is intact. Florence at nightfall.
+>
+> *Revised:* Two riders are down and the third has turned his horse for Venice. The oilskin is intact. Florence by nightfall.
+
+
+### `flr02_act5`
+
+**`desc`**
+
+> *Original:* The civic archive's literary intake desk. Ser Aldo has been told about the dealer's interest. He is deciding whether Ser Goffredo's authentication — dated this morning — is sufficient for general literary classification. WIS DC 11: understand that a living-witness attestation dated today changes the procedural category.
+>
+> *Revised:* Ser Aldo at the Florence civic archive's literary desk has already heard about the dealer. He is weighing whether Ser Goffredo's authentication, dated this morning, is enough for general literary classification. A living witness's attestation dated today changes the procedural category, if he sees it that way.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Show Ser Aldo what today's date on the attestation changes (WIS · Insight, DC 11).
+
+
+### `flr03_act1`
+
+**`desc`**
+
+> *Original:* The Malatesta library, Rimini. Executor Matteo is cataloguing the estate. He is about to enter a specific volume as 'a French romance, unspecified' — an entry that makes it invisible to any later search. Francesca's niece Agnese has written a sealed account naming the book by its missing page. WIS DC 11: understand why the account changes the volume's legal category.
+>
+> *Revised:* A book is about to be catalogued so that no one will ever find it. In the Malatesta library at Rimini, executor Matteo has his pen over the entry 'a French romance, unspecified'. Francesca's niece Agnese waits by the door with a sealed account that names the book by its missing page.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Understand why Agnese's account changes the volume's legal category (WIS · Insight, DC 11).
+
+
+### `flr03_act2`
+
+**`desc`**
+
+> *Original:* Matteo is reaching for his seal. The account changes the volume's legal category from estate property to material evidence, requiring him to hold it for registry review. Persuasion DC 12: explain this without accusing him of bad faith.
+>
+> *Revised:* Matteo is reaching for his seal. Agnese's account turns the volume from estate property into material evidence, and material evidence must be held for registry review. He is not a bad man, and he will not take being called one.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Explain the category to Matteo without accusing him of bad faith (CHA · Persuasion, DC 12).
+
+
+### `flr03_act3`
+
+**`desc`**
+
+> *Original:* Rimini civic inheritance registry. The Malatesta heir's representative wants the account filed in supplementary correspondence — not primary evidence. Supplementary correspondence can be ignored; primary evidence cannot. Insight DC 12: determine what he is actually contesting.
+>
+> *Revised:* At the Rimini inheritance registry, the Malatesta heir's representative asks politely that the account be filed as supplementary correspondence. Supplementary correspondence can be ignored. Primary evidence cannot.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Work out what the representative is really contesting (WIS · Insight, DC 12).
+
+
+### `flr03_act4`
+
+**`desc`**
+
+> *Original:* The harbor road south. The heir's representative has a faster horse and the mail ship captain's ear. He is at the harbor when the Fighter arrives. Athletics DC 13: reach the captain before his version of what the Fighter carries is already lodged.
+>
+> *Revised:* The heir's representative has the faster horse and the mail-ship captain's ear. On the harbor road south he is already ahead of you, carrying his own version of what you carry.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Reach the captain before the representative's version is lodged (STR · Athletics, DC 13).
+
+
+### `flr03_act5`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Help Sweelinck place the account where it belongs (WIS · Insight, DC 11).
+
+
+### `flr04_act1`
+
+**`desc`**
+
+> *Original:* A small house on the Arno's south bank. Enrico di Giacomo, eighty-three, in a chair. He saw Bocca degli Abati's sword turn at Montaperti, September 4, 1260. He told a magistrate thirty years ago; not heard. He dictated the deposition this morning. 'The official history of Montaperti closes in three weeks. I need it in before the closing.' WIS DC 11.
+>
+> *Revised:* Enrico di Giacomo is eighty-three and has waited thirty years for someone to listen. In a small house on the Arno's south bank he sits with a deposition he dictated this morning: at Montaperti, on 4 September 1260, he watched Bocca degli Abati's sword turn. A magistrate heard him once and wrote nothing down. 'The official history of Montaperti closes in three weeks. I need it in before the closing.'
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Take the deposition in the spirit Enrico gives it (WIS · Insight, DC 11).
+
+
+### `flr04_act2`
+
+**`desc`**
+
+> *Original:* Outside Enrico's house. An Abati family member steps in front of the Fighter. He is legally correct: testimony this old, from a partisan source, is not admissible without corroboration. But admissibility is for courts; the civic record is not a court — it receives documents. Persuasion DC 13.
+>
+> *Revised:* Outside Enrico's door, a man of the Abati family steps into your path. He is right that testimony this old, from a partisan witness, is not admissible without corroboration. But admissibility is for courts, and the civic record is not a court. It receives documents.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Talk your way past the Abati man (CHA · Persuasion, DC 13).
+
+
+### `flr04_act3`
+
+**`desc`**
+
+> *Original:* Florentine civic archive intake desk. The twenty-two-year-old intake clerk has been told all Montaperti additions need senior review — a committee that meets monthly, past the three-week closing date. But a dying declaration with a notary's seal, filed within twenty-four hours of dictation, is a specific category that bypasses the flag. Insight DC 11: find the category written on the wall behind the clerk's desk.
+>
+> *Revised:* The intake clerk at the Florentine civic archive is twenty-two and has been told that every Montaperti addition goes to senior review, a committee that meets monthly, after the closing date. One category gets around the flag: a dying declaration under a notary's seal, filed within a day of dictation. It is painted on the wall behind his desk.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Find the category on the wall behind the clerk (WIS · Insight, DC 11).
+
+
+### `flr04_act4`
+
+**`desc`**
+
+> *Original:* Road north. The Abati filed a challenge with the Venice territorial court; it will freeze the Florentine entry unless a corroborating document is filed in Venice within forty-eight hours. The notary has a second witness statement — a farrier who saw the same moment. Athletics DC 13: reach Venice in the window.
+>
+> *Revised:* The Abati have filed a challenge with the Venice territorial court. Unless a corroborating document is filed in Venice within forty-eight hours, it will freeze the Florentine entry. The notary gives you a second statement, from a farrier who saw the same moment.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Ride hard enough to reach Venice inside the window (STR · Athletics, DC 13).
+
+
+### `flr04_act5`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Help Sweelinck find the deposition its own category (WIS · Insight, DC 11).
+
+
+### `flr05_act1`
+
+**`desc`**
+
+> *Original:* A private room near the civic archive. Giacomo explains: his father's formal position statement is dated November 15, 1300 — three weeks before the Jubilee faction schism of December 8. The civic archive filed it as political abstention. The dates prove otherwise. The supplement closes today. WIS DC 11: understand immediately why the date is the entire argument.
+>
+> *Revised:* Giacomo's father went down in the record as a man who refused to choose. In a private room near the civic archive Giacomo lays out the position statement, dated 15 November 1300, three weeks before the Jubilee schism of 8 December. The archive filed it as political abstention. The supplement closes today.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* See why the date is the whole argument (WIS · Insight, DC 11).
+
+
+### `flr05_act2`
+
+**`desc`**
+
+> *Original:* Supplement editor Messer Ottaviano: 'Three weeks is not a political issue.' He is making an editorial argument. The counter is archival: a pre-schism document and a post-schism abstention are different categories because the schism is what gives abstention its meaning. Persuasion DC 12.
+>
+> *Revised:* Messer Ottaviano, editor of the supplement, does not look up from his proofs: 'Three weeks is not a political issue.' His argument is editorial. Yours is archival: before the schism, abstaining from it meant nothing, so a pre-schism statement cannot be an abstention.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Win Ottaviano round to the category correction (CHA · Persuasion, DC 12).
+
+
+### `flr05_act3`
+
+**`desc`**
+
+> *Original:* Florentine civil registry. The clerk wants a contemporary witness attestation — a dated letter confirming the document existed before the schism. Giacomo has one: a correspondent's letter from two weeks before December 8 discussing the position statement in the context of 'factions that are beginning to form.' Insight DC 11: recognize the clerk needs the letter, not an argument.
+>
+> *Revised:* The clerk at the Florentine civil registry wants a contemporary witness: a dated letter proving the statement existed before the schism. Giacomo has one in his coat, written two weeks before 8 December, about 'factions that are beginning to form'.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Recognize the clerk needs the letter, not an argument (WIS · Insight, DC 11).
+
+
+### `flr05_act4`
+
+**`desc`**
+
+> *Original:* The Venice territorial court jurisdiction. The White Guelph has filed a challenge that will succeed if it reaches Venice before the amended entry. Athletics DC 12: reach Venice before the petition window opens.
+>
+> *Revised:* A White Guelph has filed a challenge with the Venice territorial court. If it reaches Venice before the amended entry does, it will succeed.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Reach Venice before the petition window opens (STR · Athletics, DC 12).
+
+
+### `flr05_act5`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Help Sweelinck file the date where it will be read (WIS · Insight, DC 11).
+
+
+### `flr06_act1`
+
+**`desc`**
+
+> *Original:* Lorenzo's house, Pisa. Fra Bartolomeo's account names the specific civil treason charge terms Archbishop Ruggieri used against Ugolino — civil, not ecclesiastical, which meant no appeal to Rome. The Ruggieri heir died without a direct heir last month; the estate is in probate. File the transcript in the inheritance court before the probate window closes. WIS DC 11.
+>
+> *Revised:* In Lorenzo's house in Pisa, a friar's transcript lies open at page three. Fra Bartolomeo wrote down the charge Archbishop Ruggieri brought against Ugolino: civil treason, not ecclesiastical, so there could be no appeal to Rome. The last Ruggieri heir died last month, the estate is in probate, and the transcript must reach the inheritance court before the window closes.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* See what the civil charge was designed to do (WIS · Insight, DC 11).
+
+
+### `flr06_act2`
+
+**`desc`**
+
+> *Original:* Pisan inheritance court. A Ruggieri estate representative objects: the transcript relates to events from 1289, seventy-five years before the current probate, and is collateral character evidence. The counter: the specific charges bear directly on whether the estate includes properties seized from the Ugolino family under those charges — foundational, not collateral. Persuasion DC 13.
+>
+> *Revised:* At the Pisan inheritance court, a Ruggieri estate representative calls the transcript collateral: events of 1289, seventy-five years before this probate. But the charges decide whether the estate holds property seized from Ugolino's family under them. That makes the transcript foundational.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Show the clerk the transcript is foundational, not collateral (CHA · Persuasion, DC 13).
+
+
+### `flr06_act3`
+
+**`desc`**
+
+> *Original:* Pisa-Florence road. Three Ruggieri estate riders. The Fighter carries a certified copy — the original is in the probate file and cannot be suppressed. The writ the riders carry targets the original, which they do not have. Combat 2× AC 13 HP 22.
+>
+> *Revised:* Three Ruggieri estate riders block the Pisa–Florence road with a writ. The writ targets the original transcript, which is already in the probate file. You carry only a certified copy.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Get past the riders with the certified copy intact (STR · Athletics, DC 13).
+
+
+### `flr06_act4`
+
+**`desc`**
+
+> *Original:* Florentine civic archive — the 1289 political history section. The archivist needs a contemporaneity confirmation: Fra Bartolomeo's admission records show he was in Pisa in 1289-1290 and transferred to Bologna in March 1290. The Dominican house is two streets away. Insight DC 12: recognize he needs the record, not an argument.
+>
+> *Revised:* The archivist of the Florentine civic archive's 1289 section wants proof the friar was there. Fra Bartolomeo's admission records show him in Pisa in 1289–1290 and transferred to Bologna in March 1290. The Dominican house is two streets away.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Recognize the archivist needs the record, not an argument (WIS · Insight, DC 12).
+
+
+### `flr06_act5`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Help Sweelinck see the design on page three (WIS · Insight, DC 11).
+
+
+### `flr07_act1`
+
+**`desc`**
+
+> *Original:* A limestone cliff above the Arno valley. Stonecutter Rinaldo found carvings four years ago while quarrying — three decades of carved testimony: names, dates, fraudulent contract terms, carved where no court could erase them. The cliff face is fracturing. The rubbing is six feet of paper. 'Take it to whoever receives things that don't fit the categories.' WIS DC 11.
+>
+> *Revised:* Three decades of testimony are carved into a limestone cliff above the Arno valley, and the cliff is cracking. Rinaldo the stonecutter found the carvings four years ago while quarrying: names, dates, the terms of fraudulent contracts, cut where no court could erase them. He has taken a rubbing six feet long. 'Take it to whoever receives things that don't fit the categories.'
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Understand why every category failed Rinaldo (WIS · Insight, DC 11).
+
+
+### `flr07_act2`
+
+**`desc`**
+
+> *Original:* Pisan commercial court intake desk. A stonecutter's rubbing is not a primary document. But the commercial court has a historical commercial fraud category for documents that describe specific fraudulent clauses still in common use. Persuasion DC 12: argue the rubbing into the historical fraud category, not the artifact category.
+>
+> *Revised:* To the clerk at the Pisan commercial court, a stonecutter's rubbing is not a primary document. The court does keep a category for historical commercial fraud: documents describing fraudulent clauses still in use.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Argue the rubbing into historical fraud, not artifacts (CHA · Persuasion, DC 12).
+
+
+### `flr07_act3`
+
+**`desc`**
+
+> *Original:* A commercial lawyer hired by named merchants' descendants has issued a defamation opinion: carving names in stone is publication; the statute covers living persons; the merchants' heirs are living persons. But the named merchants are dead. The statute covers living persons at the time of the act, not their descendants. Insight DC 13: find the gap in the defamation opinion.
+>
+> *Revised:* The named merchants' descendants have hired a lawyer, and his opinion is ready: carving names in stone is publication, the defamation statute protects living persons, and the heirs are living. The merchants themselves are dead.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Find the gap in the defamation opinion (WIS · Insight, DC 13).
+
+
+### `flr07_act4`
+
+**`desc`**
+
+> *Original:* Venice harbor customs. The rubbing is six feet of paper in an oilskin tube — an unusual object under the assessable materials category. Rolling it out for inspection in the harbor air would damage it. Persuasion DC 12: satisfy customs without unrolling the rubbing in damaging conditions.
+>
+> *Revised:* Venice harbor customs wants to see inside the oilskin tube. Six feet of paper counts as assessable material, and the salt air on the quay would ruin the rubbing if it were unrolled here.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Satisfy customs without unrolling the rubbing on the quay (CHA · Persuasion, DC 12).
+
+
+### `flr07_act5`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Help Sweelinck give the rubbing a category it fits (WIS · Insight, DC 11).
+
 
 ---
 
