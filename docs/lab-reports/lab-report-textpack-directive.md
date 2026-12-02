@@ -184,7 +184,10 @@ Census after this pass: DC in `desc` **267 → 246**; "the Fighter" **221 → 21
 books (*Iliad* `ath08`–`12`, *Inferno* `flr08`–`11`, *Odyssey* `zth08`–`11`): 65 quests per
 family, same nodes, same checks. The underscore family is gated (52/65) and twice as long; the
 plain family is ungated (0/65) and condensed. Which stays is a content decision, asked of the
-user; neither family is edited until it is made.
+user. **Decided the same day: keep the underscore family.** A reference census found no plain id
+named elsewhere, no flag of theirs read outside the family, nothing downstream; the 65 were
+deleted through `./bin/api del` (`2a66188f`). Quests 2,853 → 2,788, arcs 670 → 657,
+shared-`passText` groups 13 → 0.
 
 ## V. Considerations
 

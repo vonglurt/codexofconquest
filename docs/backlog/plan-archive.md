@@ -19,6 +19,16 @@
 
 ---
 
+## Archived 2026-12-02 — §TEXT-03 (the user's call: keep the gated `_08`–`_12` tellings, retire the 65 plain twins)
+
+### §TEXT-03 — 13 arcs are told twice: `ath08`–`12`, `flr08`–`11`, `zth08`–`11` each have a twin `…_08`–`…_12` with identical pass/fail text (NEW 2026-12-02 during §TEXT-01, 🟠 ASK: which twin stays)
+
+- [x] ✅ SHIPPED 2026-12-02 `2a66188f` **§TEXT-03 — 65 quests in each family, the same stories at the same nodes with the same checks; 40 `passText`s are word-for-word shared.** Measured 2026-12-02: the plain family (`zth08_act1`…) has **0 of 65** quests gated and an average `desc` of **259** chars, every one carrying its DC in prose; the underscore family (`zth_08_act1`…) has **52 of 65** gated into act chains and an average `desc` of **527** chars. Both are live, so a player can take the same story twice at the same place. The plain family reads as a condensed copy made by a later pipeline pass. **Recommend:** keep the underscore family, retire the plain one (delete through `./bin/api del`, after a `check:questgraph` read for anything that gates on its flags), then give the survivors their §TEXT-01 pass. **The call is the user's:** which twin stays, or whether both stay as two tellings. **Verify:** the shared-`passText` census in `lab-report-textpack-directive.md` §IV-E returns 0 pairs.
+
+  **Closed:** the user chose the underscore family. Before deleting, no plain id was named elsewhere in `play.html`, none of the 65 flags was read outside the family, and nothing sat downstream. 65 quests deleted through `./bin/api del`; quests 2,853 → 2,788, arcs 670 → 657, shared-`passText` groups 13 → 0; 46/46 gates.
+
+---
+
 ## Archived 2026-10-08 — §DX-02hj (🟡 the recommendation: `X-COC-*` is the wire name and `X-R2H-*` rides alongside; edit.html reads new-then-old; the harness asserts both agree; dropping the old set is §DX-02hj-FU, a date)
 
 ### §DX-02hj — the `r2h → coc` rename reached the harness and not the wire (NEW 2026-08-25 during §DX-02hi, 🟡 ONE DESIGN CALL: rename the headers or keep them)
