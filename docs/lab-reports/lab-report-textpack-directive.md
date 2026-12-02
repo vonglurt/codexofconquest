@@ -221,7 +221,7 @@ draft that added deltas by hand was wrong on four rows.
 | Measure | Start of day | Now |
 |---|---:|---:|
 | Arcs through the pass | 0 | 66 (+10 ADA titles) |
-| Fields written by textpack | 0 | 546 (sum of the apply receipts) |
+| Fields written by textpack | 0 | 577 (sum of the apply receipts) |
 | Quests | 2,853 | 2,723 (130 twins retired: §TEXT-03 65, §TEXT-05 65) |
 | Arcs (textpack rule) | 2,703 (old rule) | 644 |
 | Quests with DC in `desc` | 267 | **0** (162 by rewrite, 105 retired with the twins) |
@@ -229,7 +229,7 @@ draft that added deltas by hand was wrong on four rows.
 | `desc`s promising a fight no data runs | 16 | 4 (8 rewritten, 4 retired with the twins) |
 | Twin arc pairs sharing text | 13 | 0 |
 | Reworded twin arc pairs (§TEXT-05) | 13 | 0 (user deleted the 65 plain quests, `b7a73de9`) |
-| Hints in the old form `STAT Skill DC n.` | — | 44 |
+| Hints in the old form `STAT Skill DC n.` | 48 | 17, all in the dead `blq_05`–`blq_10` stubs |
 | Prefixed skill names | 4 | 0 |
 | `check:walk` gates | 45 | 46 (`check:textpack`) |
 
@@ -549,6 +549,50 @@ $ npm run check:walk --prefix src
 **Next measure.** 44 hints elsewhere still carry the old form `STAT Skill DC n.` at their end
 (the Birka arcs this pass did not touch). They are the next repair: same rule, no `desc` change.
 
+### IV-N. Thirteenth pass — the old hint form (2026-12-02)
+
+§IV-M left 44 hints that end in the pipeline's old form, `… INT Investigation DC 12.`, outside
+any arc the pass had touched (re-counted at 48 with a looser pattern). One pack, hints only,
+no `desc` touched: **31 written**.
+
+**Census before writing.** Every hint's stat and DC were compared with the quest's own
+`skill_check` bit before the pack was built, and three kinds of disagreement turned up:
+
+| Kind | Quests | Rule |
+|---|---|---|
+| two stats offered ("CHA Persuasion or INT History DC 12") where the bit rolls one | 5 live `blq` hints (`blq_01_act5`, `blq_02_act1`, `blq_02_act2`, `blq_11_act1`, `blq_11_act2`) | name only the stat the data rolls (D24) |
+| prose stat differs from the bit | `blq_11_act3` (INT in prose, CHA in data) | the bit wins (D20) |
+| prose DC differs from the bit | `blq_11_act5` (DC 11 in prose, 12 in data) | the bit wins (D20) |
+
+After the rewrite all 31 agree with their bits on stat and DC (`MISMATCH` count 0).
+
+**One option lost, on purpose.** `blq_02_act2` read *"Avoid the watched gate or bluff past Nardo as
+a guild representative. DEX Stealth or CHA Persuasion DC 12."* The bit rolls DEX. A player who
+chose to bluff would still roll Dexterity, so the bluff was a promise the engine does not keep:
+
+> *Revised:* Slip past the watched gate before Nardo sees you (DEX · Stealth, DC 12).
+
+**Not touched: 17 dead stubs.** `blq_05`–`blq_10` keep the old form. They are `type:'skill_check'`
+with no `skill_check` bit and no schema; `_rollCeremonia` documents them as the retired legacy
+path ("the 30 dead blq_05–blq_10 book-stubs … gates never true"), and a permanent Wave-2ad test
+holds them legacy. A hint the player can never see is not worth a write; when those arcs are
+brought to life, their hints will be written against whatever bits they get.
+
+**A gate caught a ratchet.** `check:prosecodes` keeps an allowlist of prose tokens that sit
+beside a node code without being one. `quest_wis_06`'s old hint said *"at VS to choose: accept
+(WIS Insight DC 14)"*; the new one names Visby and drops the code, so the `WIS` entry became
+stale and the gate (correctly) failed until it was deleted. Ratchets that fail on stale
+exemptions are why this pass cannot leave silent leftovers.
+
+```
+$ ./bin/api textpack apply build/textpack/oldhints.edit.txt
+✓ written 31 field(s) · 0 unchanged · autoSaved
+$ npm run check:walk --prefix src
+✗ 45/46 · red: check:prosecodes ([stale-allow] quest:quest_wis_06.hint:WIS)
+$ npm run check:walk --prefix src -- --only check:prosecodes      # after deleting the entry
+✓ 1/1
+```
+
 ## V. Considerations
 
 1. **Text is interface.** The field table is written per moment of play, not per quest. A
@@ -610,6 +654,7 @@ agent under the directive, or the data (when the game's own fields settled it).
 | D21 | A node code that `undocumented-nodes.txt` lists is written `[node code]` when this report quotes an original | gate #44 + agent | a quote of a defect is not the node's documentation; leaving it in would shrink the §DX-02lq ratchet for a node nobody has described | §IV-K and Appendices J–K bracket the shrine's, the monastery's and the archive's codes; `check:nodehomes` green |
 | D22 | `flr07` parodies *Purgatorio* X–XII (the carved cliff, "visible speech"), with an echo of *Inferno* XVII's usurers | agent, research allowed by the user | no source file on this host; four clues in the arc's own text match X–XII | §IV-J row corrected; no text change (never explain the joke) |
 | D23 | `lis02_act1` and `lis06_act1`'s shared opening is kept as one recurring antagonist, not removed | user asked for a decision; agent | the beat is identical in both; one agent who follows every scholar's document out of Melinde is a villain with a record (P6) | `lis06_act1` names him as known by sight, order-independent; `lis02_act1` unchanged |
+| D24 | A hint that offers two stats names only the one the bit rolls; a narrative option tied to the other stat goes with it | agent | the engine rolls `sc.stat` alone; an option rolled on the wrong ability is a promise the game breaks | 5 `blq` hints; `blq_02_act2` loses its bluff |
 
 ## VII. Conclusion
 
