@@ -220,15 +220,16 @@ draft that added deltas by hand was wrong on four rows.
 
 | Measure | Start of day | Now |
 |---|---:|---:|
-| Arcs through the pass | 0 | 51 (+10 ADA titles) |
-| Fields written by textpack | 0 | 496 (sum of the apply receipts) |
+| Arcs through the pass | 0 | 66 (+10 ADA titles) |
+| Fields written by textpack | 0 | 546 (sum of the apply receipts) |
 | Quests | 2,853 | 2,723 (130 twins retired: §TEXT-03 65, §TEXT-05 65) |
 | Arcs (textpack rule) | 2,703 (old rule) | 644 |
-| Quests with DC in `desc` | 267 | 24 (138 by rewrite, 105 retired with the twins), in 15 arcs |
+| Quests with DC in `desc` | 267 | **0** (162 by rewrite, 105 retired with the twins) |
 | Quests calling the player "the Fighter" | 221 | 193 |
 | `desc`s promising a fight no data runs | 16 | 4 (8 rewritten, 4 retired with the twins) |
 | Twin arc pairs sharing text | 13 | 0 |
 | Reworded twin arc pairs (§TEXT-05) | 13 | 0 (user deleted the 65 plain quests, `b7a73de9`) |
+| Hints in the old form `STAT Skill DC n.` | — | 44 |
 | Prefixed skill names | 4 | 0 |
 | `check:walk` gates | 45 | 46 (`check:textpack`) |
 
@@ -332,7 +333,7 @@ all seven arcs as one pack (35 quests, 175 fields pulled, 67 written).
 | `flr04` | Bocca degli Abati (XXXII) | Save the Cat, compressed | the Abati family's challenges | thirty years unheard → a category of his own |
 | `flr05` | the neutrals of the Vestibule (III) | And–But–Therefore | the White Guelph's petition | "abstention" → "the distinction is a date" |
 | `flr06` | Ugolino and Ruggieri (XXXIII) | Problem–Agitation–Solution | the Ruggieri estate and its writ | page three → "The Tower is in Dante" |
-| `flr07` | not certain: no canto is named in the text (§TEXT-01 asks the user) | Hero's journey | the merchants' heirs and their lawyer | the cracking cliff → "objects that outlasted their categories" |
+| `flr07` | *Purgatorio* X–XII, the carved cliff of the proud (D22, §IV-M) | Hero's journey | the merchants' heirs and their lawyer | the cracking cliff → "objects that outlasted their categories" |
 
 **What changed, by repair (directive §Stub repair).**
 
@@ -488,6 +489,66 @@ $ npm run check:walk --prefix src -- --only check:npcregs --timeout 300000
 
 Every field is in Appendix K; node codes in quoted originals are bracketed the same way.
 
+### IV-M. Twelfth pass — two answers, and the last dice in a description (2026-12-02)
+
+**`flr07`'s source (D22).** The user allowed research. `vendor/1367-sources/` is not on this
+host and no repo doc names the episode, so the reading rests on the text and on Dante. Every
+clue points to *Purgatorio* X–XII, the terrace of the proud:
+
+| Clue in `flr07` | Dante |
+|---|---|
+| testimony carved into a cliff face "where no court could erase" it | the reliefs God carved into the cliff wall, *visibile parlare*, "visible speech" (X) |
+| names cut in stone, "a single word after each" | the carved pavement of fallen pride, one example per stone (XII) |
+| named merchant families, and heirs who sue | the usurers of *Inferno* XVII, known only by the family arms on their purses |
+| Sweelinck: "objects that outlasted their categories" | the carvings outlast the proud they judge |
+
+Confidence: high for the carved cliff (X–XII), lower for the usurers' echo. The §IV-J table
+row is corrected. No `flr07` text changes: the arc's images already point at the carving, and
+naming Dante in the text would explain the joke.
+
+**`lis02_act1` and `lis06_act1` (D23).** The user asked for a decision, one or the other.
+Decision: **keep the echo and make it a record.** Both arcs open in Melinde with a Tangier
+agent who has watched the trading district for three weeks and follows the document, not the
+friar. Two copies of one beat read as a pipeline repeat. One man who follows *every* scholar's
+document out of Melinde is an antagonist with a record (P6). `lis06_act1` now says so without
+depending on play order (the arcs are ungated, so either may come first):
+
+> *Revised:* … The friar knows the Tangier agent in the trading district by sight now.
+> Whatever leaves Melinde in a scholar's hands, he follows.
+
+`lis02_act1` is unchanged: it is the first sighting in either order.
+
+**The last 24.** The remaining DC-in-`desc` quests were 22 Birka and 1367 quests, which already
+had hints that repeated the dice in the old form (`… INT Investigation DC 12.`), and two
+`ath_c` crossings with no hint. 50 fields: 23 descs lose the dice clause and keep their
+sentence; 24 hints move to the house form; the four 1367 hints, already in voice, keep every
+word and gain the check:
+
+> *Original `hint`:* The pamphlet is inside your coat. The bishop's man is looking at your face, not your coat.
+> *Original `desc` tail:* … past a bishop's checkpoint. DC 13 Deception.
+>
+> *Revised `hint`:* The pamphlet is inside your coat. The bishop's man is looking at your face, not your coat (CHA · Deception, DC 13).
+
+Two retired codes left player text on the way: `quest_hunt2_01`/`02` said "the J1 fork road"
+(junction `J1` was removed from `NODE_MAP`; the quest sits at the Midlands Road Fork), and
+`quest_wis_03` said "SB chart room" (Keel's ship; now "Keel's chart room").
+
+**A gate caught a quote.** `check:anchors` went red: a §WISDOM-01 row in Phase 1 anchors its
+argument on `quest_wis_04`'s hint *text*, which this pass reworded. The anchor now quotes the
+new hint, which still names Visby, so the row's argument stands.
+
+```
+$ ./bin/api textpack apply build/textpack/dc-last.edit.txt
+✓ written 50 field(s) · 0 unchanged · autoSaved
+quests with DC in desc: 0
+$ npm run check:walk --prefix src
+✗ 45/46 · red: check:anchors          # then the anchor fix
+✓ check:anchors 1/1
+```
+
+**Next measure.** 44 hints elsewhere still carry the old form `STAT Skill DC n.` at their end
+(the Birka arcs this pass did not touch). They are the next repair: same rule, no `desc` change.
+
 ## V. Considerations
 
 1. **Text is interface.** The field table is written per moment of play, not per quest. A
@@ -547,6 +608,8 @@ agent under the directive, or the data (when the game's own fields settled it).
 | D19 | A combat stat line in a `desc` whose STR check already narrates the fight is removed and the opponents kept; one on a non-STR check loses the fight from every field | agent | §TEXT-02's rule (the text may not promise what the engine does not run), applied the way §IV-I read `flr_09`: a check that resolves a confrontation is the confrontation | `flr02_act4`, `flr06_act3` keep their riders; `flr01_act3`'s soldiers hold the desk; §TEXT-02 10 → 7 |
 | D20 | When the prose names a skill whose ability differs from the bit's stat, the hint follows the bit and picks a skill of that stat | agent | the roll prints `sc.skill \|\| sc.stat`; these bits carry WIS and no skill, so the player rolls WIS whatever the prose says | `jrs03_act5`, `jrs04_act5`, `jrs06_act5` ("Investigation"), `jrs05_act5` ("Religion") → `(WIS · Insight, DC 11)` |
 | D21 | A node code that `undocumented-nodes.txt` lists is written `[node code]` when this report quotes an original | gate #44 + agent | a quote of a defect is not the node's documentation; leaving it in would shrink the §DX-02lq ratchet for a node nobody has described | §IV-K and Appendices J–K bracket the shrine's, the monastery's and the archive's codes; `check:nodehomes` green |
+| D22 | `flr07` parodies *Purgatorio* X–XII (the carved cliff, "visible speech"), with an echo of *Inferno* XVII's usurers | agent, research allowed by the user | no source file on this host; four clues in the arc's own text match X–XII | §IV-J row corrected; no text change (never explain the joke) |
+| D23 | `lis02_act1` and `lis06_act1`'s shared opening is kept as one recurring antagonist, not removed | user asked for a decision; agent | the beat is identical in both; one agent who follows every scholar's document out of Melinde is a villain with a record (P6) | `lis06_act1` names him as known by sight, order-independent; `lis02_act1` unchanged |
 
 ## VII. Conclusion
 
