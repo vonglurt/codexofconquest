@@ -220,14 +220,16 @@ draft that added deltas by hand was wrong on four rows.
 
 | Measure | Start of day | Now |
 |---|---:|---:|
-| Arcs through the pass | 0 | 26 (+10 ADA titles) |
-| Fields written by textpack | 0 | 246 (sum of the apply receipts) |
+| Arcs through the pass | 0 | 30 (+10 ADA titles) |
+| Fields written by textpack | 0 | 268 (sum of the apply receipts) |
 | Quests | 2,853 | 2,788 (65 twins retired) |
 | Arcs (textpack rule) | 2,703 (old rule) | 657 |
 | Quests with DC in `desc` | 267 | 180 (41 by rewrite, 46 retired with the twins) |
-| Quests calling the player "the Fighter" | 221 | 212 |
+| Quests calling the player "the Fighter" | 221 | 210 |
 | `desc`s promising a fight no data runs | 16 | 12 (2 rewritten, 2 retired with the twins) |
 | Twin arc pairs sharing text | 13 | 0 |
+| Reworded twin arc pairs (§TEXT-05) | — | 13, awaiting the user |
+| Prefixed skill names | 4 | 0 |
 | `check:walk` gates | 45 | 46 (`check:textpack`) |
 
 ### IV-H. Seventh pass — the fuller Iliad (2026-12-02)
@@ -258,6 +260,49 @@ names the corpus actually uses. The census found 24 distinct names over 283 name
 four that repeat their stat (`"INT Investigation"`, `"WIS Perception"`, `"INT Arcana"` ×2),
 which the roll line prints verbatim. Filed as a 🟢 data fix.
 
+### IV-I. Eighth pass — the fuller Dante, a data fix, and a second twin set (2026-12-02)
+
+**`flr_08`–`flr_11` (22 fields).** The Inferno, Purgatorio and Paradiso twins kept by §TEXT-03:
+20 hints, and "the Fighter" → "you" in two `desc`s. Two STR quests narrate guards going down in
+their `passText` ("Both retainers are down."); that is the check resolving the confrontation,
+not a promised extra fight, so D8 does not apply and the text stays.
+
+**§TEXT-04 shipped (`aa7b339f`).** The four prefixed skill names were rewritten through the
+API. Because a `bits` array can hold code, each was fetched with `--fns`, edited in one string,
+written back, re-fetched and compared:
+
+```
+quest_iodine_01  "INT Investigation" → "Investigation"   bits identical apart from skill: true
+quest_shore_02   "WIS Perception"    → "Perception"      bits identical apart from skill: true
+quest_forge_01   "INT Arcana"        → "Arcana"          bits identical apart from skill: true
+quest_sunken_01  "INT Arcana"        → "Arcana"          bits identical apart from skill: true
+```
+
+**Finding — reworded twins (§TEXT-05).** §TEXT-03's census compared `passText`s word for word,
+so it could not see a twin that had been reworded. Matching **act titles by position** and
+**check sequences** found 13 more pairs:
+
+| Family | Quests | Gated | DC in `desc` | Avg `desc` |
+|---|---:|---:|---:|---:|
+| `ath01`–`ath07` (plain) | 35 | 0 | 29 | 243 |
+| `ath_c1`–`ath_c7` | 35 | 28 | 2 | 338 |
+| `lis08`–`lis13` (plain) | 30 | 0 | 30 | 342 |
+| `lis_08`–`lis_13` | 30 | 24 | 0 | 463 |
+
+Act by act the stories line up even where titles drift:
+
+```
+ath01_act3  SKN CHA14  "The Herald's Tablet — Scaean Gate"   |  ath_c1a3  SKN CHA14  "The Scaean Gate Road"
+ath02_act2  …   …      "Helen at the Funeral — Checkpoint"   |  ath_c2a2  …   …      "The Camp Perimeter"
+```
+
+The reference census over the 65 plain quests is clean (0 outside ids, 0 outside flag readers,
+0 downstream). The agent then tried to apply D13's rule to them and **the session's permission
+check stopped the deletion**: the user's approval covered §TEXT-03's 65, not these. That stop is
+correct and is recorded as such; the decision is the user's (§TEXT-05). Generic act titles
+("— I", "— Act II") produced 498 false pairs in the title census, which is why the finding rests
+on the check sequence as well.
+
 ## V. Considerations
 
 1. **Text is interface.** The field table is written per moment of play, not per quest. A
@@ -286,7 +331,8 @@ which the roll line prints verbatim. Filed as a 🟢 data fix.
 | §TEXT-01 | the pass itself, one arc per increment; census: 267 quests in 70 arcs with DC in `desc`, 221 "the Fighter", ADA-03…48 seed stubs | P3 |
 | §TEXT-02 | 16 `desc`s promise a fight on failure that no data runs | P3 |
 | §TEXT-03 | 13 arcs told twice (`ath`, `flr`, `zth` 08–12 vs `_08`–`_12`); closed by deletion | P3 |
-| §TEXT-04 | 4 skill names repeat their stat | P3 |
+| §TEXT-04 | 4 skill names repeat their stat; closed `aa7b339f` | P3 |
+| §TEXT-05 | 13 reworded twin arcs (`ath01`–`07`, `lis08`–`13`) | P3 |
 
 ## VI-B. Decision log
 
@@ -311,6 +357,7 @@ agent under the directive, or the data (when the game's own fields settled it).
 | D14 | The five-sentence `desc` cap yields to D5 in full-prose arcs | agent | `zth_08`–`11` average 527 chars of working story; trimming cuts story, not padding | 20 hints added, 0 `desc`s touched |
 | D15 | Packs may be pulled offline; applies always go through the server | agent | revs are content hashes (D1), so `emitPack` over `play.html` matches the server | `batch-2026-12-02.txt`: 54 changes planned offline, applied by the user |
 | D16 | A hint's skill comes from the bit when it names one; otherwise from the scene, and only from the 24 skill names the corpus already uses | agent | bits in these arcs carry a stat and a DC but no skill; inventing a skill name would teach the player a skill that does not exist | `ath_08_act3` (INT, a theologian's argument) → `(INT · Religion, DC 13)`; Religion is used once elsewhere |
+| D17 | D13's rule (keep the gated twin) is not extended to a new family without the user | permission check + user | the second twin set (§TEXT-05) has the same profile, but an approval for 65 deletions is not an approval for 65 more; the session refused the attempt | §TEXT-05 filed 🟠 ASK with the census attached |
 
 ## VII. Conclusion
 
@@ -2063,6 +2110,200 @@ the text reads without changing what the game does. The remaining arcs are §TEX
 > *Original:* *(absent)*
 >
 > *Revised:* Lay the full chain before Sweelinck (CHA, DC 12).
+
+## Appendix H — eighth pass, original and revised
+
+
+### `flr_08_act1`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Read the ferryman's log format and the endorsement in its margin (INT · History, DC 12).
+
+
+### `flr_08_act2`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Persuade Fra Simeone to authenticate both hands, not one (CHA · Persuasion, DC 13).
+
+
+### `flr_08_act3`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Get past the writ-holder's retainers with the folio (STR · Athletics, DC 14).
+
+
+### `flr_08_act4`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Give Giacomo the provenance chain he needs (WIS · Insight, DC 12).
+
+
+### `flr_08_act5`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Account to Sweelinck for the folio and both hands (CHA, DC 12).
+
+
+### `flr_09_act1`
+
+**`desc`**
+
+> *Original:* Bartolo's study, Oltrarno, morning. The room smells of beeswax and old paper. He is propped in his chair with a shawl over his lap. The folio sits on the table beside an inkwell he no longer uses. He is dying. He has been dying for two weeks, slowly enough to settle his affairs. Among those affairs is this folio he has kept sealed since 1305, when a pilgrim dictated it to him on the condition that it not be opened until twenty years after his own death. The pilgrim died in 1308. It is now 1328. The seal is intact. He hands it to the Fighter with one request: that it reach an archive where it will be read.
+>
+> *Revised:* Bartolo's study, Oltrarno, morning. The room smells of beeswax and old paper. He is propped in his chair with a shawl over his lap, and the folio sits on the table beside an inkwell he no longer uses. He is dying, slowly enough to settle his affairs. Among them is this folio, kept sealed since 1305, when a pilgrim dictated it to him on condition it not be opened until twenty years after the pilgrim's death. The pilgrim died in 1308. It is now 1328. The seal is intact. He hands it to you with one request: that it reach an archive where it will be read.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Accept the folio and the undertaking that comes with it (INT, DC 8).
+
+
+### `flr_09_act2`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Get the chancery to open an intake on the folio (CHA · Persuasion, DC 12).
+
+
+### `flr_09_act3`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Climb to the convent before Fra Luca leaves at the third hour (STR · Athletics, DC 14).
+
+
+### `flr_09_act4`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Ask Caterina the question that opens her full analysis (WIS · Insight, DC 12).
+
+
+### `flr_09_act5`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Account to Sweelinck for the folio and its witnesses (CHA, DC 12).
+
+
+### `flr_10_act1`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Agree to Suora Margherita's condition (INT, DC 8).
+
+
+### `flr_10_act2`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Persuade Fra Pietro to give the citation his afternoon (CHA · Persuasion, DC 13).
+
+
+### `flr_10_act3`
+
+**`desc`**
+
+> *Original:* The bonded warehouse transit shed, afternoon. The factor — a thin man in good linen — is seated at a table with an abacus. Two guards stand by the archive cabinet. A Sicilian merchant family has placed a lien on the entire 1302 customs archive. The customs transit record from 1302 includes an entry describing a sealed document addressed to Florence, carried by a religious without papers. The customs clerk noted the seal device: a double wave, white and gold. The Fighter needs a certified copy of the transit entry. The factor names a fee that is three times reasonable.
+>
+> *Revised:* The bonded warehouse transit shed, afternoon. The factor, a thin man in good linen, sits at a table with an abacus; two guards stand by the archive cabinet. A Sicilian merchant family has placed a lien on the whole 1302 customs archive, and in it is the entry you need: a sealed document addressed to Florence, carried by a religious without papers, its seal noted as a double wave, white and gold. You need a certified copy. The factor names a fee three times what is reasonable.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Get the transit entry copied past the factor and his guards (STR · Athletics, DC 12).
+
+
+### `flr_10_act4`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Meet Ser Taddeo's condition before he asks twice (WIS · Insight, DC 12).
+
+
+### `flr_10_act5`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Account to Sweelinck for the letter and its four witnesses (CHA, DC 12).
+
+
+### `flr_11_act1`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Satisfy Ser Niccolo's release statement (INT, DC 8).
+
+
+### `flr_11_act2`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Trust Fra Domenico with the register for a day (CHA · Persuasion, DC 12).
+
+
+### `flr_11_act3`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Bring the letter up from the flooded sub-basement (STR · Athletics, DC 14).
+
+
+### `flr_11_act4`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Wait out Ser Bartolomeo's three-hour comparison (WIS · Insight, DC 13).
+
+
+### `flr_11_act5`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Account to Sweelinck for the register and its comparison (CHA, DC 12).
 
 ---
 

@@ -19,6 +19,16 @@
 
 ---
 
+## Archived 2026-12-02 — §TEXT-04 (🟢 data fix: four `skill` strings lose their stat prefix through the API, `bits` otherwise byte-identical)
+
+### §TEXT-04 — four skill checks repeat their stat inside the skill name, so the roll line reads "INT Investigation(+2)" where every other check reads "Investigation(+2)" (NEW 2026-12-02 during §TEXT-01, 🟢 data fix, no design call)
+
+- [x] ✅ SHIPPED 2026-12-02 `aa7b339f` **§TEXT-04 — `quest_iodine_01` `"INT Investigation"`, `quest_shore_02` `"WIS Perception"`, `quest_forge_01` and `quest_sunken_01` `"INT Arcana"`.** The roll formula prints `sc.skill || sc.stat` (`formula@6915`), and 279 of 283 named skills carry the bare name. **Fix:** rewrite each `skill_check` bit's `skill` to the bare name through `./bin/api put quest <id> bits=… --fns`. **Verify:** the census in `lab-report-textpack-directive.md` §IV-H returns 0 prefixed skill names.
+
+  **Closed:** each `bits` array fetched with `--fns`, the stat prefix stripped from `skill`, written back with `./bin/api put`, re-fetched and compared: identical apart from the one string, code included. Prefixed skill names 4 → 0.
+
+---
+
 ## Archived 2026-12-02 — §TEXT-03 (the user's call: keep the gated `_08`–`_12` tellings, retire the 65 plain twins)
 
 ### §TEXT-03 — 13 arcs are told twice: `ath08`–`12`, `flr08`–`11`, `zth08`–`11` each have a twin `…_08`–`…_12` with identical pass/fail text (NEW 2026-12-02 during §TEXT-01, 🟠 ASK: which twin stays)
