@@ -220,13 +220,13 @@ draft that added deltas by hand was wrong on four rows.
 
 | Measure | Start of day | Now |
 |---|---:|---:|
-| Arcs through the pass | 0 | 44 (+10 ADA titles) |
-| Fields written by textpack | 0 | 420 (sum of the apply receipts) |
+| Arcs through the pass | 0 | 51 (+10 ADA titles) |
+| Fields written by textpack | 0 | 496 (sum of the apply receipts) |
 | Quests | 2,853 | 2,723 (130 twins retired: §TEXT-03 65, §TEXT-05 65) |
 | Arcs (textpack rule) | 2,703 (old rule) | 644 |
-| Quests with DC in `desc` | 267 | 58 (104 by rewrite, 105 retired with the twins), in 22 arcs |
+| Quests with DC in `desc` | 267 | 24 (138 by rewrite, 105 retired with the twins), in 15 arcs |
 | Quests calling the player "the Fighter" | 221 | 193 |
-| `desc`s promising a fight no data runs | 16 | 6 (6 rewritten, 4 retired with the twins) |
+| `desc`s promising a fight no data runs | 16 | 4 (8 rewritten, 4 retired with the twins) |
 | Twin arc pairs sharing text | 13 | 0 |
 | Reworded twin arc pairs (§TEXT-05) | 13 | 0 (user deleted the 65 plain quests, `b7a73de9`) |
 | Prefixed skill names | 4 | 0 |
@@ -410,7 +410,7 @@ one pack, 85 fields written.
 | `hint` added | 35 | `jrs02_act2`: *Cite the exclusion clause before he reaches the desk (CHA · Persuasion, DC 13).* |
 | stage-direction `desc` → prose, DC moved out | 35 | `jrs05_act4`: "Road north from Jerusalem — a ford running high from spring snowmelt. … Athletics DC 11: knee-deep, fast current, loose gravel footing, document held above head." → "North of Jerusalem the ford runs high and brown with spring snowmelt, over loose gravel, knee-deep. The grant is parchment and Godfrey's seal is wax." |
 | "the Fighter" → "you" | 9 quests | `jrs01_act1` `passText`: "The Fighter picks it up." → "You take it." |
-| node codes in prose → place names | 2 | `jrs01_act3` "toward SGA" → "toward the Shrine of St. George at Lydda"; `jrs04_act2` "PKR quarter gate" |
+| node codes in prose → place names | 2 | `jrs01_act3` "toward [the shrine's node code]" → "toward the Shrine of St. George at Lydda"; `jrs04_act2` "PKR quarter gate" |
 | unbacked combat removed (D19) | 1 | `jrs01_act3` `failText` "Combat: two soldiers, AC 12, HP 14 each." → the servants let go first, under orders not to damage the pouch |
 | meta and mechanics in `failText` | 5 | "argues again at DC 11", "in Act II", "Delay.", "No delay; minor resource cost" |
 | unpaid name planted (P5) | 1 | `jrs03_act2`'s `passText` says "Bernard"; its `desc` said only "a knight". Now he is named where he appears |
@@ -437,6 +437,56 @@ $ npm run check:walk --prefix src
 ```
 
 Every field is in Appendix J.
+
+### IV-L. Eleventh pass — Camões, *The Lusiads* (2026-12-02)
+
+`lis01`–`lis07` are the plain Lisbon family that §TEXT-05 did *not* touch: `lis08`–`lis13` were
+the twins, these seven have no fuller counterpart. 35 quests, all with the DC in `desc`, none with
+a hint; 76 fields written.
+
+| Arc | Episode (Camões) | Antagonist (P6) | Bookend (P8) |
+|---|---|---|---|
+| `lis01` | the poet's swim ashore with the manuscript (the Mekong wreck, sung in X) | the Venetian buyer and every closed register | the salt tideline → a quire accessioned as returning property |
+| `lis02` | Melinde and the giant of the Cape (II, V) | the Tangier agent and the maritime court | "before the fleet" → "Ahmed's name in the compiler's column. Not the fleet's" |
+| `lis03` | the Old Man of Restelo (IV) | the chronicle commission's appendix | a speech never written down → a category for speech nobody recorded |
+| `lis04` | Inês de Castro (III) | the men who prefer the question open | a curiosity box → "Quod Deus conjunxit" |
+| `lis05` | Duarte Pacheco Pereira, praised and left poor (X) | the commission that abandoned him | the thumb-mark seal → "a man who could not hold a stylus" |
+| `lis06` | Monsaide, the Moor who helps the fleet (VII–VIII) | the Tangier agent's commercial claim | three knotted circles → "a conscience, not a side-change" |
+| `lis07` | Adamastor's prophecy of wrecks (V) | the maritime holding order | a deposition the sea "has not finished with" → the seal opened before the wax cooled |
+
+**Repairs.** 35 hints; 35 descs rewritten; three node codes that stood in prose as place
+names (the monastery's, the copyists' quarter's and the archive's) replaced by the places;
+`lis01_act3`'s "Combat 2× monastery porters AC 12 HP 16 if failed" removed from desc and
+`failText` (a CHA check, so D19 takes the fight out of every field; the porters now block the
+door until the prior decides); `lis02_act4`'s combat stat line dropped and its officials kept (a
+STR check whose `passText` already has them down). Three Weimar quests (`lis03_act5`,
+`lis05_act5`, `lis06_act5`) named Investigation on a WIS check and take Insight (D20).
+
+**Two openings, one motif.** `lis02_act1` and `lis06_act1` share their beat word for word in the
+original: a Tangier agent, three weeks in the Melinde trading district, following the document
+and not the friar. They are separate stories (Ahmed's manuscript, Monsaide's letter) with
+separate payoffs, so the pass kept both and differentiated only the skill: `lis02_act1` is a
+bare WIS check about watching and takes Perception, `lis06_act1` keeps the Insight its prose
+named. Whether the repeat is a deliberate rhyme between the two arcs is a question for the user.
+
+**A gate caught the report.** Gate #44 `check:nodehomes` (§DX-02lq) counts any tracked
+`*.md` outside the backlog and archive as a node's documentation, so §IV-K's quote of
+`jrs01_act3`'s original ("toward" plus the shrine's code) made the gate believe the node was now
+documented, and it went red on the next full walk. The quote now brackets the code. A report
+quoting a defect is not a description of the node, and the ratchet list should not shrink for it.
+
+```
+$ ./bin/api textpack apply build/textpack/lis01-07.edit.txt
+✓ written 76 field(s) · 0 unchanged · autoSaved
+$ npm run check:walk --prefix src
+✗ 44/46 · red: check:npcregs (deadline), check:nodehomes
+$ npm run check:walk --prefix src -- --only check:nodehomes      # after the bracket
+✓ 1/1
+$ npm run check:walk --prefix src -- --only check:npcregs --timeout 300000
+✓ 1/1 · 41.1s                                                     # the red was load, not data
+```
+
+Every field is in Appendix K; node codes in quoted originals are bracketed the same way.
 
 ## V. Considerations
 
@@ -496,6 +546,7 @@ agent under the directive, or the data (when the game's own fields settled it).
 | D18 | A destructive bulk step the session will not run is handed to the user as one copy-paste line, with the census beside it and the count to expect after | user + agent | the user prefers to run terminal commands; a one-line `for … ./bin/api del` and `count quests → 2,723` let them check the result without trusting the agent | the user ran it; the agent verified 2,723 from disk, gates 46/46, then closed §TEXT-05 |
 | D19 | A combat stat line in a `desc` whose STR check already narrates the fight is removed and the opponents kept; one on a non-STR check loses the fight from every field | agent | §TEXT-02's rule (the text may not promise what the engine does not run), applied the way §IV-I read `flr_09`: a check that resolves a confrontation is the confrontation | `flr02_act4`, `flr06_act3` keep their riders; `flr01_act3`'s soldiers hold the desk; §TEXT-02 10 → 7 |
 | D20 | When the prose names a skill whose ability differs from the bit's stat, the hint follows the bit and picks a skill of that stat | agent | the roll prints `sc.skill \|\| sc.stat`; these bits carry WIS and no skill, so the player rolls WIS whatever the prose says | `jrs03_act5`, `jrs04_act5`, `jrs06_act5` ("Investigation"), `jrs05_act5` ("Religion") → `(WIS · Insight, DC 11)` |
+| D21 | A node code that `undocumented-nodes.txt` lists is written `[node code]` when this report quotes an original | gate #44 + agent | a quote of a defect is not the node's documentation; leaving it in would shrink the §DX-02lq ratchet for a node nobody has described | §IV-K and Appendices J–K bracket the shrine's, the monastery's and the archive's codes; `check:nodehomes` green |
 
 ## VII. Conclusion
 
@@ -3017,7 +3068,7 @@ Every field the `jrs01`–`jrs07` pack wrote, in pack order. Fields not listed w
 
 **`desc`**
 
-> *Original:* Limestone road toward SGA. Two armed servants of a relic-collecting Crusade knight are waiting. He has sent them to acquire the Ethiopian queen's sealed letter as a relic. The argument: a votive letter is not a relic — its content derives from being delivered, not from being possessed; intercepting it is stealing a payment. Persuasion DC 14; combat 2× AC 12 HP 14 if failed.
+> *Original:* Limestone road toward [the shrine's node code; bracketed so this report does not count as the node's documentation, §DX-02lq]. Two armed servants of a relic-collecting Crusade knight are waiting. He has sent them to acquire the Ethiopian queen's sealed letter as a relic. The argument: a votive letter is not a relic — its content derives from being delivered, not from being possessed; intercepting it is stealing a payment. Persuasion DC 14; combat 2× AC 12 HP 14 if failed.
 >
 > *Revised:* Two armed servants wait on the white limestone road toward the Shrine of St. George at Lydda. Their master, a Crusade knight who collects relics, wants the queen's letter for his reliquary. A votive letter is not a relic: it is worth something only when delivered, so taking it is stealing a payment.
 
@@ -3572,6 +3623,571 @@ Every field the `jrs01`–`jrs07` pack wrote, in pack order. Fields not listed w
 > *Original:* *(absent)*
 >
 > *Revised:* Remember where the crack happened, and say so (WIS · Perception, DC 11).
+
+## Appendix K — eleventh pass, original and revised
+
+Every field the `lis01`–`lis07` pack wrote, in pack order. Fields not listed were left as written.
+
+
+### `lis01_act1`
+
+**`desc`**
+
+> *Original:* Lisbon Copyist's Quarter. Afonso the copyist explains the authentication chain for a water-stained quire in Camões's own hand — pages 12–17 bear a crystallized tideline at the exact height the sea reached the night he swam ashore holding the manuscript above his head. Insight DC 12: understand the specific phrase — 'the salt on the binding' — that only Father Bento's memory of the original dedication letter can confirm.
+>
+> *Revised:* The proof is a stain. In the Copyist's Quarter, Afonso unwraps a quire in Camões's own hand: pages 12 to 17 carry a crust of salt at the exact height the sea reached the night he swam ashore holding the poem above his head. Only Father Bento, who read the original dedication letter, can confirm one phrase in it: 'the salt on the binding'.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Catch the phrase that only Father Bento can confirm (WIS · Insight, DC 12).
+
+**`passText`**
+
+> *Original:* You hear the specific phrase before he says it. You move for [node code] immediately.
+>
+> *Revised:* You hear the phrase before he says it, and you are on the road to the mountain monastery before he has finished.
+
+
+### `lis01_act2`
+
+**`desc`**
+
+> *Original:* Mountain road to Father Bento's villa. A Venetian buyer's agent intercepts and demands the quire for 'independent transport.' Persuasion DC 13: breaking chain of custody destroys the authentication value he claims to protect — without Bento's memory of the original dedication letter confirmed in sequence, the tideline cannot be authenticated.
+>
+> *Revised:* On the mountain road to Father Bento, a Venetian buyer's agent rides up and asks for the quire, for 'independent transport'. Without Bento's memory confirmed in sequence, the tideline cannot be authenticated, and the quire is worth nothing to anyone, his employer included.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Show him that breaking the chain ruins what he wants (CHA · Persuasion, DC 13).
+
+
+### `lis01_act3`
+
+**`desc`**
+
+> *Original:* Mountain monastery. Bento's dedication letter has been mistakenly sent to the scriptorium; the prior will not release documents without the abbot's seal. Persuasion DC 14: the rule does not apply to property received in error — the letter is not the monastery's document. Combat 2× monastery porters AC 12 HP 16 if failed.
+>
+> *Revised:* Bento's dedication letter was sent to the monastery scriptorium by mistake, and the prior releases nothing without the abbot's seal. But the letter is not the monastery's document. It only arrived there.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Argue that the rule does not cover property received in error (CHA · Persuasion, DC 14).
+
+**`failText`**
+
+> *Original:* Combat: two porters, AC 12, HP 16. The letter is released afterward — they were defending procedure, not the document.
+>
+> *Revised:* Two porters plant themselves in front of the scriptorium door. It takes the prior an hour to decide they are defending a rule, not the letter, and then he releases it.
+
+
+### `lis01_act4`
+
+**`desc`**
+
+> *Original:* Mountain road back to the city — partially blocked by mudslide. Alternate path is passable but slow. Athletics DC 13: reach the notary before vespers.
+>
+> *Revised:* A mudslide has half-buried the mountain road back to the city. The other path is open but slow, and the notary closes at vespers.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Take the long path fast enough to beat vespers (STR · Athletics, DC 13).
+
+
+### `lis01_act5`
+
+**`desc`**
+
+> *Original:* Weimar archive. The notary has closed the intake register for the day. His assistant Luca recognizes the quire. Insight DC 12: the reframing that gives Caspar professional cover — re-registration of prior property, not a new submission.
+>
+> *Revised:* Caspar the notary has closed his intake register for the day, and he does not reopen it for new submissions. His assistant Luca recognizes the quire. It is not new: it is old property coming back to be registered again.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Give Caspar the reframing that lets him reopen without breaking his rule (WIS · Insight, DC 12).
+
+
+### `lis02_act1`
+
+**`desc`**
+
+> *Original:* Melinda, East Africa. Ahmed ibn Yusuf's manuscript — a bound record of African traditional knowledge of the Cape spirit, predating the Portuguese fleet's first passage. Frei António gives you the manuscript and explains: a Tangier agent has been in the trading district for three weeks. WIS DC 12: the agent is following the manuscript, not the friar.
+>
+> *Revised:* In Melinde, on the East African coast, Frei António hands you Ahmed ibn Yusuf's manuscript: the coast's own knowledge of the spirit of the Cape, written down before the Portuguese fleet ever passed it. A Tangier agent has been in the trading district for three weeks. He has never once approached the friar.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Watch the agent before you leave (WIS · Perception, DC 12).
+
+
+### `lis02_act2`
+
+**`desc`**
+
+> *Original:* Lisbon harbor. A Portuguese harbor official — Sebastião — wants to log the manuscript's subject entry before it leaves the port. He is considering 'indigenous spirit tradition — maritime implications.' Persuasion DC 12: it is cultural correspondence, not intelligence — 'cultural correspondence, traditional coastal knowledge, Melinda court series.'
+>
+> *Revised:* Sebastião, a harbor official in Lisbon, wants a subject entry before the manuscript leaves port, and his pen is hovering over 'indigenous spirit tradition — maritime implications'. That line would reach the maritime court before the ship does. There is a truer one: cultural correspondence.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Give Sebastião the right words for his ledger (CHA · Persuasion, DC 12).
+
+
+### `lis02_act3`
+
+**`desc`**
+
+> *Original:* On the ship. The factor Luís presses about the package's contents — he will mention it to a colleague at the Lisbon dock if not satisfied, creating a gap in the chain of custody. Persuasion DC 13: describe Ahmed's work as what it preserves, not what it claims.
+>
+> *Revised:* On board, the factor Luís keeps asking what is in the package. If he is not satisfied he will mention it to a colleague on the Lisbon dock, and that mention is a gap in the chain of custody.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Describe Ahmed's work by what it preserves, not what it claims (CHA · Persuasion, DC 13).
+
+
+### `lis02_act4`
+
+**`desc`**
+
+> *Original:* Lisbon harbor arrival. Maritime court officials board looking for the manuscript. Combat 2× officials AC 12 HP 18 if they invoke detention provisions — the seal must remain intact as the only evidence the chain of custody was never broken.
+>
+> *Revised:* Maritime court officials come up the gangway as the ship docks in Lisbon, looking for the manuscript and ready to invoke detention. The seal must stay whole: it is the only proof the chain of custody never broke.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Keep the sealed manuscript out of the officials' hands (STR · Athletics, DC 13).
+
+**`passText`**
+
+> *Original:* Both officials are down. The seal is intact. You reach Lisbon at first light.
+>
+> *Revised:* Both officials are down. The seal is intact. You are off the quay by first light.
+
+**`failText`**
+
+> *Original:* They invoke a maritime compact provision. The manuscript is held overnight. You are present at the release the following morning — they found no grounds to seize. One day lost.
+>
+> *Revised:* They invoke a maritime compact provision and hold the manuscript overnight. You are there when it is released the next morning, because they found no grounds to keep it. A day is lost.
+
+
+### `lis02_act5`
+
+**`desc`**
+
+> *Original:* Weimar archive. Frei Tomás at the humanist intake desk. The archive receives Ahmed ibn Yusuf's manuscript — the African traditional knowledge of the Cape spirit, predating the Portuguese fleet. WIS DC 11: name each hand the manuscript passed through from Ahmed's study to this desk.
+>
+> *Revised:* Frei Tomás at the humanist intake desk receives Ahmed ibn Yusuf's manuscript. Before he writes, he wants every hand it passed through, from Ahmed's study to this desk.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Name each hand in the chain, in order (WIS · Insight, DC 11).
+
+
+### `lis03_act1`
+
+**`desc`**
+
+> *Original:* Mountain monastery, Sintra Hills. Dying Brother Sebastião wants the quire of the Old Man of Restelo's complete speech — written by one private monk, held for forty-five years, never in any official chronicle — filed at the royal chronicle commission. WIS DC 11: the commission would file it as an appendix subordinated to the official account; the humanist archive preserves it independently.
+>
+> *Revised:* Brother Sebastião is dying in the monastery in the Sintra hills, and he wants one thing filed. It is the complete speech of the Old Man of Restelo, written down by one monk and kept for forty-five years, never in any official chronicle. He asks for the royal chronicle commission, which would make it an appendix to the official account.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* See why the speech belongs in the humanist archive instead (WIS · Insight, DC 11).
+
+
+### `lis03_act2`
+
+**`desc`**
+
+> *Original:* Monastery gate. A royal herald has an order for 'documents of historical interest' from the monastery. Persuasion DC 12: a private monk's private copy of a private citizen's speech is not a crown document — it is intellectual property of the monk's estate, designated by his authorization to the humanist archive.
+>
+> *Revised:* A royal herald at the monastery gate holds an order for 'documents of historical interest'. A private monk's copy of a private citizen's speech is not a crown document. It belongs to the monk's estate, and he has named the humanist archive.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Show the herald whose property the quire is (CHA · Persuasion, DC 12).
+
+
+### `lis03_act3`
+
+**`desc`**
+
+> *Original:* Lisbon, approach to the archive. A chronicle commission official offers appendix filing — broad visibility but subordinated to the official account's toleration of the dissent. WIS DC 12: an appendix changes the document from dissent itself into a qualification of the official account.
+>
+> *Revised:* Outside the Lisbon archive, a chronicle commission official offers an appendix: wide visibility, filed under the official account. An appendix would turn the dissent into a footnote to what it dissented from.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* See what an appendix would make of the speech (WIS · Insight, DC 12).
+
+
+### `lis03_act4`
+
+**`desc`**
+
+> *Original:* Flooded river ford — twenty pages of Brother Sebastião's handwriting, ink cannot get wet. Athletics DC 11: steady crossing, dry route.
+>
+> *Revised:* The ford is in flood, and the quire is twenty pages of Brother Sebastião's handwriting in ink that runs.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Find a steady, dry way across (STR · Athletics, DC 11).
+
+
+### `lis03_act5`
+
+**`desc`**
+
+> *Original:* Weimar archive. Sweelinck reads the speech. Investigation DC 11: confirm no existing category covers public speech at an official gathering officially not admitted — not suppressed, simply not recorded.
+>
+> *Revised:* Sweelinck reads the speech in Weimar. It was made in public at an official gathering and heard by thousands. Nobody suppressed it; nobody ever wrote it into the record.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Confirm that no existing category covers a speech nobody recorded (WIS · Insight, DC 11).
+
+
+### `lis04_act1`
+
+**`desc`**
+
+> *Original:* Lisbon Copyist's Quarter. A notary's estate is being settled — the executor is selling historical materials as curiosities. A folded parchment marked 'Portugal, 14th century, marriage documentation, royal adjacent.' History DC 11: three men were ordered to execute Inês de Castro; if Pedro's marriage to her was legally valid, their act was regicide, not execution. The executor does not know what he is selling.
+>
+> *Revised:* In the Copyist's Quarter a notary's executor is selling the estate's papers as curiosities. One folded parchment is labelled 'Portugal, 14th century, marriage documentation, royal adjacent.' If Pedro's marriage to Inês de Castro was valid, the three men who killed her committed regicide, not an execution. The executor does not know what he is selling.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Recognize what the parchment proves (INT · History, DC 11).
+
+
+### `lis04_act2`
+
+**`desc`**
+
+> *Original:* CVP street. Two men watching the estate. They follow you. One speaks: he represents interests that preferred a particular reading of the 14th century. Persuasion DC 12: destroying it doesn't erase the marriage — it leaves the classification permanently uncertain; a definitive answer either way is more useful to posterity than sustained ambiguity.
+>
+> *Revised:* Two men have been watching the estate sale, and now they are following you down the street. One says he represents interests that prefer a certain reading of the fourteenth century. Destroying the parchment will not undo the marriage. It will only leave the question open for ever.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Persuade them a definite answer serves them better than doubt (CHA · Persuasion, DC 12).
+
+
+### `lis04_act3`
+
+**`desc`**
+
+> *Original:* Rome, Vatican archive approach. A canon law scholar wants a brief loan of the attestation for an active Curia precedent case. Insight DC 12: active use in one proceeding consumes its primary evidential status; filed at a neutral archive it is available to any future case including ones not yet foreseeable.
+>
+> *Revised:* On the approach to the Vatican archive, a canon lawyer asks to borrow the attestation for a case before the Curia. Used as evidence in one proceeding, it stops being primary evidence for any other. Filed in a neutral archive, it serves every case to come.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Show him why filing serves him better than a loan (WIS · Insight, DC 12).
+
+**`failText`**
+
+> *Original:* He follows you into the archive vestibule arguing the urgency. The archivist has to manage the entry.
+>
+> *Revised:* He follows you into the archive vestibule, arguing urgency, until the archivist has to take the entry out of his hands.
+
+
+### `lis04_act4`
+
+**`desc`**
+
+> *Original:* Alpine pass north of Rome — frozen stone footbridge, twelve glazed steps, guide rope, ten-foot footbridge over a frozen trickle. The parchment must arrive dry and unfolded. Athletics DC 11: weight on the guide rope, heels down, hands steady.
+>
+> *Revised:* North of Rome the Alpine path drops down twelve stone steps glazed with ice, with a guide rope, to a ten-foot footbridge over a frozen trickle. The parchment must arrive dry and unfolded.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Go down with your weight on the rope and your hands steady (STR · Athletics, DC 11).
+
+
+### `lis04_act5`
+
+**`desc`**
+
+> *Original:* Weimar archive. Sweelinck reads the attestation. He reads the reverse line: 'Quod Deus conjunxit.' 'Someone knew this might matter.' Perception DC 11: verify the three witness signatures and notary stamp are in the same ink age as the date notation — not added afterward.
+>
+> *Revised:* Sweelinck reads the attestation in Weimar, then turns it over. On the back: 'Quod Deus conjunxit.' 'Someone knew this might matter.' The three witness signatures and the notary's stamp must be no younger than the date.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Check that the signatures and stamp share the date's ink (WIS · Perception, DC 11).
+
+
+### `lis05_act1`
+
+**`desc`**
+
+> *Original:* Lisbon Humanist Archive. Historian Fernão has the sealed folio — three months of Pacheco's dictated sessions, ending with his thumb-mark because his writing hand won't close properly. Fernão wants to file through the royal chronicle commission first. Insight DC 11: the commission that abandoned Pacheco would hold editorial authority over the testimony's access.
+>
+> *Revised:* The folio is sealed with a thumb-mark because Pacheco's writing hand would no longer close. At the Lisbon Humanist Archive, the historian Fernão holds three months of his dictated sessions. Fernão wants to file through the royal chronicle commission first, the same commission that abandoned Pacheco.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Show Fernão what the commission would do with the testimony (WIS · Insight, DC 11).
+
+
+### `lis05_act2`
+
+**`desc`**
+
+> *Original:* [node code] gate. A crown secretary wants review before archival deposit. His authorization covers standard testimonies. Persuasion DC 12: sealed by the deponent's explicit condition — breaking the seal voids the commission's terms; his authorization cannot cover testimonies with sealed-by-deponent conditions.
+>
+> *Revised:* At the archive gate a crown secretary wants to review the testimony before it is deposited. His authority covers standard testimonies. This one is sealed on the deponent's own condition, and breaking that seal voids the terms Pacheco set.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Point him to the condition on the cover (CHA · Persuasion, DC 12).
+
+
+### `lis05_act3`
+
+**`desc`**
+
+> *Original:* Venice archive district. A Venetian merchant consortium factor wants to acquire Pacheco's testimony for a trade claim against the Portuguese crown. Insight DC 12: private acquisition makes it one party's instrument; filed at a neutral archive it is available to any proceeding including theirs.
+>
+> *Revised:* In the Venice archive district a merchant consortium's factor wants to buy Pacheco's testimony for a trade claim against the Portuguese crown. Bought, it is one party's weapon. Filed in a neutral archive, it is available to every proceeding, theirs included.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Show the factor that open access serves his claim too (WIS · Insight, DC 12).
+
+
+### `lis05_act4`
+
+**`desc`**
+
+> *Original:* Wet weather north of the Alps — a wayside hostel, the only heat from a fireplace. The wax seal cannot soften. Athletics DC 11: sleep in the cold corner of the hostel with the sealed folio between you and the wall.
+>
+> *Revised:* North of the Alps it rains for a week. The only warmth in the wayside hostel is its fireplace, and the folio's wax seal must not soften.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Spend the night in the cold corner with the folio against the wall (STR · Athletics, DC 11).
+
+**`failText`**
+
+> *Original:* The seal softens slightly overnight. It rehardened in a different impression — the eagle-device is now partially obscured. Sweelinck will note it as a minor provenance deviation.
+>
+> *Revised:* The seal softens a little overnight and hardens again in a new shape; the eagle device is half obscured. Sweelinck will record it as a minor provenance deviation.
+
+
+### `lis05_act5`
+
+**`desc`**
+
+> *Original:* Weimar archive. Sweelinck breaks the seal according to Pacheco's instruction — this is the designated unsealing location. He reads forty minutes of session sheets. The thumb-marks. He says: 'Seven engagements. A hundred men. Seven assembled armies. Then an almshouse.' Investigation DC 11: a category that names the gap between commission performed and recognition never paid.
+>
+> *Revised:* Pacheco named Weimar as the place to break the seal, and Sweelinck does. He reads forty minutes of session sheets, each ending in a thumb-mark. 'Seven engagements, a hundred men, seven assembled armies. Then an almshouse.'
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Help him name the gap between service done and recognition never paid (WIS · Insight, DC 11).
+
+
+### `lis06_act1`
+
+**`desc`**
+
+> *Original:* Melinda Scholar's Court. Frei António gives you the codex — Monsaide's three-session letter in Arabic with Latin translation, knotted circles at each session end. A Tangier agent has been in the Melinda trading district for three weeks and has not approached the friar directly. Insight DC 11: the agent is following the codex, not the friar — watch before leaving.
+>
+> *Revised:* Frei António gives you the codex in the Melinde scholars' court: Monsaide's letter in three sessions, Arabic with a Latin translation, and a knotted circle drawn at the end of each. A Tangier agent has been in the trading district for three weeks and has never approached the friar.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Watch the agent before you leave (WIS · Insight, DC 11).
+
+
+### `lis06_act2`
+
+**`desc`**
+
+> *Original:* Melinda harbor. The Tangier agent intercepts. He claims the letter names family business arrangements — private commercial information. Persuasion DC 12: the business arrangements are context for Monsaide's moral decision, not its subject; a conscience-letter is not suppressed by commercial privacy interests in its contextual details.
+>
+> *Revised:* The Tangier agent stops you on the Melinde waterfront. He says the letter names family business arrangements, which are private commercial matters. The business is only the background to Monsaide's choice. It is not what the letter is about.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Argue conscience over commerce (CHA · Persuasion, DC 12).
+
+
+### `lis06_act3`
+
+**`desc`**
+
+> *Original:* Constantinople trade administration. A Byzantine official wants to classify the codex under commercial intelligence — the named Moorish merchants have ongoing arrangements in his district. Insight DC 12: commercial names embedded in a moral testimony are context; classifying under trade records permanently misclassifies the letter's subject.
+>
+> *Revised:* A Byzantine trade official in Constantinople wants to file the codex as commercial intelligence, because the Moorish merchants it names still trade in his district. Filed as a trade record, the letter would be misclassified for good.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Show the official the merchants' names are only context (WIS · Insight, DC 12).
+
+
+### `lis06_act4`
+
+**`desc`**
+
+> *Original:* River crossing north of Constantinople, slow ferry, tight ship connection — the codex cannot cross by any route involving wading. Athletics DC 11: hold the right pace, know the exact path from the landing to the port.
+>
+> *Revised:* North of Constantinople there is only a slow ferry over the river, and the ship will not wait. The codex cannot go by any route that means wading.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Keep the pace and know the road from the landing to the port (STR · Athletics, DC 11).
+
+
+### `lis06_act5`
+
+**`desc`**
+
+> *Original:* Weimar archive. Sweelinck reads all three sessions. He says: 'He did not convert. He did not change sides. He made a specific calculation about what his assistance would prevent.' Investigation DC 11: no category covers the act that was neither conversion nor treason but a named moral calculation.
+>
+> *Revised:* Sweelinck reads all three sessions in Weimar. 'He did not convert. He did not change sides. He made a specific calculation about what his help would prevent.' The archive has categories for conversion and for treason, and this was neither.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Help him name what Monsaide did (WIS · Insight, DC 11).
+
+
+### `lis07_act1`
+
+**`desc`**
+
+> *Original:* Lisbon Humanist Archive. Survivor Carlos Ferreira has the sealed deposition but a maritime holding order prevents filing — 'evidence pending hearing' for an inquiry the commission will never actually conduct. Persuasion DC 12: a holding order for a proceeding that will never occur is void on its own terms.
+>
+> *Revised:* Carlos Ferreira survived the Cape, and the sea has not finished with his deposition. At the Lisbon Humanist Archive a maritime holding order blocks it as 'evidence pending hearing' for an inquiry the commission will never hold. An order for a proceeding that will never happen voids itself.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Show the clerk the order defeats itself (CHA · Persuasion, DC 12).
+
+
+### `lis07_act2`
+
+**`desc`**
+
+> *Original:* [node code] gate. A maritime court official reads the holding order as covering all documentation from the Cape inquiry — an expansion beyond the order's actual language. Insight DC 12: his expanded reading would need a separate order; he does not yet have it and cannot act on what he does not have.
+>
+> *Revised:* At the archive gate a maritime court official reads the holding order as covering everything from the Cape inquiry. The order does not say that. To act on his reading he would need a new order, and he does not have one yet.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Hold him to the order's actual words (WIS · Insight, DC 12).
+
+
+### `lis07_act3`
+
+**`desc`**
+
+> *Original:* Constantinople Portuguese trade office. A trade representative wants the deposition routed through the royal archive for controlled access — it documents that Adamastor's prophecy was accurate. Persuasion DC 12: the archive does not adjudicate the prophecy's accuracy; routing to a controlled archive is directing suppression through institutional channels.
+>
+> *Revised:* At the Portuguese trade office in Constantinople, a representative wants the deposition sent to the royal archive under controlled access. The reason is plain: it shows Adamastor's prophecy came true. The archive does not rule on prophecies, and controlled access is suppression by another route.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Hold to the archive's neutrality (CHA · Persuasion, DC 12).
+
+
+### `lis07_act4`
+
+**`desc`**
+
+> *Original:* Mountain terrain north of Constantinople — forty feet of loose shale on the path's steep left descent. The sealed parchment deposition cannot be cracked against stone. Athletics DC 12: controlled steps, back flat against the hill if needed, pack held against the body.
+>
+> *Revised:* North of Constantinople the path drops steeply over forty feet of loose shale. The sealed parchment cannot be knocked against stone.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Take the descent slowly with the pack held to your body (STR · Athletics, DC 12).
+
+
+### `lis07_act5`
+
+**`desc`**
+
+> *Original:* Weimar archive. Sweelinck reads the deposition and finds a hairline repair at the fold edge — the wax was opened and re-pressed. Perception DC 11: the re-pressing is shallow, consistent with a brief opening at the maritime court's office before the wax cooled.
+>
+> *Revised:* Sweelinck finds a hairline repair at the fold edge of the deposition: the wax was opened and pressed shut again. The second impression is shallow, as if it was pressed before the wax had cooled.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Read the re-pressing: when, and where (WIS · Perception, DC 11).
 
 
 ---
