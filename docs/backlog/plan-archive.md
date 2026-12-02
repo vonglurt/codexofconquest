@@ -19,6 +19,14 @@
 
 ---
 
+## Archived 2026-12-02 — §TEXT-05 (the user's call: §TEXT-03's rule extended; 65 reworded plain twins deleted)
+
+### §TEXT-05 — 13 more arcs are told twice, reworded this time: `ath01`–`07` = `ath_c1`–`c7`, `lis08`–`13` = `lis_08`–`13` (NEW 2026-12-02 during §TEXT-01, 🟠 ASK: apply D13's rule to them)
+
+- [x] ✅ SHIPPED 2026-12-02 `b7a73de9` **§TEXT-05 — same story, same nodes, same stat and DC per act; different words, so §TEXT-03's identical-`passText` census missed them.** Found by matching act titles by position and check sequences. Measured 2026-12-02: plain `ath01`–`07` **35 quests, 0 gated, 29 with DC in `desc`**, avg `desc` 243 chars; `ath_c1`–`c7` **35, 28 gated, 2**, 338. Plain `lis08`–`13` **30, 0 gated, 30**, 342; `lis_08`–`13` **30, 24 gated, 0**, 463. Reference census over the 65 plain quests: **0** ids named elsewhere in `play.html`, **0** of their 65 flags read outside the family, **0** downstream, none named in tests, scripts or design docs. **Recommend** the user's own §TEXT-03 rule: keep the gated family, delete the 65 plain quests through `./bin/api del`. The agent's attempt to apply it unasked was stopped by the session's permission check, correctly: the approval covered §TEXT-03's 65, not these. **Verify:** quests 2,788 → 2,723; the title-position census in the lab report §IV-I returns no `ath0N`/`ath_cN` or `lisNN`/`lis_NN` pairs. **Closed 2026-12-02 `b7a73de9`:** the user ran the deletion through `./bin/api del quest`. Quests **2,788 → 2,723**, arcs **657 → 644**, `play.html` **39,640 → 39,505** lines; 0 of the 65 ids remain; `check:walk` 46/46. `ath01_act3` and `ath02_act4` leave §TEXT-02 with them (12 → 10).
+
+---
+
 ## Archived 2026-12-02 — §TEXT-04 (🟢 data fix: four `skill` strings lose their stat prefix through the API, `bits` otherwise byte-identical)
 
 ### §TEXT-04 — four skill checks repeat their stat inside the skill name, so the roll line reads "INT Investigation(+2)" where every other check reads "Investigation(+2)" (NEW 2026-12-02 during §TEXT-01, 🟢 data fix, no design call)

@@ -222,13 +222,13 @@ draft that added deltas by hand was wrong on four rows.
 |---|---:|---:|
 | Arcs through the pass | 0 | 30 (+10 ADA titles) |
 | Fields written by textpack | 0 | 268 (sum of the apply receipts) |
-| Quests | 2,853 | 2,788 (65 twins retired) |
-| Arcs (textpack rule) | 2,703 (old rule) | 657 |
-| Quests with DC in `desc` | 267 | 180 (41 by rewrite, 46 retired with the twins) |
-| Quests calling the player "the Fighter" | 221 | 210 |
-| `desc`s promising a fight no data runs | 16 | 12 (2 rewritten, 2 retired with the twins) |
+| Quests | 2,853 | 2,723 (130 twins retired: §TEXT-03 65, §TEXT-05 65) |
+| Arcs (textpack rule) | 2,703 (old rule) | 644 |
+| Quests with DC in `desc` | 267 | 121 (41 by rewrite, 105 retired with the twins), in 36 arcs |
+| Quests calling the player "the Fighter" | 221 | 207 |
+| `desc`s promising a fight no data runs | 16 | 10 (2 rewritten, 4 retired with the twins) |
 | Twin arc pairs sharing text | 13 | 0 |
-| Reworded twin arc pairs (§TEXT-05) | — | 13, awaiting the user |
+| Reworded twin arc pairs (§TEXT-05) | 13 | 0 (user deleted the 65 plain quests, `b7a73de9`) |
 | Prefixed skill names | 4 | 0 |
 | `check:walk` gates | 45 | 46 (`check:textpack`) |
 
@@ -303,6 +303,20 @@ correct and is recorded as such; the decision is the user's (§TEXT-05). Generic
 ("— I", "— Act II") produced 498 false pairs in the title census, which is why the finding rests
 on the check sequence as well.
 
+**Outcome.** The user ran the deletion one-liner from the hand-off themselves, through
+`./bin/api del quest`. The agent then verified from disk and committed it (`b7a73de9`):
+
+```
+quests 2723 left 0          # 0 of the 65 ids remain
+arcs 644                    # 657 → 644
+39505 play.html             # 39,640 → 39,505 (−135: 65 entries, most of them two lines)
+✓ 46/46 gates green
+```
+
+Two of §TEXT-02's unbacked-fight quests (`ath01_act3`, `ath02_act4`) left with the family,
+so that row now lists 10. The hand-off pattern — the agent prepares the census, the exact
+command and the expected count; the user runs it — is D18.
+
 ## V. Considerations
 
 1. **Text is interface.** The field table is written per moment of play, not per quest. A
@@ -332,7 +346,7 @@ on the check sequence as well.
 | §TEXT-02 | 16 `desc`s promise a fight on failure that no data runs | P3 |
 | §TEXT-03 | 13 arcs told twice (`ath`, `flr`, `zth` 08–12 vs `_08`–`_12`); closed by deletion | P3 |
 | §TEXT-04 | 4 skill names repeat their stat; closed `aa7b339f` | P3 |
-| §TEXT-05 | 13 reworded twin arcs (`ath01`–`07`, `lis08`–`13`) | P3 |
+| §TEXT-05 | 13 reworded twin arcs (`ath01`–`07`, `lis08`–`13`); closed by the user's deletion, `b7a73de9` | P3 |
 
 ## VI-B. Decision log
 
@@ -358,6 +372,7 @@ agent under the directive, or the data (when the game's own fields settled it).
 | D15 | Packs may be pulled offline; applies always go through the server | agent | revs are content hashes (D1), so `emitPack` over `play.html` matches the server | `batch-2026-12-02.txt`: 54 changes planned offline, applied by the user |
 | D16 | A hint's skill comes from the bit when it names one; otherwise from the scene, and only from the 24 skill names the corpus already uses | agent | bits in these arcs carry a stat and a DC but no skill; inventing a skill name would teach the player a skill that does not exist | `ath_08_act3` (INT, a theologian's argument) → `(INT · Religion, DC 13)`; Religion is used once elsewhere |
 | D17 | D13's rule (keep the gated twin) is not extended to a new family without the user | permission check + user | the second twin set (§TEXT-05) has the same profile, but an approval for 65 deletions is not an approval for 65 more; the session refused the attempt | §TEXT-05 filed 🟠 ASK with the census attached |
+| D18 | A destructive bulk step the session will not run is handed to the user as one copy-paste line, with the census beside it and the count to expect after | user + agent | the user prefers to run terminal commands; a one-line `for … ./bin/api del` and `count quests → 2,723` let them check the result without trusting the agent | the user ran it; the agent verified 2,723 from disk, gates 46/46, then closed §TEXT-05 |
 
 ## VII. Conclusion
 

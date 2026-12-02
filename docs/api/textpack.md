@@ -18,7 +18,8 @@ can prove it was made against what is on disk now. The method for *what* to writ
 ```
 
 An arc is a quest id less its step: `quest_kg_01` → `quest_kg`, `ada02_act1` → `ada02`,
-`ath_c1a1` → `ath_c1`, `quest_d0201_a1` → `quest_d0201`; 670 arcs over 2,853 quests.
+`ath_c1a1` → `ath_c1`, `quest_d0201_a1` → `quest_d0201`; 644 arcs over 2,723 quests
+(2026-12-02, after §TEXT-03 and §TEXT-05 retired 130 twin quests).
 `./bin/api context --arc` still uses the older `_<n>`-only rule (§DX-02ms).
 
 ## Routes
