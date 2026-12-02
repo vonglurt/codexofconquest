@@ -170,6 +170,22 @@ spine: "…does not seem to know what to do with her empty hand."
 Census after this pass: DC in `desc` **267 → 246**; "the Fighter" **221 → 217**; unbacked fights
 **16 → 14**.
 
+### IV-E. Fifth pass — the Odyssey to the twins (2026-12-02)
+
+| Arc | Source | Fields | What the pass did |
+|---|---|---:|---|
+| `zth05` (5) | *Odyssey* VI–VIII, Nausicaa | 11 | The unsent letter that must stay sealed; stage directions to prose, hints from the bits. Sweelinck's "Unsent Letters" entry untouched |
+| `zth06` (5) | *Odyssey* XI, Anticlea in the underworld | 11 | Testimony from the dead; the grieving mother's "could Anticlea hold him … No." untouched |
+| `zth07` (5) | *Odyssey* XII, the cattle of the Sun | 10 | "He was not present. This is deduction, not witness." Node code "SIT" out of prose |
+| `zth_c1` (5) | *Odyssey* XIX–XXII, Euryclea's account | 8 | Already full prose: hints added; `a3`'s "Two soldiers, AC 12, HP 18" removed, the quest runs no fight; `a4`'s meta "At Act 5" removed |
+
+**Finding — twin arcs (§TEXT-03).** `zth08` was about to be edited when its text matched
+`zth_08` word for word. A census of identical `passText`s found **13 twin arc pairs** in three
+books (*Iliad* `ath08`–`12`, *Inferno* `flr08`–`11`, *Odyssey* `zth08`–`11`): 65 quests per
+family, same nodes, same checks. The underscore family is gated (52/65) and twice as long; the
+plain family is ungated (0/65) and condensed. Which stays is a content decision, asked of the
+user; neither family is edited until it is made.
+
 ## V. Considerations
 
 1. **Text is interface.** The field table is written per moment of play, not per quest. A
@@ -197,6 +213,7 @@ Census after this pass: DC in `desc` **267 → 246**; "the Fighter" **221 → 21
 | §DX-02mr | every `./bin/api` command prints the 60-line synopsis to a TTY before its one-line receipt | P5 |
 | §TEXT-01 | the pass itself, one arc per increment; census: 267 quests in 70 arcs with DC in `desc`, 221 "the Fighter", ADA-03…48 seed stubs | P3 |
 | §TEXT-02 | 16 `desc`s promise a fight on failure that no data runs | P3 |
+| §TEXT-03 | 13 arcs told twice (`ath`, `flr`, `zth` 08–12 vs `_08`–`_12`) | P3 |
 
 ## VII. Conclusion
 
@@ -1371,6 +1388,308 @@ the text reads without changing what the game does. The remaining arcs are §TEX
 > *Original:* Filed under Faithful Household Accounts, Ithaca. The ledger is in the archive.
 >
 > *Revised:* Filed under Faithful Household Accounts, Ithaca. The ledger is in the archive. Eumaeus would not have asked for more.
+
+## Appendix E — fifth pass, original and revised
+
+
+### `zth05_act1`
+
+**`desc`**
+
+> *Original:* Phaeacia — Alcinous's palace archive room. The archivist Phaidon has held Nausicaa's sealed letter for three years — found in her private rooms after she married and moved away. A letter that was never sent: is it still a communication, or only a record of the moment of understanding it expressed? Insight DC 11.
+>
+> *Revised:* Phaidon has kept Nausicaa's sealed letter in the palace archive room for three years, ever since it turned up in her private rooms after she married and moved away. It was never sent. The tablet is small and cool in the hand, and Phaidon wants to know whether you see the question in it: is an unsent letter still a message, or only the record of the moment someone understood something?
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Understand what an unsent letter is (WIS · Insight, DC 11).
+
+**`failText`**
+
+> *Original:* You take the tablet. The archivist adds a note about the discovery circumstances.
+>
+> *Revised:* You take the tablet. Phaidon adds a note about where it was found.
+
+
+### `zth05_act2`
+
+**`desc`**
+
+> *Original:* Scheria harbor. The palace steward intercepts you: a document bearing the royal seal — Alcinous's seal in miniature — is royal property. The letter was found in Nausicaa's private rooms, not the palace archives; it was written by a private person; the seal confirms origin, not ownership. Persuasion DC 12.
+>
+> *Revised:* At the Scheria harbor the palace steward steps into your path. The tablet carries Alcinous's seal in miniature, so in his view it is royal property. It was found in Nausicaa's private rooms and written by a private person; the seal says where it came from, not who owns it.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Separate the seal's origin from ownership (CHA · Persuasion, DC 12).
+
+
+### `zth05_act3`
+
+**`desc`**
+
+> *Original:* Rome. A Latin scholar with Greek philosophical training wants to read the unsent letter — carefully, not keep it. But the tablet is sealed. Opening it for scholarly consultation breaks the seal that is the document's authentication. He should write to the archive after filing. Insight DC 12.
+>
+> *Revised:* In Rome a Latin scholar with a Greek education asks, very politely, to read the unsent letter. He does not want to keep it. But the seal is the letter's proof of itself, and opening it to be read would end it as a document. He can write to the archive once it is filed.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Explain why the seal must stay whole (WIS · Insight, DC 12).
+
+
+### `zth05_act4`
+
+**`desc`**
+
+> *Original:* Flash flood on the river road north of Rome. The tablet is clay sealed in wax — sustained immersion in fast-moving water will lose the seal's impression, compromising authentication. Athletics DC 13 to carry it above water.
+>
+> *Revised:* A flash flood has taken the river road north of Rome, and the water is brown and fast. The tablet is clay sealed in wax; long enough under that current and the seal's impression will wash away.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Carry the tablet across above the water (STR · Athletics, DC 13).
+
+
+### `zth05_act5`
+
+**`desc`**
+
+> *Original:* Weimar archive. Sweelinck holds the sealed tablet — Nausicaa's letter, still sealed. He will not break it. The archive holds unsent letters as records of moments of understanding that required writing to become themselves.
+>
+> *Revised:* Sweelinck turns Nausicaa's letter over in his hands, still sealed, and does not reach for a knife. The archive keeps unsent letters as records of a moment that had to be written down to become itself.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Follow Sweelinck's reason for never opening it (WIS · Insight, DC 11).
+
+
+### `zth06_act1`
+
+**`desc`**
+
+> *Original:* Scribe's port storage. The second night's tablets — the underworld passage, Anticlea's account of Ithaca, the three attempts at embrace, the dispersion like a dream. The scribe held this chest separately. Insight DC 12: understand why testimony delivered by the dead has archival weight independent of its confirmability.
+>
+> *Revised:* In the scribe's port storage, a second chest sits apart from the first: the second night's tablets. The underworld passage. Anticlea's account of Ithaca, her son's three attempts to embrace her, the way she scattered like a dream. The scribe kept this chest separate on purpose.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Understand why testimony from the dead carries weight without proof (WIS · Insight, DC 12).
+
+**`failText`**
+
+> *Original:* You carry the tablets without grasping the distinction. The scribe just watches you depart.
+>
+> *Revised:* You carry the tablets without grasping the distinction. The scribe only watches you go.
+
+
+### `zth06_act2`
+
+**`desc`**
+
+> *Original:* Port harbor road. A sophist argues that testimony from the underworld is epistemologically inadmissible — the dead cannot be cross-examined; the account is unfalsifiable; the archive should not hold unfalsifiable documents as primary records. The tablets record what Odysseus reports; the archive notes the provenance. Persuasion DC 13.
+>
+> *Revised:* A sophist on the harbor road has a neat argument ready: the dead cannot be cross-examined, so their testimony is unfalsifiable, so the archive should not hold it as a primary record. The tablets record what Odysseus reports; the archive notes where it came from.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Answer the sophist with what the archive actually claims (CHA · Persuasion, DC 13).
+
+
+### `zth06_act3`
+
+**`desc`**
+
+> *Original:* Corinthian road. A courier from Telemachus arrives with a request to review the tablets before they are filed — he wants to know what Anticlea said about him. The tablets are not a family record; they are a public archival document; the archive's review process applies. Persuasion DC 12.
+>
+> *Revised:* On the Corinthian road a courier from Telemachus catches you up, out of breath. His master wants to read the tablets before they are filed. He wants to know what his grandmother said about him. They are not a family record; they are an archival document, and the archive's review comes first.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Hold to the archive's review before any reading (CHA · Persuasion, DC 12).
+
+
+### `zth06_act4`
+
+**`desc`**
+
+> *Original:* Waystation south of Weimar. An old woman who lost her son to the sea asks what Anticlea said about Penelope — she wants to know if a dead mother's account of a wife's faithfulness is worth believing. Insight DC 11: understand what she actually needs from the conversation.
+>
+> *Revised:* At a waystation south of Weimar, an old woman who lost her son to the sea sits down across from you. She has heard what you carry. She wants to know what Anticlea said about Penelope, and whether a dead mother's word on a wife's faithfulness is worth believing.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Understand what she actually needs from you (WIS · Insight, DC 11).
+
+
+### `zth06_act5`
+
+**`desc`**
+
+> *Original:* Weimar archive intake. File Anticlea's testimony — complete, true, and received; the message delivered by the dead that cannot be confirmed because the sender is unavailable.
+>
+> *Revised:* Sweelinck reads the second chest slowly. Anticlea's testimony is complete, true as far as anyone can tell, and received, and it can never be confirmed because the one who gave it cannot be asked again.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Help Sweelinck name what kind of record this is (WIS · Insight, DC 11).
+
+
+### `zth07_act1`
+
+**`desc`**
+
+> *Original:* Scribe's port. The single cedar tablet from the Alcinous narration — the passage where Odysseus, having said he was asleep, attempts to reconstruct what was said before the cattle slaughter. The scribe noted at the top: 'He was not present. This is deduction, not witness.' History DC 11: understand why a sole survivor's reconstruction of the decision that made him the sole survivor is archivable.
+>
+> *Revised:* One cedar tablet, alone. Odysseus told Alcinous's court he was asleep when his men decided to kill the Sun's cattle, and then tried to reconstruct what they must have said. The scribe wrote across the top: "He was not present. This is deduction, not witness."
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Understand why a sole survivor's reconstruction belongs in the archive (INT · History, DC 11).
+
+
+### `zth07_act2`
+
+**`desc`**
+
+> *Original:* SIT harbor. Two relatives of sailors who died want to know what the tablet says — whether their kinsmen led the decision or were coerced. The reconstruction is Odysseus's deduction from aftermath evidence, not eyewitness testimony. Telling them the content before the archive contextualizes it gives them an unverified claim. Insight DC 12.
+>
+> *Revised:* Two relatives of drowned sailors wait at the harbor. They want to know whether their kinsmen led the slaughter or were pushed into it. The tablet is one man's deduction from the aftermath, not a witness's account, and told to them now it would become a certainty it is not.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Help them see why the tablet cannot answer them yet (WIS · Insight, DC 12).
+
+
+### `zth07_act3`
+
+**`desc`**
+
+> *Original:* Rome. A Roman scholar argues the cattle of Hyperion are mythological vessels, not historical livestock; the slaughter is a religious event not subject to historical documentation. The tablet documents the hunger and reasoning of twelve men — not the theological dimension. Persuasion DC 12.
+>
+> *Revised:* In Rome a scholar argues that the cattle of Hyperion were sacred vessels, not livestock, and that a religious event has no place in a historical archive. The tablet records twelve hungry men reasoning their way to a decision. That part is history.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Keep the human record apart from the theology (CHA · Persuasion, DC 12).
+
+
+### `zth07_act4`
+
+**`desc`**
+
+> *Original:* Alpine pass. A mountain guide offers to carry the pack across the steepest section. Handing over the pack means the tablet is temporarily in someone else's custody. The custody hand-off is necessary but the chain should be unbroken in the archive account. Perception DC 11.
+>
+> *Revised:* On the Alpine pass a mountain guide offers to carry your pack over the steepest section, and you need him to. For an hour the tablet will be in someone else's hands, and the archive's custody record has to stay unbroken.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Watch the pack at every rest point (WIS · Perception, DC 11).
+
+
+### `zth07_act5`
+
+**`desc`**
+
+> *Original:* Weimar archive intake. File the Cattle Decision Reconstruction alongside Hyperion's divine complaint — the human-side record and the divine record of the same event. Together they are the most complete account available.
+>
+> *Revised:* Sweelinck sets the cedar tablet beside Hyperion's divine complaint: the human record and the divine record of the same slaughter. Between them, the most complete account anyone has.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Help Sweelinck place the reconstruction beside the complaint (WIS · Insight, DC 11).
+
+
+### `zth_c1a1`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Understand why Euryclea kept this account so carefully (WIS · Insight, DC 12).
+
+**`failText`**
+
+> *Original:* You reach for it while asking about Odysseus's return. She pulls it back slightly — not refusing, but waiting for you to stop asking the wrong questions. Try again.
+>
+> *Revised:* You reach for it while asking about Odysseus's return. She draws it back an inch — not refusing, waiting for you to stop asking the wrong question.
+
+
+### `zth_c1a2`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Name the tablet for what it is, so the suitor has no claim on it (CHA · Persuasion, DC 12).
+
+
+### `zth_c1a3`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Show Antinous's men what destroying the ledger would cost their lord (CHA · Persuasion, DC 13).
+
+**`failText`**
+
+> *Original:* They are not interested in the argument. Two soldiers, AC 12, HP 18. The tablet survives — they were told to take it intact.
+>
+> *Revised:* They are not interested in the argument. It comes to shoving on the harbor road, and you come out of it bruised with the tablet whole. They were told to take it intact, and they did not take it at all.
+
+
+### `zth_c1a4`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Keep the wax dry through the squall (CON, DC 12).
+
+**`failText`**
+
+> *Original:* A wave takes you off your feet. The tablet takes spray but you cover it with your body. The upper scores soften slightly. At Act 5, Sweelinck will note this — 'upper layer partially softened, content recoverable.' He files it.
+>
+> *Revised:* A wave takes you off your feet. You fold yourself over the tablet and it takes only spray, but the upper scores soften. Sweelinck will note it later: "upper layer partially softened, content recoverable."
+
+
+### `zth_c1a5`
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Understand what Sweelinck means by "while they were in the house" (WIS · Insight, DC 11).
 
 ---
 
