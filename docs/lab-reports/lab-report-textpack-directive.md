@@ -221,15 +221,16 @@ draft that added deltas by hand was wrong on four rows.
 | Measure | Start of day | Now |
 |---|---:|---:|
 | Arcs through the pass | 0 | 66 (+10 ADA titles) |
-| Fields written by textpack | 0 | 577 (sum of the apply receipts) |
+| Fields written by textpack | 0 | 871 (sum of the apply receipts) |
 | Quests | 2,853 | 2,723 (130 twins retired: §TEXT-03 65, §TEXT-05 65) |
 | Arcs (textpack rule) | 2,703 (old rule) | 644 |
 | Quests with DC in `desc` | 267 | **0** (162 by rewrite, 105 retired with the twins) |
-| Quests calling the player "the Fighter" | 221 | 193 |
+| Quests calling the player "the Fighter" | 221 (case-sensitive; 270+ with lowercase forms) | **0** |
 | `desc`s promising a fight no data runs | 16 | 4 (8 rewritten, 4 retired with the twins) |
 | Twin arc pairs sharing text | 13 | 0 |
 | Reworded twin arc pairs (§TEXT-05) | 13 | 0 (user deleted the 65 plain quests, `b7a73de9`) |
 | Hints in the old form `STAT Skill DC n.` | 48 | 17, all in the dead `blq_05`–`blq_10` stubs |
+| Hints leading with the check (`Skill DC n — …`) | — | 191 |
 | Prefixed skill names | 4 | 0 |
 | `check:walk` gates | 45 | 46 (`check:textpack`) |
 
@@ -593,6 +594,63 @@ $ npm run check:walk --prefix src -- --only check:prosecodes      # after deleti
 ✓ 1/1
 ```
 
+### IV-O. Fourteenth pass — "the Fighter" (2026-12-02)
+
+The pipeline addressed the player in the third person, as "the Fighter", in 193 quests. A
+census found the defect wider than that count: **293 fields in 234 quests across 123 arcs**,
+once the lowercase forms (`the fighter`, `; fighter continues east`) and one capital-T
+lowercase-f form (`The fighter walks beside her.`) were included. (Commit `a4769a66` says 129
+arcs and 294 fields; 294 is the number of writes, one field was written twice, and 123 is the
+recounted arc total.)
+
+**Method (D25): rule, then read every sentence.** One arc at a time would have meant 123 packs
+for a single, uniform repair. Instead a script drafted the change and a person-pass read every
+sentence it touched (244 in the first pack, 61 in the second):
+
+| Step | What it does | Example |
+|---|---|---|
+| possessive | `the Fighter's` → `your` | "into the Fighter's hands" → "into your hands" |
+| subject + verb | third-person verb to second; irregulars (`is → are`, `has → have`, `does → do`) and modals kept | "The Fighter carries" → "You carry"; "the Fighter must" → "you must" |
+| object | everything else → `you` | "catches up with the Fighter" → "catches up with you" |
+| bare stage notes | sentence-initial `Fighter` | "Fighter is deceived; must recover…" → "You are deceived; must recover…" |
+| `a Fighter` | two cases, by hand | "has found a Fighter willing" → "has found in you someone willing" |
+
+The read caught what the rule could not:
+
+| Defect | Count | Example (draft → shipped) |
+|---|---:|---|
+| second verb in the clause | 10 | "You notice the watcher outside and reads" → "and read" |
+| stem cut by the `-es` rule | 2 | "You recogniz" → "recognize"; "you dy" → "die" |
+| a pronoun swallowed as a verb | 2 | "gives you hi inventory" (from "the Fighter his"); "to you a scholarly information" (from "the Fighter as") |
+| the player's own `his` | 1 | "You adjust his grip" → "your grip" |
+| possessive predicate | 1 | "not your to give" → "not yours to give" |
+| meta text exposed by the change | 3 | "You enter Act II with full context." → "You go on with full context." |
+| a passive the rule made active | 1 | "fighter waves through" → "You wave through" → "You are waved through." |
+
+The last token-level audit compared every word of every changed field with its original and
+listed each pair other than the Fighter substitution; all that remained were intended
+agreements (`identifies → identify` ×7, `is → are` ×12, `understands → understand` ×12, …).
+
+**What stays.** 22 uses of "fighter(s)" are not the player: the Zavod gladiator-bots
+(`quest_kg_05`), "one of the finest fighters alive" (`mol002_act1`), toll collectors who are
+"not enthusiastic fighters" (`cai_c1a3`). They were read and left.
+
+```
+$ ./bin/api textpack apply build/textpack/fighter.edit.txt
+✓ written 231 field(s) · 0 unchanged · autoSaved
+$ ./bin/api textpack apply build/textpack/fighter2.edit.txt
+✓ written 52 field(s) · 9 unchanged · autoSaved       # the 9: "The fighter …", done by hand next
+$ ./bin/api textpack apply build/textpack/fighter3.edit.txt
+✓ written 11 field(s) · 0 unchanged · autoSaved
+player-fighter left: (none)
+$ npm run check:walk --prefix src -- --jobs 1
+✓ 46/46 gates green
+```
+
+**Found on the way.** A third old hint form: **191 hints** lead with the check,
+`Perception DC 11 — Ser Matteo is moving toward …`. Same repair as §IV-N, checked against
+each bit; it is the next pass.
+
 ## V. Considerations
 
 1. **Text is interface.** The field table is written per moment of play, not per quest. A
@@ -655,6 +713,7 @@ agent under the directive, or the data (when the game's own fields settled it).
 | D22 | `flr07` parodies *Purgatorio* X–XII (the carved cliff, "visible speech"), with an echo of *Inferno* XVII's usurers | agent, research allowed by the user | no source file on this host; four clues in the arc's own text match X–XII | §IV-J row corrected; no text change (never explain the joke) |
 | D23 | `lis02_act1` and `lis06_act1`'s shared opening is kept as one recurring antagonist, not removed | user asked for a decision; agent | the beat is identical in both; one agent who follows every scholar's document out of Melinde is a villain with a record (P6) | `lis06_act1` names him as known by sight, order-independent; `lis02_act1` unchanged |
 | D24 | A hint that offers two stats names only the one the bit rolls; a narrative option tied to the other stat goes with it | agent | the engine rolls `sc.stat` alone; an option rolled on the wrong ability is a promise the game breaks | 5 `blq` hints; `blq_02_act2` loses its bluff |
+| D25 | A repair that is uniform across many arcs is drafted by rule and shipped only after every changed sentence and every changed token is read | agent | 123 one-arc packs for one substitution would cost more and read less carefully; the rule alone made 20 errors in draft | 293 fields; draft errors listed in §IV-O, all fixed before apply |
 
 ## VII. Conclusion
 
