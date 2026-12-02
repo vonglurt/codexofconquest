@@ -148,6 +148,10 @@ read back. Both are original Birka arcs; their stylisation is the point and was 
 |---|---:|---|
 | `quest_inn` (6) | 8 | Three `desc`s narrated the outcome before the player acted ("You came back in the morning."): rewritten as offers. Typo "The Innmother Hall" fixed. A brass key on its own nail, planted in `_06`'s `desc`, closes the arc and returns to `_01`'s room ("the second bed still works"). Quests 02–04, all vignettes and the "kindness meter moves" feedback untouched |
 | `quest_cat` (6) | 8 | Gangster-film parody, patter kept. Bare quota `desc`s became scenes; Jimmy's fishbone toothpick opens (`_01`) and closes (`_06`) the arc. `_04`'s "THREE more past the fish market" plant already paid off in `_06`. **Open:** `_06` is titled "Tommy:" while its NPC is `jimmy`; left as written, question to the user |
+| `quest_tour` (6) | 8 | Comic fishing ladder. Every `passText` ended "<Name> has been beaten."; each rival's line is now a moment. Stakes, names and "Nice Day For Fishing. Yugurt!" kept. Pip (`_01`, stick and string) returns on the jetty in `_06`'s `passText` |
+| `quest_glut` (6) | 3 | One of the strongest arcs; left as written but for `_06`: node code "HG1" out of prose, item name "Glut's Gift" restored in `failText`, and a closing line that returns to the arc's first image (the endless offer) |
+| `quest_wane` (6) | 0 | Reviewed, **no change**: every principle already holds, and "she looks at her own hands" is the spine. **Open:** `_02` `passText` "You give her the mark back" where the arc otherwise says "The mark comes"; left as written, question to the user |
+| `quest_whisper` (6) | 1 | Left as written but for `_05` `failText`'s bare imperative ("Watch the still water edge.") |
 
 ## V. Considerations
 
@@ -950,6 +954,101 @@ the text reads without changing what the game does. The remaining arcs are §TEX
 > *Original:* You did good. Real good. You are honorary Ally Cat now. Do not tell nobody. It is not a thing they advertise.
 >
 > *Revised:* Jimmy flicks the fishbone away. "You did good. Real good. You are honorary Ally Cat now. Do not tell nobody. It is not a thing they advertise."
+
+### `quest_tour_01`
+
+**`desc`**
+
+> *Original:* A kid at Yugurt Cabin has issued a fishing challenge. Stake: 50gp. He uses a stick and string. He's been practicing.
+>
+> *Revised:* A kid at Yugurt Cabin has issued a fishing challenge, written on bark and nailed to the jetty. Stake: 50gp. He fishes with a stick and a length of string. He has been practicing.
+
+**`passText`**
+
+> *Original:* I have been practicing. Every day. The challenge is met. The 50gp stake is won.
+>
+> *Revised:* "I have been practicing," Pip says. "Every day." He pays the 50gp stake in coppers, counted twice, and goes straight back to practicing.
+
+
+### `quest_tour_02`
+
+**`passText`**
+
+> *Original:* This counts as a team-building exercise per company policy. Renard has been beaten. The spreadsheet was not useful.
+>
+> *Revised:* Renard records the loss in a new column. "This counts as a team-building exercise per company policy," he says. The spreadsheet was not useful.
+
+
+### `quest_tour_03`
+
+**`passText`**
+
+> *Original:* The lake does not have a mood. We are the ones who want it to mean something. Bog Mudwhistle has been beaten.
+>
+> *Revised:* "The lake does not have a mood," Bog says, wringing out a sleeve. "We are the ones who want it to mean something." He goes back to fishing for his dinner.
+
+
+### `quest_tour_04`
+
+**`passText`**
+
+> *Original:* The fish does not care about your feelings. Vera Hookline has been beaten. Rule twelve was not read.
+>
+> *Revised:* "The fish does not care about your feelings," Vera says, and closes the laminated rulebook. Rule twelve stays unread. She seems a little disappointed.
+
+
+### `quest_tour_05`
+
+**`passText`**
+
+> *Original:* I do not fish for fun. I fish for tonnage. Dirk Troutslap has been beaten.
+>
+> *Revised:* "I do not fish for fun," Dirk says. "I fish for tonnage." He writes your catch down in pounds, and then, after a while, underlines it.
+
+
+### `quest_tour_06`
+
+**`desc`**
+
+> *Original:* The Master of Yugurt will fish against you. Stake: 1,500gp. He has been here eleven years. The lake may be on his side.
+>
+> *Revised:* The Master of Yugurt has fished this lake for eleven years from the same flat rock, worn to the shape of him. Stake: 1,500gp. The lake may be on his side.
+
+**`passText`**
+
+> *Original:* Nice Day For Fishing. Yugurt! The Fisherman has been beaten. Eleven years and the lake was not enough.
+>
+> *Revised:* "Nice Day For Fishing. Yugurt!" The Fisherman stands up off his rock for the first time anyone can remember. Eleven years, and the lake was not enough. On the jetty, Pip is already practicing against you.
+
+
+### `quest_glut_06`
+
+**`desc`**
+
+> *Original:* The jar Glut gave you at first arrival has been in your coat since HG1. You are back at the pool. The gesture is simple.
+>
+> *Revised:* The jar Glut gave you has ridden in your coat since your first night at the pool. You are back on the bank. The gesture is simple.
+
+**`passText`**
+
+> *Original:* You gave it back. Most people keep the jar. The jar is not the gift — the returning is the gift.
+>
+> *Revised:* You set the jar on the bank, still warm. Most people keep the jar. The jar was never the gift — the returning is. Glut does not offer you anything. For her, that is the whole sentence.
+
+**`failText`**
+
+> *Original:* Glut gift is still in your coat. The pool is here. The jar has not been returned yet.
+>
+> *Revised:* Glut's Gift is still in your coat. The pool is here. The jar has not been returned yet.
+
+
+### `quest_whisper_05`
+
+**`failText`**
+
+> *Original:* Whisper has not yet tended the cairn on this visit. Watch the still water edge.
+>
+> *Revised:* Whisper has not tended the cairn yet on this visit. The stones at the still water's edge are waiting for her hands.
 
 ---
 
