@@ -153,6 +153,23 @@ read back. Both are original Birka arcs; their stylisation is the point and was 
 | `quest_wane` (6) | 0 | Reviewed, **no change**: every principle already holds, and "she looks at her own hands" is the spine. **Open:** `_02` `passText` "You give her the mark back" where the arc otherwise says "The mark comes"; left as written, question to the user |
 | `quest_whisper` (6) | 1 | Left as written but for `_05` `failText`'s bare imperative ("Watch the still water edge.") |
 
+### IV-D. Fourth pass — two answers, and the Odyssey continues (2026-12-02)
+
+The user answered both open questions. **Tommy is a character:** Tommy No-Ears DeVito gives
+`quest_cat_06` (its `onActivate`), Jimmy closes it (its `disposition`); the earlier pass had
+put Tommy's "You're the hero. You go." in Jimmy's mouth, now corrected. **The Wane reversal
+was not deliberate:** `quest_wane_02` now reads "She gives you the mark", and keeps the arc's
+spine: "…does not seem to know what to do with her empty hand."
+
+| Arc | Source | Fields | What the pass did |
+|---|---|---:|---|
+| `zth02` (5) | *Odyssey* XXI, the bow of Iphitus | 14 | Guest-gift as xenia property. `act4`'s "Combat 2× AC 13 HP 22" was a STR check: rewritten as a struggle for the seal (§TEXT-02, one fewer) |
+| `zth03` (5) | *Odyssey* II, XIX, Penelope's shroud | 14 | The worn thread as evidence of patience; customs inspector "pricing it by the fiber" |
+| `zth04` (5) | *Odyssey* XIV, Eumaeus | 12 | The tallies nobody commissioned; `act5` `desc` no longer steals Sweelinck's line from its own `passText` |
+
+Census after this pass: DC in `desc` **267 → 246**; "the Fighter" **221 → 217**; unbacked fights
+**16 → 14**.
+
 ## V. Considerations
 
 1. **Text is interface.** The field table is written per moment of play, not per quest. A
@@ -1049,6 +1066,311 @@ the text reads without changing what the game does. The remaining arcs are §TEX
 > *Original:* Whisper has not yet tended the cairn on this visit. Watch the still water edge.
 >
 > *Revised:* Whisper has not tended the cairn yet on this visit. The stones at the still water's edge are waiting for her hands.
+
+## Appendix D — fourth pass, original and revised
+
+
+### `quest_cat_06`
+
+**`desc`**
+
+> *Original:* Three Taz Devils merged at the fish market, just like Jimmy said they would. The Cat-King has woken, and the gulls have left town. "You're the hero," Jimmy says. "You go."
+>
+> *Revised:* Three Taz Devils merged at the fish market. The Cat-King has woken, and the gulls have left town. Tommy No-Ears DeVito is pacing the alley mouth with his fur on end. "You're the hero," he says. "You go."
+
+
+### `quest_wane_02`
+
+**`passText`**
+
+> *Original:* You move the stone. Not with cleverness — with weight, with work, with your body in the correct position and the correct application of effort. It moves. She watches. She had already decided what she would say when it moved. "I forgot," she says. "I forgot the stone was not fixed." You give her the mark back. She does not know what to do with it.
+>
+> *Revised:* You move the stone. Not with cleverness — with weight, with work, with your body in the correct position and the correct application of effort. It moves. She watches. She had already decided what she would say when it moved. "I forgot," she says. "I forgot the stone was not fixed." She gives you the mark, and then does not seem to know what to do with her empty hand.
+
+
+### `zth02_act1`
+
+**`desc`**
+
+> *Original:* Notary Konon's house in Messenia. Dexithea, Iphitus's granddaughter, has the attestation in front of her — the document that confirms Iphitus gave the bow to Odysseus as a guest-gift, which would classify it as xenia property and remove it from the suitors' contest. She is asking whether the filing changes what the friendship was. Persuasion DC 12.
+>
+> *Revised:* Notary Konon's house in Messenia smells of wax and old olive wood. Dexithea, Iphitus's granddaughter, has the attestation in front of her: proof that Iphitus gave his bow to Odysseus as a guest-gift, which makes it xenia property and takes it out of the suitors' contest. Her pen is not moving. She wants to know whether filing it changes what the friendship was.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Help Dexithea see what the filing does and does not change (CHA · Persuasion, DC 12).
+
+**`failText`**
+
+> *Original:* She signs without getting the answer she needed. The attestation is complete. But she does not look at the Fighter again.
+>
+> *Revised:* She signs without the answer she needed. The attestation is complete, but she does not look at you again.
+
+
+### `zth02_act2`
+
+**`desc`**
+
+> *Original:* The Messenian road. A Lacedaemonian official with a writ covering documents relating to the Ithaca dispute reads the carrier as an agent of the interested party. The distinction between neutral carrier and agent is the argument. INT DC 12.
+>
+> *Revised:* On the Messenian road a Lacedaemonian official holds a writ covering every document that touches the Ithaca dispute, and he has decided you are the interested party's agent. You are not. You are only carrying it. The whole argument lives in that difference.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Show the official the difference between a neutral carrier and an agent (INT, DC 12).
+
+
+### `zth02_act3`
+
+**`desc`**
+
+> *Original:* The harbor tavern. A representative of three suitors' families offers significant coin for a two-day delay. He is not explaining the legal consequence: a two-day delay lets the suitors' preliminary filing close first, making the attestation a minority view. Persuasion DC 13.
+>
+> *Revised:* In the harbor tavern, a man who speaks for three of the suitors' families slides a heavy purse across the table for a two-day delay. He does not say why two days: if the suitors' preliminary filing closes first, the attestation becomes a minority view.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Turn down the delay and name what it would really buy (CHA · Persuasion, DC 13).
+
+
+### `zth02_act4`
+
+**`desc`**
+
+> *Original:* Two hired men at the Ithaca harbor. They want the document, not its destruction — but the seal must remain intact. Combat 2× AC 13 HP 22.
+>
+> *Revised:* Two hired men are waiting on the Ithaca quay. They want the document, not its destruction: the seal has to stay whole for whatever they plan next.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Keep the sealed attestation out of their hands (STR, DC 13).
+
+**`passText`**
+
+> *Original:* Both men are down. The seal is unbroken.
+>
+> *Revised:* Neither of them gets a hand on it. The seal is unbroken.
+
+
+### `zth02_act5`
+
+**`desc`**
+
+> *Original:* Polyphron at the Ithaca estate registry desk. The suitors' preliminary filing is in the pending column. He asks about the custody chain. WIS DC 11: reconstruct the chain from Dexithea's stylus to this desk in the precise form the prior-category rule requires.
+>
+> *Revised:* Polyphron keeps the Ithaca estate registry in two columns, and the suitors' preliminary filing sits in the pending one. He asks about the custody chain, from Dexithea's stylus to his desk, in the exact form the prior-category rule requires.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Reconstruct the custody chain for Polyphron (WIS, DC 11).
+
+
+### `zth03_act1`
+
+**`desc`**
+
+> *Original:* Euryclea's quarters, Ithaca. A section of the funeral shroud Penelope wove and unpicked for three years — the most-rewoven section, worn by the nightly undoing. Euryclea cut it before Penelope burned the rest. History DC 11: understand why the worn thread is the evidence of the patience, not its failure.
+>
+> *Revised:* Euryclea keeps the cloth folded in her quarters on Ithaca: a section of the shroud Penelope wove by day and unpicked by night for three years. It is the most-rewoven part, the thread gone soft and pale from undoing. Euryclea cut it free before Penelope burned the rest.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Understand why the worn thread is proof of the patience, not its failure (INT · History, DC 11).
+
+**`passText`**
+
+> *Original:* You understand before she explains. She folds the cloth carefully.
+>
+> *Revised:* You understand before she explains. She folds the cloth along its old creases.
+
+**`failText`**
+
+> *Original:* You carry the cloth without grasping the distinction. Euryclea adds a note in her own hand.
+>
+> *Revised:* You carry the cloth without grasping the distinction. Euryclea pins a note to it in her own hand.
+
+
+### `zth03_act2`
+
+**`desc`**
+
+> *Original:* Ithaca harbor road. A mainland weaver wants to provide a technical attestation that would classify the cloth as common linen rather than evidence — stripping its archival context. Insight DC 12: understand why her technical attestation is the wrong frame for the right observation.
+>
+> *Revised:* On the harbor road a mainland weaver turns the cloth over with expert fingers and offers a technical attestation: common linen, ordinary weave. Every word of it would be accurate, and it would strip the cloth of everything that makes it evidence.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* See why her accurate attestation is the wrong frame (WIS · Insight, DC 12).
+
+**`passText`**
+
+> *Original:* You decline and explain. She is skeptical but lets you pass.
+>
+> *Revised:* You decline, and say why. She is unconvinced, but she lets you pass.
+
+**`failText`**
+
+> *Original:* You accept. Her note is accurate and misses the point. You carry both.
+>
+> *Revised:* You accept her note. It is accurate and misses the point. You carry both.
+
+
+### `zth03_act3`
+
+**`desc`**
+
+> *Original:* Corinthian road junction. A Lacedaemonian historian has a permission letter and wants the cloth for his private collection on Spartan women's textile practices. Penelope was an Ithacan queen, not a Spartan subject; the cloth belongs in the archive as evidence of a siege strategy, not a technical collection. Persuasion DC 13.
+>
+> *Revised:* At the Corinthian road junction a Lacedaemonian historian waves a permission letter. He wants the cloth for his private collection on Spartan women's weaving. Penelope was an Ithacan queen, not a Spartan subject, and the cloth is the record of a siege held without weapons.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Convince the historian the cloth belongs in the archive (CHA · Persuasion, DC 13).
+
+
+### `zth03_act4`
+
+**`desc`**
+
+> *Original:* Corinthian port customs dock. The inspector wants to assess duty on the cloth based on fiber quality. The cloth is a cultural record in archival transit, not commercial textile. Persuasion DC 11.
+>
+> *Revised:* The Corinthian customs inspector rubs a corner of the cloth between finger and thumb and starts pricing it by the fiber. It is not cargo. It is a record in archival transit, and the least valuable linen in the port.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Get the cloth stamped as an archival record, not trade goods (CHA · Persuasion, DC 11).
+
+**`passText`**
+
+> *Original:* He accepts fine-woven. The cloth travels correctly stamped.
+>
+> *Revised:* He accepts it as a fine-woven record. The cloth travels correctly stamped.
+
+
+### `zth03_act5`
+
+**`desc`**
+
+> *Original:* Weimar archive intake. File Penelope's worn shroud fragment — three years of patience held in the thread-wear. The cloth is the evidence of a siege strategy that held a household for three years without weapons.
+>
+> *Revised:* Sweelinck lays the cloth under the window and does not touch it for a while. Penelope's shroud fragment: three years of patience kept in the wear of the thread, the record of a siege a household survived without weapons.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Help Sweelinck read what the thread-wear records (WIS · Insight, DC 11).
+
+**`failText`**
+
+> *Original:* Filed under Penelope's household materials. The cloth is in the archive.
+>
+> *Revised:* Filed under Penelope's household materials, between two inventories. The cloth is in the archive, and nobody reading the shelf would know why.
+
+
+### `zth04_act1`
+
+**`desc`**
+
+> *Original:* Eumaeus's swineherd enclosure, Ithaca. The leather bag assembled for transit — worn clay tablets and scratched wooden tally sticks recording twenty years of livestock: stock counts, consumption records, the suitors' take per season. Kept without commission or legal authority. Insight DC 11: understand why informal tallies kept without expectation of use are more significant than a commissioned account would be.
+>
+> *Revised:* Eumaeus's swineherd enclosure smells of mud and acorns. The leather bag is packed: worn clay tablets and scratched tally sticks, twenty years of stock counts, consumption, and the suitors' take season by season. Nobody commissioned it. Nobody gave him the authority. He kept it anyway.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Understand why a tally nobody asked for outweighs a commissioned account (WIS · Insight, DC 11).
+
+**`passText`**
+
+> *Original:* You understand. Eumaeus nods once.
+>
+> *Revised:* You understand. Eumaeus nods once, which from him is a speech.
+
+
+### `zth04_act2`
+
+**`desc`**
+
+> *Original:* Ithaca estate registry annex. The reparations clerk wants to review the tallies before they leave — the reparations proceeding has not formally opened yet, but he is preemptively asserting a claim. Documents can be filed at the archive before a proceeding opens; once filed, certified copies can be returned. Persuasion DC 12.
+>
+> *Revised:* In the registry annex, the reparations clerk wants to go through the tallies before they leave Ithaca. No proceeding has opened; he is staking a claim in advance. The archive can take a document before any proceeding opens, and send certified copies back.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Show the clerk the tallies can be filed first and copied back (CHA · Persuasion, DC 12).
+
+
+### `zth04_act3`
+
+**`desc`**
+
+> *Original:* Adriatic ship. The representative of three suitors' families is on the same vessel. The tallies, if authenticated, are the only primary-source account of twenty years of consumption compiled without a legal motive — the hardest to challenge. He offers to buy the bag. The ledger is not for sale. Persuasion DC 11.
+>
+> *Revised:* On the Adriatic crossing, the suitors' families' man has a berth on the same ship. Authenticated, the tallies are the one account of twenty years of eating that nobody kept for a lawsuit, and the hardest to challenge. He offers to buy the bag.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Refuse the sale (CHA · Persuasion, DC 11).
+
+
+### `zth04_act4`
+
+**`desc`**
+
+> *Original:* Ragusa harbor customs warehouse. The customs inspector wants the leather bag's contents individually inventoried. The tally sticks are unremarkable; the clay tablets can crack under standard cargo inspection procedures. The bag is an archival document in transit, not commercial cargo. Persuasion DC 12.
+>
+> *Revised:* The Ragusa customs inspector wants every item in the bag out on his table. The tally sticks would survive it. The clay tablets might not.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Get the bag stamped as an archival document without opening it (CHA · Persuasion, DC 12).
+
+
+### `zth04_act5`
+
+**`desc`**
+
+> *Original:* Weimar archive intake. File Eumaeus's twenty-year livestock ledger — twenty years of informal accounts kept without commission or legal authority, because not keeping them seemed wrong.
+>
+> *Revised:* Sweelinck unbuckles the leather bag himself. Twenty years of informal accounts, kept by a swineherd with no one to give them to.
+
+**`hint`**
+
+> *Original:* *(absent)*
+>
+> *Revised:* Help Sweelinck see why these tallies belong in the archive (WIS · Insight, DC 11).
+
+**`failText`**
+
+> *Original:* Filed under Faithful Household Accounts, Ithaca. The ledger is in the archive.
+>
+> *Revised:* Filed under Faithful Household Accounts, Ithaca. The ledger is in the archive. Eumaeus would not have asked for more.
 
 ---
 
