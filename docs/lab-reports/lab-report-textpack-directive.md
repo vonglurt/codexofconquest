@@ -220,8 +220,8 @@ draft that added deltas by hand was wrong on four rows.
 
 | Measure | Start of day | Now |
 |---|---:|---:|
-| Arcs through the pass | 0 | 163 (+10 ADA titles) |
-| Fields written by textpack | 0 | 2,665 (sum of the apply receipts) |
+| Arcs through the pass | 0 | 168 (+10 ADA titles) |
+| Fields written by textpack | 0 | 2,703 (sum of the apply receipts) |
 | Quests | 2,853 | 2,723 (130 twins retired: §TEXT-03 65, §TEXT-05 65) |
 | Arcs (textpack rule) | 2,703 (old rule) | 644 |
 | Quests with DC in `desc` | 267 | **0** (162 by rewrite, 105 retired with the twins) |
@@ -1320,6 +1320,32 @@ $ npm run check:walk --prefix src -- --jobs 1                       ✓ 46/46 (b
 ```
 
 The fields in full are in Appendix Z.
+
+### IV-AH. Thirty-third pass — Egil's Saga complete, `rix_07` to `rix_11` (2026-12-03)
+
+25 quests, **38 fields**: 25 hints, 3 `desc`, 3 `passText`, 7 `failText`. Every `rix` quest
+(55) now has a `hint`; every `rix` `npc` was already `archivus_sweelinck` (§IV-AG).
+
+**Transcription removed.** `rix_11_act2` and `rix_11_act3` quoted Sonatorrek in an English
+translation's own words ("Much doth it task me, my tongue to move…", "He who so blameless bore him
+in life…"). The translation is old enough to be free, but the user's rule is likeness, never
+transcription (§Source likeness); both are now paraphrase.
+
+**Whose act.** `rix_08` is a witness arc: Egil carves the counter-runes and kills Bard. Its
+`passText`s said "You carve the runes" and "Your blade is faster", crediting the player with Egil's
+deeds; they now give the player what the rolls are about (following the runes, getting out of
+the dark hall behind him).
+
+**Arc-ending failures**, as in §IV-AF: `rix_09_act2` ("The silver goes down the road") and
+`rix_11_act4` ("The tablet is lost") now cost a chest and three smudged lines. `rix_07_act4` lost its
+"Keep moving" and "The thinking is not part of the delivery", like its siblings in §IV-AG.
+
+```
+$ ./bin/api textpack apply build/textpack/rix-b.edit.txt            ✓ written 38 · autoSaved
+$ npm run check:walk --prefix src -- --jobs 1                       ✓ 46/46 (badge 40,284 → 40,309 first)
+```
+
+The fields in full are in Appendix AA.
 
 ## V. Considerations
 
@@ -10528,6 +10554,186 @@ Every changed field, original then revised. A `hint` had no original.
 ### `rix_06_act5`
 
 > *Revised `hint`:* Tell Sweelinck why the case is still cited (WIS · Insight, DC 10).
+
+## Appendix AA — thirty-third pass, Egil's Saga `rix_07` to `rix_11`
+
+Every changed field, original then revised. A `hint` had no original.
+
+### `rix_07_act1`
+
+> *Revised `hint`:* Understand why the archive wants a poem no one heard (WIS · Insight, DC 11).
+
+> *Original `passText`:* You understand before the road why the archive wants an unperformed poem: not because it is the best poem, but because the gap between composition and performance is itself a record — the poem exists, the audience never heard it, and the distance between those two facts is what happened to the strongest poet in Iceland at the end of his life.
+
+> *Revised `passText`:* You see why the archive wants it. Not because it is his best poem, but because of the gap: the poem exists, no audience ever heard it, and the distance between those two facts is what became of the strongest poet in Iceland at the end of his life.
+
+> *Original `failText`:* You take the tablet. The distinction settles on the road west: a performed poem enters the tradition; an unperformed one enters only the archive, which is the only place that holds the gap between composition and performance as a category worth preserving.
+
+> *Revised `failText`:* You take the tablet, and only on the road west do you see it. A performed poem goes into the tradition. An unperformed one goes only into the archive, the one place that keeps the gap itself.
+
+
+### `rix_07_act2`
+
+> *Revised `hint`:* Persuade the skald to wait for an authenticated copy (CHA · Persuasion, DC 12).
+
+
+### `rix_07_act3`
+
+> *Revised `hint`:* Persuade the collector to wait for the archive's copy (CHA · Persuasion, DC 12).
+
+
+### `rix_07_act4`
+
+> *Original `desc`:* Three days east to Weimar. The wax tablet is in the case. The farm-hand's script is in the wax. Egil is alive at Borg, blind and quiet. The poem he wanted to scatter over a crowd at the Althing is in the case. Keep moving. The tablet has a destination.
+
+> *Revised `desc`:* Three days east of London, on the road to Weimar, the wax tablet is in its case with the farm-hand's untrained hand in the wax. Egil is alive at Borg, blind and quiet. The poem he wanted to scatter over the Althing with his silver is in the case.
+
+> *Revised `hint`:* Keep your mind on the road and the case closed (WIS · Insight, DC 11).
+
+> *Original `failText`:* You think about the poem for most of the road east — what he would have said to the crowd while the silver scattered, whether the Althing would have understood what it was hearing. The thinking is not part of the delivery.
+
+> *Revised `failText`:* You spend most of the road east on the poem, on what he would have said to the crowd as the silver fell and whether the Althing would have known what it was hearing, and lose half a day to it.
+
+
+### `rix_07_act5`
+
+> *Revised `hint`:* Tell Sweelinck what the silence around the poem records (WIS · Insight, DC 10).
+
+
+### `rix_08_act1`
+
+> *Revised `hint`:* See the trap in Bard's ale (WIS · Insight, DC 12).
+
+
+### `rix_08_act2`
+
+> *Revised `hint`:* Follow what Egil's runes are doing to the horn (INT · Arcana, DC 13).
+
+> *Original `passText`:* You carve the runes. Your words snap the enchantment's spine. The horn belongs to neither Bard nor the king now. It belongs to the one who names it truly.
+
+> *Revised `passText`:* You watch the runes take hold. Egil's words snap the spell's spine, and the horn answers to neither Bard nor the king now, but to the one who named it truly.
+
+> *Original `failText`:* You try to scratch runes, but the magic resists. The horn holds Bard's will still.
+
+> *Revised `failText`:* You cannot follow what Egil is carving, and for a long moment the horn still seems to hold Bard's will.
+
+
+### `rix_08_act3`
+
+> *Revised `hint`:* Get out of the dark hall behind Egil (DEX · Stealth, DC 14).
+
+> *Original `passText`:* Your blade is faster than his anger. He falls. The darkness protects you. You run.
+
+> *Revised `passText`:* Bard falls on the threshold. You are out into the dark behind Egil before the hall understands what happened.
+
+> *Original `failText`:* Bard moves. You miss the first stroke. Steel rings on steel.
+
+> *Revised `failText`:* One of Bard's men finds you at the door. Steel rings on steel before you break away into the dark after Egil.
+
+
+### `rix_08_act4`
+
+> *Revised `hint`:* Find the pieces of the horn on the shore (WIS · Perception, DC 12).
+
+> *Original `failText`:* The pieces scatter. You cannot gather them all.
+
+> *Revised `failText`:* The pieces are scattered along the tideline. You gather what you can, and some of it the sea keeps.
+
+
+### `rix_08_act5`
+
+> *Revised `hint`:* Give Sweelinck what the broken horn proves (CHA · Persuasion, DC 12).
+
+
+### `rix_09_act1`
+
+> *Revised `hint`:* Hear the apology inside the payment (WIS · Insight, DC 13).
+
+
+### `rix_09_act2`
+
+> *Revised `hint`:* Drive off the men who follow the silver (STR · Athletics, DC 14).
+
+> *Original `failText`:* They catch you. The silver goes down the road.
+
+> *Revised `failText`:* They catch the wagon on the road and get one chest off it before you drive them away. The silver reaches Iceland a chest lighter.
+
+
+### `rix_09_act3`
+
+> *Revised `hint`:* Feel what the silver stands for (WIS · Insight, DC 12).
+
+
+### `rix_09_act4`
+
+> *Revised `hint`:* Understand what the silver can and cannot do at Borg (INT · History, DC 12).
+
+
+### `rix_09_act5`
+
+> *Revised `hint`:* Give Sweelinck the difference between payment and acknowledgment (CHA · Persuasion, DC 12).
+
+
+### `rix_10_act1`
+
+> *Revised `hint`:* Find the words to tell Egil (WIS · Insight, DC 13).
+
+
+### `rix_10_act2`
+
+> *Revised `hint`:* Help open and close Skallagrim's mound before dark (STR · Athletics, DC 14).
+
+
+### `rix_10_act3`
+
+> *Revised `hint`:* Understand what Thorgerðr is doing in the bed-closet (WIS · Insight, DC 14).
+
+
+### `rix_10_act4`
+
+> *Revised `hint`:* See through Thorgerðr's trick (INT · Investigation, DC 13).
+
+
+### `rix_10_act5`
+
+> *Revised `hint`:* Give Sweelinck how Egil chose to live (CHA · Persuasion, DC 12).
+
+
+### `rix_11_act1`
+
+> *Revised `hint`:* Understand what Thorgerðr has given her father (INT · Investigation, DC 13).
+
+
+### `rix_11_act2`
+
+> *Original `desc`:* 'Much doth it task me, my tongue to move, through my throat to utter the breath of song.' Egil speaks. The farm-hand writes on wax. Line by line, the poet who is also a grief-stricken father, speaks the words that will become Sonatorrek. The poem is not about the sea. It is about why a man who has lost his line continues to open his mouth and let words come.
+
+> *Revised `desc`:* Egil begins by saying how hard it is to move his tongue at all, to drag the breath of song up through his throat. The farm-hand writes on wax. Line by line, a poet who is also a father in grief speaks the words that will become Sonatorrek. The poem is not about the sea. It is about why a man who has lost his line still opens his mouth and lets words come.
+
+> *Revised `hint`:* Hear where the poem has to begin (WIS · Insight, DC 14).
+
+
+### `rix_11_act3`
+
+> *Original `desc`:* Over days, the poem grows. 'He who so blameless bore him in life, o'erborne by billows with boat was whelmed.' Egil speaks of his son. He speaks to the gods. He argues with Odin. He challenges the sea. The poem is theological debate and personal lamentation at once. It is anger at the gods and acceptance of fate mixed together. The farm-hand's wax tablet fills. Stanza by stanza, Egil turns his son's death into language that will outlast both of them.
+
+> *Revised `desc`:* Over days the poem grows. Egil speaks of his son, blameless in life, taken by the waves with his boat. He speaks to the gods, argues with Odin, and challenges the sea. The poem is a quarrel with heaven and a lament at once, anger at the gods and acceptance of fate together. The farm-hand's tablet fills, stanza by stanza, as Egil turns his son's death into language that will outlast them both.
+
+> *Revised `hint`:* Keep pace with the poem as it grows (INT · Investigation, DC 15).
+
+
+### `rix_11_act4`
+
+> *Revised `hint`:* Understand why the finished poem stays unheard (WIS · Insight, DC 13).
+
+> *Original `failText`:* The tablet is lost. The poem's existence becomes doubt.
+
+> *Revised `failText`:* In the carrying, the wax is smudged at its edges. Three lines will have to come from the farm-hand's memory.
+
+
+### `rix_11_act5`
+
+> *Revised `hint`:* Give Sweelinck the poem as Egil's choice to live (CHA · Persuasion, DC 12).
 
 
 ---
