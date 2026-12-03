@@ -220,8 +220,8 @@ draft that added deltas by hand was wrong on four rows.
 
 | Measure | Start of day | Now |
 |---|---:|---:|
-| Arcs through the pass | 0 | 130 (+10 ADA titles) |
-| Fields written by textpack | 0 | 2,339 (sum of the apply receipts) |
+| Arcs through the pass | 0 | 135 (+10 ADA titles) |
+| Fields written by textpack | 0 | 2,398 (sum of the apply receipts) |
 | Quests | 2,853 | 2,723 (130 twins retired: §TEXT-03 65, §TEXT-05 65) |
 | Arcs (textpack rule) | 2,703 (old rule) | 644 |
 | Quests with DC in `desc` | 267 | **0** (162 by rewrite, 105 retired with the twins) |
@@ -1151,6 +1151,37 @@ $ npm run check:walk --prefix src -- --jobs 1                       ✓ 46/46 (b
 ```
 
 The fields in full are in Appendix T.
+
+### IV-AB. Twenty-seventh pass — Frithiof's Saga complete, `hft_07` to `hft_11`; §TEXT-10 closed (2026-12-03)
+
+25 quests, **59 fields**: 25 hints, 13 `desc`, 3 `passText`, 18 `failText`. Every `hft`
+quest (55) now has a `hint`.
+
+**Two styles in one book.** `hft_01`–`hft_07` put the player in the scene as carrier and go-between.
+`hft_08`–`hft_11` are written as witnessing: you hear an oath, read letters, watch a storm, and the
+roll is whether you understand what you saw ("You understand: …" / "You do not see …"). Treated
+as written; the hints name the act of understanding. Three fixes inside that style:
+`hft_08_act2`'s `failText` had Frithiof refuse exile and "the priests' power grows darker", an
+outcome no data runs and the next act contradicts — now a misreading, like its siblings;
+`hft_10_act3` rolls STR 15 in a `desc` with no "you" — the player now takes the line beside
+Frithiof at the mast; `hft_11_act5`'s "Frithiof's Saga is complete. The quest is done." named the
+game, not the archive.
+
+**§TEXT-10 closed, option (a), the user's call.** The eight Ring's-court acts (`hft_05_act1`–`4`,
+`hft_06_act1`–`4`) moved to `RNG`; `hft_05_act4`'s and `hft_06_act4`'s `npc` (Brother Konstantinos,
+Alvise Grimani) became `memory_keeper_lejre` like their arcs. Each id occurs once in `play.html`;
+each pass flag twice, its definition and the next act's gate. Left where they are under the same
+call: Orkney (`hft_04_act1`–`4` at `BLG`/`HEO`), the Sognefjord dock (`hft_03_act3`–`4` at `BK`), and
+two found in this pass — the Sognefjord road (`hft_07_act4` at `LDN`) and the storm at sea
+(`hft_10_act1`–`4` at `BLG`).
+
+```
+$ ./bin/api put quest hft_05_act1 activateNode=RNG                (×8; npc=memory_keeper_lejre ×2)
+$ ./bin/api textpack apply build/textpack/hft-b.edit.txt            ✓ written 59 · autoSaved
+$ npm run check:walk --prefix src -- --jobs 1                       ✓ 46/46 (badge 40,099 → 40,124 first)
+```
+
+The fields in full are in Appendix U.
 
 ## V. Considerations
 
@@ -8872,6 +8903,270 @@ Every changed field, original then revised. A `hint` had no original.
 > *Revised `desc`:* In the Weimar archive, Archivus Sweelinck reads a copy of the estate transfer, sent by a Sognefjord lawyer who uses the case to teach the difference between tribute kept and tribute given away. He reads the chain aloud: Ingeborg gave it, Frithiof carried it, Frithiof offered it to Ring as tribute, and Ring put it on her arm himself.
 
 > *Revised `hint`:* Tell Sweelinck what the chain of custody shows (WIS · Insight, DC 11).
+
+## Appendix U — twenty-seventh pass, Frithiof's Saga `hft_07` to `hft_11`
+
+Every changed field, original then revised. A `hint` had no original.
+
+### `hft_07_act1`
+
+> *Original `desc`:* After Helge drowns in the confrontation at the shore, the smith comes to you. He made what he was paid to make and kept his own record as he always does: tool and trade records for his own protection. He hands a folded note: the commission, the date, the specifications. 'He commissioned a weapon with a specific design — one that would break under examination to suggest it was carried in good faith, not made for killing under a truce. He paid me to keep no record. I kept one. I don't know what you do with it. I know I shouldn't hold it.' Receive the account.
+
+> *Revised `desc`:* After Helge drowns in the fight at the shore, the smith comes to find you. He made what he was paid to make, and he kept his own record, as he always does, for his own protection. He holds out a folded note with the commission, the date and the design. 'He ordered a weapon made to break under examination, so it would look like a blade carried in good faith and not one made for killing under a truce. He paid me to keep no record. I kept one. I don't know what you do with it. I only know I shouldn't hold it.'
+
+> *Revised `hint`:* Take the smith's account, and understand what he is giving up (WIS · Insight, DC 10).
+
+
+### `hft_07_act2`
+
+> *Original `desc`:* Helge is dead. Multiple accounts are already being composed. The account naming the truce-violating weapon makes Helge's drowning an ironic accident rather than a divine judgment on a man who came armed in violation of the peace. Reach Halfdan directly before the chamberlain's version hardens, and present the smith's account without accusing Helge's memory of cowardice.
+
+> *Revised `desc`:* Helge is dead, and accounts of his death are already being written. The chamberlain's will make his drowning a judgment of the gods. The smith's makes it something smaller and worse: a man who came armed to a truce and drowned with the weapon on him. Halfdan, Helge's brother and king, will believe whichever reaches him first and does not insult his brother's memory.
+
+> *Revised `hint`:* Bring Halfdan the smith's account without calling Helge a coward (CHA · Persuasion, DC 13).
+
+
+### `hft_07_act3`
+
+> *Original `desc`:* Halfdan says: 'My brother went to the shore with a weapon. He went because of me, in a way — because I was king and he was not, and the loss of everything he expected was mine to have caused.' He looks at the account. 'What do you want for this document?' He is not offering a bribe. He is asking what you need the document to do: archive, court proceeding, or Frithiof? Understand what Halfdan is asking and answer correctly.
+
+> *Revised `desc`:* Halfdan says: 'My brother went to the shore with a weapon. He went because of me, in a way, because I was king and he was not, and everything he expected to have was mine.' He looks at the account. 'What do you want this document for?' It is not a bribe. He wants to know what you mean it to do: go to a court, go to Frithiof, or go to the archive.
+
+> *Revised `hint`:* Give Halfdan the true answer (WIS · Insight, DC 12).
+
+> *Original `passText`:* The account is for the archive. Not against Helge. For the record of what the truce required and what was done with it. Halfdan nods. 'Take it where it belongs.'
+
+> *Revised `passText`:* 'For the archive. Not against Helge, but for the record of what the truce asked and what was done with it.' Halfdan nods. 'Take it where it belongs.'
+
+> *Original `failText`:* The question requires a moment. You give the wrong answer first — 'for Frithiof' — and correct it: for the archive, the permanent record, the one that outlasts the court's version.
+
+> *Revised `failText`:* You hesitate and say 'for Frithiof' first, then correct yourself: for the archive, the permanent record that will outlast the court's version.
+
+
+### `hft_07_act4`
+
+> *Original `desc`:* Two men from Helge's household are on the road from Sognefjord to the northern harbor. They do not know what you carry but they know the smith gave something to someone. They are not organized; they are grief-blind and looking for something to protect on behalf of a dead master. Pass them on the road.
+
+> *Revised `desc`:* On the road from Sognefjord to the northern harbour, two men from Helge's household are watching travellers. They do not know what you carry, only that the smith gave something to someone. They are not organised. They are blind with grief, looking for something to protect for a master who is dead.
+
+> *Revised `hint`:* Get past Helge's men on the road (STR · Athletics, DC 12).
+
+
+### `hft_07_act5`
+
+> *Original `desc`:* The smith's account has reached the archive. The official court record notes that Helge was armed; it does not specify the weapon's character. The archive holds the specification. Sweelinck reads the commission: a weapon designed to appear to be a self-defense blade under examination, commissioned during the truce, client requested no record.
+
+> *Revised `desc`:* In the Weimar archive, Archivus Sweelinck reads the smith's account. The court record says only that Helge was armed, not what with. The account gives the design: a weapon made to pass for a defensive blade under examination, ordered during the truce, with no record requested.
+
+> *Revised `hint`:* Tell Sweelinck why the smith kept the record (WIS · Insight, DC 11).
+
+
+### `hft_08_act1`
+
+> *Revised `hint`:* Hear Frithiof's words for what they are (WIS · Insight, DC 13).
+
+
+### `hft_08_act2`
+
+> *Revised `hint`:* Understand what the priests' judgment really is (WIS · Insight, DC 13).
+
+> *Original `passText`:* The judgment is clear. Frithiof must leave immediately or face greater ruin.
+
+> *Revised `passText`:* You see it: the exile is not their punishment but the only road the oath has left him. Frithiof has to go now.
+
+> *Original `failText`:* Frithiof refuses to leave. The priests' power grows darker.
+
+> *Revised `failText`:* You take the judgment for a punishment, and miss that it is the only way his oath can be kept.
+
+
+### `hft_08_act3`
+
+> *Revised `hint`:* See both things the arm-ring marks him as (WIS · Insight, DC 12).
+
+
+### `hft_08_act4`
+
+> *Revised `hint`:* Follow how the story of the oath travels ahead of him (INT · History, DC 12).
+
+> *Original `failText`:* The oath is forgotten in the rumor of his travels.
+
+> *Revised `failText`:* You lose the oath in the noise of rumours about his travels.
+
+
+### `hft_08_act5`
+
+> *Original `desc`:* Sweelinck receives the transcript of Frithiof's oath-words, spoken before witnesses at Balder's temple. 'This is the moment a man bound himself to his fate,' Sweelinck says. 'Not by magic. By his own will. The arm-ring is the proof.' He files it. Romance and Obligation Records opens.
+
+> *Revised `desc`:* In the Weimar archive, Archivus Sweelinck receives the transcript of Frithiof's oath, spoken before witnesses at Balder's temple. 'This is the moment a man bound himself to his fate,' he says. 'Not by magic. By his own will. The arm-ring is the proof.' He files it, and a new shelf opens: Romance and Obligation Records.
+
+> *Revised `hint`:* Give Sweelinck the oath's weight (CHA · Persuasion, DC 12).
+
+> *Original `failText`:* The oath is filed without understanding its weight.
+
+> *Revised `failText`:* He files the oath without its weight.
+
+
+### `hft_09_act1`
+
+> *Revised `hint`:* Understand why Ingeborg writes letters she will not send (WIS · Insight, DC 13).
+
+> *Original `failText`:* You think the letters should be sent. You do not understand Ingeborg's choice.
+
+> *Revised `failText`:* You think the letters should be sent, and you do not understand her choice.
+
+
+### `hft_09_act2`
+
+> *Revised `hint`:* Read the year of waiting in her letters (INT · Investigation, DC 13).
+
+> *Original `failText`:* The letters seem like despair. You miss the strength in them.
+
+> *Revised `failText`:* The letters read to you like despair, and you miss the strength in them.
+
+
+### `hft_09_act3`
+
+> *Revised `hint`:* Understand who the letters are for (WIS · Insight, DC 12).
+
+
+### `hft_09_act4`
+
+> *Revised `hint`:* Feel what it means that the letters stop (WIS · Insight, DC 11).
+
+> *Original `failText`:* You do not feel the weight of what it means for the letters to stop.
+
+> *Revised `failText`:* You miss what it means for the letters to stop.
+
+
+### `hft_09_act5`
+
+> *Original `desc`:* Sweelinck reads Ingeborg's letters one by one. 'These are the longest wait in the archive,' he says. 'A woman who wrote what she could never send, month after month, because the act of writing was the only way to stay present during an absence.' He shelves them together. Women's Vigil Records — The Letters That Bound the Waiting.
+
+> *Revised `desc`:* In the Weimar archive, Archivus Sweelinck reads Ingeborg's letters one by one. 'This is the longest wait in the archive,' he says. 'A woman who wrote what she could never send, month after month, because writing was her only way to stay present through an absence.' He shelves them together under Women's Vigil Records — The Letters That Bound the Waiting.
+
+> *Revised `hint`:* Give Sweelinck what the letters cost her (CHA · Persuasion, DC 12).
+
+> *Original `failText`:* The letters are filed without recognition of their cost.
+
+> *Revised `failText`:* He files the letters without what they cost her.
+
+
+### `hft_10_act1`
+
+> *Original `desc`:* Frithiof's ship—Elliðagrímr, the dragon-ship—is at sea. The sky darkens. The waves rise like mountains. This is not a natural storm. This is the gods' judgment made visible in water and wind. Frithiof knows: the gods are testing the oath he swore. He does not try to hide. He stands at the helm and cries out to them.
+
+> *Revised `desc`:* Frithiof's dragon-ship, Elliðagrímr, is at sea, and you are aboard. The sky darkens and the waves rise like mountains. This is no natural storm. It is the gods' judgment made visible in water and wind, and Frithiof knows they are testing the oath he swore. He does not try to hide. He stands at the helm and shouts to them.
+
+> *Revised `hint`:* Understand what Frithiof is doing at the helm (WIS · Insight, DC 13).
+
+> *Original `failText`:* You see the storm as meaningless danger. You miss the trial beneath it.
+
+> *Revised `failText`:* To you the storm is only danger, and you miss the trial in it.
+
+
+### `hft_10_act2`
+
+> *Original `desc`:* The storm throws the ship like a toy. Men are washed overboard. The mast cracks. The sail tears. Frithiof holds the wheel and shouts into the wind: 'I swore by the ring and by Balder! Take me or let me pass, but know that I do not yield!' The storm seems to respond—not with mercy, but with acknowledgment. It continues, but it does not yet break the ship.
+
+> *Revised `desc`:* The storm throws the ship like a toy. Men go overboard, the mast cracks and the sail tears. Frithiof holds the helm and shouts into the wind: 'I swore by the ring and by Balder! Take me or let me pass, but know that I do not yield!' The storm seems to answer, not with mercy but with acknowledgment. It goes on, but the ship does not break yet.
+
+> *Revised `hint`:* Hear what is under Frithiof's defiance (WIS · Insight, DC 14).
+
+> *Original `failText`:* Frithiof's words seem defiant. You do not see the submission within them.
+
+> *Revised `failText`:* His words sound only defiant to you, and you miss the submission in them.
+
+
+### `hft_10_act3`
+
+> *Original `desc`:* One wave rises higher than the others. It will break the ship. Frithiof grabs the mast with both hands and plants his feet. He will not let the ship go under. The wave hits him with the force of the gods' full judgment. He stays. The ship stays. The wave passes. And then, as suddenly as it came, the storm breaks. The sky clears. Frithiof is still alive, still holding the mast, still on the ship.
+
+> *Revised `desc`:* One wave rises higher than the rest, high enough to break the ship. Frithiof seizes the mast with both hands and plants his feet, and you take the line beside him. The wave hits with the full force of the gods' judgment. You hold, he holds, and the ship holds. The wave passes, and as suddenly as it came the storm breaks and the sky clears.
+
+> *Revised `hint`:* Hold the mast with Frithiof through the last wave (STR · Athletics, DC 15).
+
+> *Original `failText`:* The wave seems to be the end. You do not see Frithiof's strength until the ship survives.
+
+> *Revised `failText`:* The wave tears the line out of your hands and throws you against the rail. Frithiof holds alone, and the ship lives.
+
+
+### `hft_10_act4`
+
+> *Revised `hint`:* Understand what the crew's testimony proves (WIS · Insight, DC 12).
+
+> *Original `failText`:* The crew's account is confused. You cannot tell if Frithiof was brave or lucky.
+
+> *Revised `failText`:* Their account is confused, and you cannot tell whether Frithiof was brave or lucky.
+
+
+### `hft_10_act5`
+
+> *Original `desc`:* Sweelinck reads the crew's testimony of the storm. 'The gods tested him with fury, not mercy,' Sweelinck says. 'And he answered not with tears but with oath-words.' He files it. Divine Trial Records — The Storm That Proved the Oath.
+
+> *Revised `desc`:* In the Weimar archive, Archivus Sweelinck reads the crew's testimony of the storm. 'The gods tested him with fury, not mercy,' he says. 'And he answered not with tears but with the words of his oath.' He files it under Divine Trial Records — The Storm That Proved the Oath.
+
+> *Revised `hint`:* Give Sweelinck the storm's purpose (CHA · Persuasion, DC 12).
+
+> *Original `failText`:* The storm is filed without the understanding of its purpose.
+
+> *Revised `failText`:* He files the storm without its purpose.
+
+
+### `hft_11_act1`
+
+> *Revised `hint`:* Understand why Frithiof has come back (WIS · Insight, DC 13).
+
+> *Original `failText`:* You think Frithiof will keep the ring. You do not see the redemption he has already undergone.
+
+> *Revised `failText`:* You think Frithiof means to keep the ring, and you do not see the change in him.
+
+
+### `hft_11_act2`
+
+> *Revised `hint`:* Read the high priest as he reads Frithiof (WIS · Insight, DC 13).
+
+> *Original `failText`:* You think the priest will refuse the ring. You do not see the acceptance already forming.
+
+> *Revised `failText`:* You expect the priest to refuse the ring, and you miss the acceptance already forming.
+
+
+### `hft_11_act3`
+
+> *Revised `hint`:* See what giving back the ring means (WIS · Insight, DC 12).
+
+> *Original `failText`:* The return of the ring seems like a loss. You do not see the honor in it.
+
+> *Revised `failText`:* Giving back the ring looks like a loss to you, and you miss the honour in it.
+
+
+### `hft_11_act4`
+
+> *Original `desc`:* Frithiof goes to Ingeborg's chamber. She is waiting. He speaks: 'I swore I would win you or not return. I have returned. The oath has been kept.' Ingeborg's letters end here. The vigil ends here. The story turns from waiting to presence. The reunion is not celebrated in the archive—it is simply noted as the moment the oath was fulfilled.
+
+> *Revised `desc`:* Frithiof goes to Ingeborg's chamber, where she is waiting. 'I swore I would win you or not return,' he says. 'I have returned. The oath has been kept.' Her letters end here, and so does the vigil. The story turns from waiting to being together. There is no celebration in the record. It is noted simply as the moment the oath was fulfilled.
+
+> *Revised `hint`:* Decide what the record should say of the reunion (INT · History, DC 12).
+
+> *Original `failText`:* You feel the moment should be more dramatic. You miss the peace in its simplicity.
+
+> *Revised `failText`:* You think the moment should be grander, and you miss the peace in how plain it is.
+
+
+### `hft_11_act5`
+
+> *Original `desc`:* Sweelinck receives the final document: the temple record of Frithiof's restitution, his name entered as restorer, the oath marked as fulfilled. 'This is how a man comes home,' Sweelinck says. 'Not erased of his failures, but entered into the record as one who made good on his promise. The archive holds the complete arc: the oath, the exile, the storm, and the return.'
+
+> *Revised `desc`:* In the Weimar archive, Archivus Sweelinck receives the last document: the temple's record of Frithiof's restitution, his name entered as a restorer and the oath marked as fulfilled. 'This is how a man comes home,' he says. 'Not with his failures erased, but entered in the record as one who kept his promise. The archive holds the whole of it: the oath, the exile, the storm and the return.'
+
+> *Revised `hint`:* Give Sweelinck the end of the saga (CHA · Persuasion, DC 12).
+
+> *Original `passText`:* The record is sealed. Frithiof's Saga is complete. The quest is done.
+
+> *Revised `passText`:* He seals the record. The archive holds Frithiof's saga whole, from the oath on the ring to its return.
+
+> *Original `failText`:* The record is filed and forgotten.
+
+> *Revised `failText`:* He files the record, and it sits there unread.
 
 
 ---

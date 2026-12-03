@@ -19,6 +19,14 @@
 
 ---
 
+## Archived 2026-12-03 — §TEXT-10 (Ring's court moved to RNG)
+
+### §TEXT-10 — Frithiof's Saga scenes trigger at nodes that cannot hold them: Ring's court at Balder's grove, at Constantinople and at Venice; Orkney at Balder's grove and at Lejre (NEW 2026-12-03 during §TEXT-01, 🟠 which nodes — Ring's court has `RNG`; Orkney has no node)
+
+- [x] ✅ SHIPPED 2026-12-03 `5d2d385b` **§TEXT-10 — the `hft` arcs place their scenes by story, but their `activateNode`s do not follow.** Found writing `hft_01`–`hft_06` (§TEXT-01 §IV-AA). Ring's court — the chamberlain, the scribe, the estate clerk, the archive assistant — triggers at `BLG` (Balder's Grove — The Altar Foundation) for `hft_05_act1`–`3` and `hft_06_act1`–`3`, at `CON` (Constantinople, npc `brother_konstantinos_ist`) for `hft_05_act4`, and at `VEN` (Venice, npc `alvise_grimani`) for `hft_06_act4`. Angantyr's hall on Orkney triggers at `BLG` (`hft_04_act1`–`3`) and its harbour at `HEO` (Lejre's archive chamber, `hft_04_act4`). The Sognefjord dock triggers at `BK` (Birka shore, `hft_03_act3`–`4`). No wording can put Ring's chamberlain in Venice, so the text was written for the story's places (D31) and the nodes are filed here. **Options:** (a) move the Ring's-court acts to `RNG` (Ring's Private Chamber), the `CON`/`VEN` pair with `npc` → `memory_keeper_lejre` like their arcs, and leave Orkney and the dock where they are; (b) the same plus a new Orkney node; (c) accept the nodes as the saga's abstract stage. **Recommendation:** (a) — `RNG` exists, the move is ten `put`s, and Orkney is one arc. `hft_07`–`hft_11` not yet read; extend this list when they are.
+
+  **Result (2026-12-03) — option (a), the user's call.** `hft_05_act1`–`4` and `hft_06_act1`–`4` → `RNG` through `./bin/api put`; `hft_05_act4` and `hft_06_act4` `npc` → `memory_keeper_lejre`. Each id occurs once in `play.html`; each pass flag twice (definition, next act's gate). Read back from disk: all eight at `RNG`. Left in place under the same call: Orkney (`hft_04_act1`–`4`), the Sognefjord dock (`hft_03_act3`–`4`), and two found writing `hft_07`–`hft_11`: the road at `LDN` (`hft_07_act4`) and the storm at sea at `BLG` (`hft_10_act1`–`4`). `check:walk` 46/46.
+
 ## Archived 2026-12-03 — §TEXT-09 and §TEXT-08 (ADA Cairo acts out of the Pharaoh's Vault; 18 ADA acts back to Sweelinck)
 
 ### §TEXT-09 — ten Ramayana acts set in Cairo activate at `CAI`, which is the Pharaoh's Vault dungeon, not Cairo (NEW 2026-12-03 during §TEXT-01, 🟡 move them to `KHR` through the API)
