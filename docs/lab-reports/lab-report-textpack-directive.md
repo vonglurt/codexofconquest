@@ -220,8 +220,8 @@ draft that added deltas by hand was wrong on four rows.
 
 | Measure | Start of day | Now |
 |---|---:|---:|
-| Arcs through the pass | 0 | 101 (+10 ADA titles) |
-| Fields written by textpack | 0 | 1,896 (sum of the apply receipts) |
+| Arcs through the pass | 0 | 112 (+10 ADA titles) |
+| Fields written by textpack | 0 | 2,116 (sum of the apply receipts) |
 | Quests | 2,853 | 2,723 (130 twins retired: §TEXT-03 65, §TEXT-05 65) |
 | Arcs (textpack rule) | 2,703 (old rule) | 644 |
 | Quests with DC in `desc` | 267 | **0** (162 by rewrite, 105 retired with the twins) |
@@ -1006,6 +1006,43 @@ $ npm run check:walk --prefix src -- --jobs 1                       ✓ 46/46 (b
 ```
 
 The texts in full are in Appendix P.
+
+### IV-X. Twenty-third pass — ADA-38 to 48, the Ramayana complete (2026-12-03)
+
+`ada38`–`ada48`, 55 quests, **220 fields** in two packs (140 + 80), same frame (D30). With this
+pass every ADA arc, `ada02`–`ada48`, is written; none is a seed.
+
+| Arc | Episode | Token | Plant → payoff |
+|---|---|---|---|
+| `ada38` | the prince promises shelter to anyone who asks, even the demon king | Yusuf's treatise; Georgios's sanctuary canons; a military teacher's objection | "it rested on him asking" → *The Unconditional* |
+| `ada39` | Nala's floating causeway | Nikephoros's sums; Tarchaneiotes's review with one mark | "everything depends on the floating" → *The Gap in the Engineering* |
+| `ada40` | the serpent-arrows, and the eagle they flee | a Trebizond physician's report; Muhsin's analysis | "it could be scared off" → *The Living Weapon* |
+| `ada41` | the disarmed demon king sent home to rest | Umar's question; Ahmad's law of war; a jurist's count of the second day's dead | "beaten at his best" → *The Meaning of the Battle* |
+| `ada42` | Kumbhakarna objects to the war and fights it | Ahmad's clinical account; Hassan's paper; a will/act split rejected | "choosing to obey was an act of the will" → *The Organized Act* |
+| `ada43` | the illusory queen killed before Hanuman | Grigor's paper; Mahmud's limit on ruses; a Sufi's identical harm | "the woman was false and the grief was real" → *The Perfect Counterfeit* |
+| `ada44` | the queen's ordeal by fire | Fatima's chapter; Ibrahim's institutional trust, with its price | "it was for everyone watching" → *The Priority Question*, next to `ada02`'s first drawer |
+| `ada45` | the demon king's lineage and learning | Ibrahim's list of credentials; Aisha's notes; the crimes written beside them | "the next one will be learned too" → *The Complete Record* |
+| `ada46` | King Shibi, the dove and the scale | Hassan's half-crossed-out law of graduated cost; Umar's logic | "all of him or none" → *The Scale That Did Not Level*, next to *The Unconditional* |
+| `ada47` | the hymn to the Sun taught before the last fight | Umar's copy of the names; Ali's four columns; the Sufi's note | "a sky" → *The Complete Cosmology* |
+| `ada48` | Vibhishana warns, is cast out, crosses over, is crowned | Aisha's defection brief, with the warning added; Ibrahim; the city's reading | "he was sent away" → *The Final Document*; Sweelinck closes the cabinet |
+
+**Episode identification.** `ada46`'s title and subtitles (a suppliant dove, a scale that does not
+level) name King Shibi's story, which the Rama tradition cites as precedent for shelter; it is
+written as that precedent, read by a Basra jurist. `ada47`'s hymn is described, never quoted.
+
+**D31.** Every second act's road post becomes the gate of its node: Nicaea's (Bithynian road),
+outside Thessaloniki's eastern gate (Egnatia), Sivas's northern, Mosul's south, Erzincan's south,
+Tabriz's western, eastern and southern, Sultaniya's (twice), Baghdad's south.
+
+**Applied with the user's go-ahead to start the server** ("do it", 2026-12-03); it was already up.
+
+```
+$ ./bin/api textpack apply build/textpack/ada38-44.edit.txt         ✓ written 140 · autoSaved
+$ ./bin/api textpack apply build/textpack/ada45-48.edit.txt         ✓ written 80 · autoSaved
+$ npm run check:walk --prefix src -- --jobs 1                       ✓ 46/46 (badge bumped 39,894 → 39,949 first)
+```
+
+The texts in full are in Appendix Q.
 
 ## V. Considerations
 
@@ -7018,6 +7055,724 @@ Seeds as in Appendix L: a place in `desc`, the two generic sentences, no `hint`.
 > *Revised `passText`:* "With the intelligence, under its own heading. She was the best source in the city." Sweelinck files it under The Compassion Archive.
 >
 > *Revised `failText`:* He files it under Kind Deeds. No one who reads intelligence will find it there.
+
+## Appendix Q — twenty-third pass, ADA-38 to 48 written from their seeds
+
+Seeds as in Appendix L: a place in `desc`, the two generic sentences, no `hint`.
+
+### `ada38_act1`
+
+> *Original `desc`:* Yusuf ibn Ahmad's study, Bursa.
+
+> *Revised `desc`:* Yusuf ibn Ahmad in Bursa is writing about a promise without conditions. In the Rama story the demon king's own brother crossed over to the prince's camp and asked for shelter. The prince's allies said he was surely a spy and should be killed or sent back. The prince said he would shelter anyone who came asking, even the demon king himself if he came. Yusuf asks you whether the prince believed the brother.
+>
+> *Revised `hint`:* Work out what the prince's promise rested on (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "It didn't rest on believing him. It rested on him asking." Yusuf heads his treatise The Absolute Obligation and sends it to Nicaea.
+>
+> *Revised `failText`:* You say the prince trusted the brother's face. Yusuf writes that down, and the treatise goes to Nicaea arguing for good judgement instead of a promise.
+
+
+### `ada38_act2`
+
+> *Original `desc`:* Ottoman checkpoint, Bithynian plain.
+
+> *Revised `desc`:* At Nicaea's gate, where the Bithynian road comes in, the Ottoman post questions travellers about who they have sheltered on the way. Yusuf's treatise argues that a prince should shelter his enemy's brother without asking any questions.
+>
+> *Revised `hint`:* Persuade the officer the treatise shelters no one he is looking for (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* "A demon's brother, and the demon's still on his island." The officer, who has a list of real names, finds none of them in it and lets you through.
+>
+> *Revised `failText`:* He holds the treatise while he checks it against his list, which takes a day, and returns it with no names found.
+
+
+### `ada38_act3`
+
+> *Original `desc`:* Georgios Palaiologos's study, Nicaea.
+
+> *Revised `desc`:* Georgios Palaiologos in Nicaea knows the church canons on sanctuary, which give the altar's protection to anyone who reaches it, murderer or not. He reads Yusuf's treatise and says the canons and the prince agree. But he will only add the canons if you can tell him where the two part.
+>
+> *Revised `hint`:* Persuade Georgios that the prince went further than the canons (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* "The altar shelters whoever reaches it. The prince said he'd shelter the king who started the war." Georgios adds the canons, and a line saying the prince's promise is the larger one.
+>
+> *Revised `failText`:* You tell him they are the same. Georgios adds the canons without comment, and the treatise loses its sharpest point.
+
+
+### `ada38_act4`
+
+> *Original `desc`:* Nicaea, military law edge-case objection.
+
+> *Revised `desc`:* A teacher of military law in Nicaea objects before the treatise leaves. A commander who shelters every deserter will shelter spies, he says. The prince was lucky the brother was honest. He wants his objection attached.
+>
+> *Revised `hint`:* Weigh the military teacher's objection (WIS · Insight, DC 11).
+>
+> *Revised `passText`:* "Attach it. He's right about the risk, and the prince took it knowing." The teacher's objection goes in, and it makes the promise look braver.
+>
+> *Revised `failText`:* You refuse the objection. The treatise goes to Weimar with no cost on record, as if the promise were safe.
+
+
+### `ada38_act5`
+
+> *Original `desc`:* Weimar archive intake.
+
+> *Revised `desc`:* Sweelinck reads Yusuf's treatise, Georgios's canons and the military teacher's objection. A prince who said he would shelter anyone who asked, even the enemy king, while his allies called the man at the gate a spy. He asks whether the promise had a condition.
+>
+> *Revised `hint`:* Tell Sweelinck whether the shelter was conditional (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "None. A condition would have had to be checked at the gate, and then it would have been a test." Sweelinck files the treatise under The Unconditional.
+>
+> *Revised `failText`:* He files it under Asylum, with the canons. The enemy king is not on the card.
+
+
+### `ada39_act1`
+
+> *Original `desc`:* Nikephoros Bryennios's study, Constantinople.
+
+> *Revised `desc`:* Nikephoros Bryennios in Constantinople is writing about a causeway that should not have stood. In the Rama story the army reached the sea with the demon king's island on the far side. The builder Nala laid a causeway across the strait out of boulders, trees and mountains, and the stones floated. In five days the army walked over. Nikephoros has worked out how long it would have taken without the miracle, and asks you to check his sums.
+>
+> *Revised `hint`:* Check Nikephoros's sums for the causeway (INT · Investigation, DC 11).
+>
+> *Revised `passText`:* His sums are right, and the answer is never: no foundation could reach the seabed. "So everything depends on the floating," Nikephoros says, and calls his paper The Impossible Causeway.
+>
+> *Revised `failText`:* You find an error that is not there. Nikephoros corrects it, and his sums now say the causeway was merely difficult.
+
+
+### `ada39_act2`
+
+> *Original `desc`:* Ottoman checkpoint, Via Egnatia.
+
+> *Revised `desc`:* On the Egnatia road a mile outside Thessaloniki's eastern gate, an Ottoman post checks what goes into the Greek city. The officer reads Nikephoros's paper and finds plans for crossing a strait with an army.
+>
+> *Revised `hint`:* Persuade the officer the paper is about a strait no army of his needs (CHA · Persuasion, DC 11).
+>
+> *Revised `passText`:* "The stones float in it. Do yours?" The officer laughs and lets you through to the city.
+>
+> *Revised `failText`:* He keeps the paper overnight for an engineer at the garrison, who returns it with a note: impossible, but interesting.
+
+
+### `ada39_act3`
+
+> *Original `desc`:* Tarchaneiotes's study, Thessaloniki.
+
+> *Revised `desc`:* Theodoros Tarchaneiotes in Thessaloniki builds harbour walls when he isn't reading. He goes through Nikephoros's paper as if it were a contract. He says every part of it is buildable except one, and asks you which.
+>
+> *Revised `hint`:* Find the one part of the causeway no builder could make (INT · Investigation, DC 12).
+>
+> *Revised `passText`:* The floating. The rest, the stone-chains, the timber and the labour, any harbour master could plan. Theodoros writes Structural Review on the paper and marks the one gap.
+>
+> *Revised `failText`:* You choose the length. Theodoros shows you his own harbour mole, longer per man than Nala's, and marks the floating himself.
+
+
+### `ada39_act4`
+
+> *Original `desc`:* Thessaloniki, official's political use attempt.
+
+> *Revised `desc`:* An official of Thessaloniki's council has heard about Tarchaneiotes's review. He wants the paper cited in a petition to the emperor, as proof that a causeway could join the city to its lost lands if the money were found. He would like you to leave the paper with him.
+>
+> *Revised `hint`:* Persuade the official not to use the paper for his petition (CHA · Persuasion, DC 11).
+>
+> *Revised `passText`:* "Tarchaneiotes marked the one part that can't be built. Your petition would need that part." The official reads the mark and lets the paper go.
+>
+> *Revised `failText`:* He cites it anyway. The petition reaches the emperor, and the paper reaches Weimar a month late.
+
+
+### `ada39_act5`
+
+> *Original `desc`:* Weimar archive intake.
+
+> *Revised `desc`:* Sweelinck reads Nikephoros's sums and Tarchaneiotes's review, with its single mark. A causeway across a strait, every part of it buildable but one, and that part was floating stone. He asks where the story puts its miracle.
+>
+> *Revised `hint`:* Tell Sweelinck where the causeway's miracle is (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "In one place, and only there. Everything else is builders' work, and the story knows it." Sweelinck files the papers under The Gap in the Engineering.
+>
+> *Revised `failText`:* He files it under Wonders. The builders' work goes in with it and nobody will look there.
+
+
+### `ada40_act1`
+
+> *Original `desc`:* Argyropoulos's brother's military medical study, Trebizond.
+
+> *Revised `desc`:* A military physician in Trebizond, brother of the scholar Argyropoulos, has written a report on a weapon from the Rama story. The demon king's son shot arrows that turned into serpents in the air and bound both princes where they stood, until they lay as if dead. Then the great eagle Garuda came down, the serpents fled from their old enemy, and the princes stood up whole. He asks you what kind of weapon his report is about.
+>
+> *Revised `hint`:* Tell the physician what kind of weapon the serpents were (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "A living one. It could be scared off." He likes that, and heads the report The Biological Weapon Report, with a note on the eagle.
+>
+> *Revised `failText`:* You call it poison. The physician writes a section on antidotes that the story does not need.
+
+
+### `ada40_act2`
+
+> *Original `desc`:* Eretna principality checkpoint, Pontic highland road.
+
+> *Revised `desc`:* At Sivas's northern gate, where the Pontic highland road comes in, the Eretna principality's post reads what comes from Trebizond. The officer finds a physician's report on a weapon that binds men with snakes.
+>
+> *Revised `hint`:* Persuade the officer the report describes no weapon he needs to fear (CHA · Persuasion, DC 11).
+>
+> *Revised `passText`:* "An eagle ends it. Do you have eagles?" The officer looks at the mountains, says they have plenty, and stamps your pass.
+>
+> *Revised `failText`:* He sends the report to the emir's physician, who reads it overnight and asks to keep a copy.
+
+
+### `ada40_act3`
+
+> *Original `desc`:* Muhsin al-Sivasi's study, Sivas.
+
+> *Revised `desc`:* Muhsin al-Sivasi practises medicine in Sivas and writes about it. He reads the Trebizond report and says it is good medicine and bad soldiering, since nobody stops a weapon by summoning a bird. He would add his analysis only if you can show him the eagle is medicine.
+>
+> *Revised `hint`:* Persuade Muhsin the eagle belongs in a medical analysis (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* "The serpents didn't lose to the princes. They fled what eats them. That's a cure by an enemy, like a fever burned out." Muhsin writes The Medical Analysis and keeps the eagle in it.
+>
+> *Revised `failText`:* Muhsin cuts the eagle and writes about binding wounds. His analysis treats the symptoms and not the cure.
+
+
+### `ada40_act4`
+
+> *Original `desc`:* Sivas, biological vulnerability classification dispute.
+
+> *Revised `desc`:* Muhsin's students are arguing about a classification. One says the princes were vulnerable to snakes, like any man. Another says they were vulnerable only to these snakes, while no eagle was near. Muhsin asks you to settle it.
+>
+> *Revised `hint`:* Settle the vulnerability classification (WIS · Insight, DC 11).
+>
+> *Revised `passText`:* "Only while nothing hunted the weapon. Their weakness was the eagle's absence." Muhsin writes this as his classification.
+>
+> *Revised `failText`:* You side with the first student. The classification calls the princes merely mortal.
+
+
+### `ada40_act5`
+
+> *Original `desc`:* Weimar archive intake.
+
+> *Revised `desc`:* Sweelinck reads the Trebizond report and Muhsin's analysis. Serpent-arrows that bound two princes until a great eagle came down and the serpents ran from it. He asks what makes a weapon living.
+>
+> *Revised `hint`:* Tell Sweelinck what makes a living weapon (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "It has an enemy of its own. Kill the archer and the serpents keep biting. Bring the eagle and they flee." Sweelinck files the papers under The Living Weapon.
+>
+> *Revised `failText`:* He files it under Sorcery. The eagle is not on the card.
+
+
+### `ada41_act1`
+
+> *Original `desc`:* Umar ibn Khalil's study, Baghdad.
+
+> *Revised `desc`:* Umar ibn Khalil in Baghdad has another question from the Rama story. On the first day the prince and the demon king met in battle, the prince broke the king's chariot, his bow and his crown, and the king stood disarmed in front of him. The prince told him to go home, rest, and come back the next day with his weapons. Umar asks you whether the prince was being kind.
+>
+> *Revised `hint`:* Find what the prince's dismissal was for (INT · Investigation, DC 11).
+>
+> *Revised `passText`:* The prince's words say it: he would not kill a tired, unarmed man. He wanted him beaten at his best. Umar writes The Ethics of Restraint and sends the question north.
+>
+> *Revised `failText`:* You call it kindness. Umar writes it down, and the question goes north with its hardest part left out.
+
+
+### `ada41_act2`
+
+> *Original `desc`:* Jalayirid checkpoint, Tigris road north.
+
+> *Revised `desc`:* At Mosul's south gate, where the Tigris road from Baghdad comes in, the Jalayirid checkpoint reads what passes between the two cities' scholars. The officer reads Umar's question about a prince who let his enemy go.
+>
+> *Revised `hint`:* Persuade the officer the question frees no prisoner of his (CHA · Persuasion, DC 11).
+>
+> *Revised `passText`:* "The enemy was a demon king, and he came back the next day." The officer says that is more honour than his prisoners show, and lets you in.
+>
+> *Revised `failText`:* He reports the question to the garrison commander, who reads it as advice on prisoners and keeps a copy.
+
+
+### `ada41_act3`
+
+> *Original `desc`:* Ahmad ibn Qasim's study, Mosul.
+
+> *Revised `desc`:* Ahmad ibn Qasim in Mosul is a jurist of the law of war. He says the dismissal was required: a disarmed man is not a combatant, and the prince could not lawfully have killed him. He asks you to argue that it was more than required.
+>
+> *Revised `hint`:* Persuade Ahmad the dismissal went past what the law required (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* "The law forbade killing him. It didn't require sending him home to re-arm." Ahmad concedes the difference and writes The Required Restraint, with a section on what was not required.
+>
+> *Revised `failText`:* Ahmad writes that the law required all of it. His paper makes the prince merely lawful.
+
+
+### `ada41_act4`
+
+> *Original `desc`:* Mosul, military jurist's counter-argument.
+
+> *Revised `desc`:* A military jurist in Mosul answers Ahmad. Sending the king home cost a second day of war, he says, and the second day killed thousands of soldiers on both sides who did not need to die. He wants his counter-argument filed with the rest.
+>
+> *Revised `hint`:* Weigh the military jurist's counter-argument (WIS · Insight, DC 11).
+>
+> *Revised `passText`:* "File it. The restraint had a price, and he's the only one who counted it." Ahmad lets the counter-argument in.
+>
+> *Revised `failText`:* You dismiss it. The papers reach Weimar with the prince's restraint costing nothing.
+
+
+### `ada41_act5`
+
+> *Original `desc`:* Weimar archive intake.
+
+> *Revised `desc`:* Sweelinck reads Umar's question, Ahmad's restraint and the military jurist's dead. A prince who broke the demon king's bow and crown and sent him home to rest, and fought him again the next day. He asks what the battle meant to the prince.
+>
+> *Revised `hint`:* Tell Sweelinck what the dismissal shows about the battle (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "He wanted it decided, not just won. He'd only accept beating the king at his best." Sweelinck files the papers under The Meaning of the Battle.
+>
+> *Revised `failText`:* He files it under Chivalry. The dead the jurist counted are not on the card.
+
+
+### `ada42_act1`
+
+> *Original `desc`:* Ahmad ibn Qasim's study, Mosul.
+
+> *Revised `desc`:* Ahmad ibn Qasim in Mosul has written a clinical account of a death from the Rama story. The demon king's giant brother slept for months at a time. Woken for the war, he told the king plainly that taking the queen had been wrong. Then he went out and fought for him anyway, and swallowed soldiers by the dozen. The prince cut him down limb by limb, in order, the way a surgeon would. Ahmad wants his account of the order checked.
+>
+> *Revised `hint`:* Check the order of the wounds in Ahmad's account (INT · Investigation, DC 12).
+>
+> *Revised `passText`:* Arms first, so he could not seize, then legs, so he could not advance, then the head. Ahmad's account had it right. "A planned kill," he says, "of a man who'd planned nothing," and sends it north.
+>
+> *Revised `failText`:* You swap the arms and legs. Ahmad's account goes north with the order wrong, which is the one thing a clinical account must get right.
+
+
+### `ada42_act2`
+
+> *Original `desc`:* Jalayirid checkpoint, upper Tigris headwaters.
+
+> *Revised `desc`:* At Erzincan's south gate, where the road from the Tigris headwaters comes in, the post reads anything from Mosul. The officer reads the account of a giant cut apart limb by limb and asks if it is a manual.
+>
+> *Revised `hint`:* Persuade the officer the account is a story, not a manual (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* "The giant was asleep for six months of the year. Your enemies aren't." The officer laughs and lets you through.
+>
+> *Revised `failText`:* He holds the account for the garrison surgeon, who finds it accurate and keeps it for a day.
+
+
+### `ada42_act3`
+
+> *Original `desc`:* Hassan ibn Dawud's study, Erzincan.
+
+> *Revised `desc`:* Hassan ibn Dawud in Erzincan is a jurist, and he reads Ahmad's account for the question Ahmad did not ask. The giant told the king he was wrong, then fought for him. Hassan wants to know whether the giant's killings were his own crimes or the king's. He will write on it only if you can say why it matters.
+>
+> *Revised `hint`:* Persuade Hassan the giant's question matters (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* "He knew the war was wrong, and he said so to the king's face. Every soldier who fights a war he thinks is wrong has his question." Hassan agrees and starts writing.
+>
+> *Revised `failText`:* Hassan decides the giant was simply obedient and writes a paragraph saying so.
+
+
+### `ada42_act4`
+
+> *Original `desc`:* Erzincan, Neoplatonic will-act separation.
+
+> *Revised `desc`:* A Neoplatonist in Erzincan offers Hassan a distinction. The giant's will disagreed with the king and his acts obeyed him, so the will was innocent and the acts were the king's. Hassan asks you whether that holds.
+>
+> *Revised `hint`:* Judge whether the giant's will and his acts can be split (WIS · Insight, DC 11).
+>
+> *Revised `passText`:* "No. Choosing to obey was an act of the will too. He decided his loyalty mattered more." Hassan writes The Obedience Question, and rejects the split.
+>
+> *Revised `failText`:* You accept the split. Hassan's paper lets the giant off, which he never asked for.
+
+
+### `ada42_act5`
+
+> *Original `desc`:* Weimar archive intake.
+
+> *Revised `desc`:* Sweelinck reads Ahmad's clinical account and Hassan's paper. A giant who told his brother the war was wrong and then fought it, and a prince who took him apart in order. Sweelinck asks whose act the giant's war was.
+>
+> *Revised `hint`:* Tell Sweelinck whose act the giant's war was (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "His. He disagreed out loud and then decided to go. The obedience was his own decision." Sweelinck files the papers under The Organized Act.
+>
+> *Revised `failText`:* He files it under Loyal Servants. The disagreement is not on the card.
+
+
+### `ada43_act1`
+
+> *Original `desc`:* Grigor Poghosyan's study, Erzincan.
+
+> *Revised `desc`:* Grigor Poghosyan in Erzincan has turned from Maricha to another trick. In the Rama story the demon king's son made a copy of the captive queen out of illusion, dragged her out in front of the envoy Hanuman, and killed her. Hanuman carried the news back, and the prince collapsed in grief until the demon king's brother told him it had been a trick. Grigor asks you who was harmed.
+>
+> *Revised `hint`:* Work out who the false queen's death harmed (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "Everyone who saw it or heard it. The woman was false and the grief was real." Grigor writes The Simulated Atrocity and sends it to Tabriz.
+>
+> *Revised `failText`:* You say no one, since no one died. Grigor writes it down, and doubts it before the ink is dry.
+
+
+### `ada43_act2`
+
+> *Original `desc`:* Jalayirid checkpoint, Armenian–Tabriz road.
+
+> *Revised `desc`:* At Tabriz's western gate, where the road from Armenia comes in, the Jalayirid checkpoint reads what scholars send to the court. The officer reads Grigor's paper about a woman killed in public and asks which city it happened in.
+>
+> *Revised `hint`:* Persuade the officer the killing was never real (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* "Nowhere. She was made of illusion, on an island, by a demon's son." The officer looks relieved, and lets you through.
+>
+> *Revised `failText`:* He sends it to the court's master of police, who reads it as a report until he reaches the word illusion.
+
+
+### `ada43_act3`
+
+> *Original `desc`:* Mahmud al-Tabrizi's court study, Tabriz.
+
+> *Revised `desc`:* Mahmud al-Tabrizi studies the law of ruses in war in his court study in Tabriz. He says ruses are lawful: false camps, false flags and false retreats. He asks you to show him that this one crossed a line, or he will file it as a lawful trick.
+>
+> *Revised `hint`:* Persuade Mahmud the false queen crossed the line (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* "A false camp fools the general. This was made to break a husband." Mahmud writes The Deception Jurist's Limit: a ruse aimed at grief is not a ruse of war.
+>
+> *Revised `failText`:* Mahmud files it as a lawful ruse. His opinion calls the false queen a stratagem.
+
+
+### `ada43_act4`
+
+> *Original `desc`:* Tabriz, Sufi scholar's identical-harm objection.
+
+> *Revised `desc`:* A Sufi scholar in Tabriz says Mahmud and Grigor both miss it. The prince's grief was identical to the grief of a real death, he says, so the harm was identical. He wants the paper to say that the false killing was a killing.
+>
+> *Revised `hint`:* Weigh the Sufi scholar's claim of identical harm (WIS · Insight, DC 11).
+>
+> *Revised `passText`:* "The grief was identical. The queen wasn't, and the prince got her back. Both are true." The Sufi accepts a paragraph saying both.
+>
+> *Revised `failText`:* You let his claim stand alone. The paper reaches Weimar saying the queen was killed.
+
+
+### `ada43_act5`
+
+> *Original `desc`:* Weimar archive intake.
+
+> *Revised `desc`:* Sweelinck reads Grigor's paper, Mahmud's limit and the Sufi's paragraph. A queen made of illusion, killed in front of a witness, mourned by a husband who did not know. He asks what in the scene was false.
+>
+> *Revised `hint`:* Tell Sweelinck what was false in the scene (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "Only the woman. The cruelty was real." Sweelinck files the papers under The Perfect Counterfeit.
+>
+> *Revised `failText`:* He files it under Illusions. The grief is not on the card.
+
+
+### `ada44_act1`
+
+> *Original `desc`:* Fatima bint Ahmad's study, Tabriz.
+
+> *Revised `desc`:* Fatima bint Ahmad in Tabriz is writing about public proof. In the Rama story, when the war was won, the prince would not take the queen back without proof, in front of everyone, that she had been faithful in the demon king's house. She walked into a fire. The fire god brought her out unburned and gave her back to him. Fatima asks you who the proof was for.
+>
+> *Revised `hint`:* Work out who the queen's proof was for (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "Not for him. He said himself he never doubted her. It was for everyone watching." Fatima writes The Ethics of Public Proof and sends it to Sultaniya.
+>
+> *Revised `failText`:* You say it was for the prince. Fatima writes it that way, and her chapter accuses the wrong man of the wrong thing.
+
+
+### `ada44_act2`
+
+> *Original `desc`:* Jalayirid checkpoint, Azerbaijan plateau.
+
+> *Revised `desc`:* At Sultaniya's gate, where the road comes in across the Azerbaijan plateau, the Jalayirid post reads what is brought to the court city. The officer reads Fatima's chapter and finds a king who made his wife walk into a fire.
+>
+> *Revised `hint`:* Persuade the officer the chapter accuses no king of his (CHA · Persuasion, DC 11).
+>
+> *Revised `passText`:* "The fire didn't burn her, and it was a long time ago and far away." The officer says that is the only kind of story about kings he lets through, and lets it through.
+>
+> *Revised `failText`:* He sends it to the court's censor, who reads it overnight and returns it without comment.
+
+
+### `ada44_act3`
+
+> *Original `desc`:* Ibrahim al-Sultani's study, Sultaniyya.
+
+> *Revised `desc`:* Ibrahim al-Sultani in Sultaniya writes about how courts keep the trust of the people they rule. He reads Fatima's chapter and says the prince was right: a king's household must be beyond rumour, or the kingdom is. He asks you to answer him, or he will add his defence as it stands.
+>
+> *Revised `hint`:* Persuade Ibrahim to state what his defence costs (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* "Then say that the kingdom's trust was bought with her. Your argument is only honest with the price in it." Ibrahim writes The Institutional Trust, and names the price.
+>
+> *Revised `failText`:* Ibrahim adds his defence without the price. The kingdom's trust comes free in his chapter.
+
+
+### `ada44_act4`
+
+> *Original `desc`:* Sultaniyya, protective-demand counter-argument.
+
+> *Revised `desc`:* A scholar in Sultaniya offers a structural defence of the prince. By demanding the proof once, in public, he says, the prince protected the queen from rumour for ever. He wants it added as the last word.
+>
+> *Revised `hint`:* Weigh the scholar's structural defence (WIS · Insight, DC 11).
+>
+> *Revised `passText`:* "Add it, and add what the story does next. The rumour came back anyway, and the second time she didn't walk into the fire." The scholar accepts the addition, unhappily.
+>
+> *Revised `failText`:* You let it stand as the last word. The chapter ends with the prince protecting her, which is not where the story ends.
+
+
+### `ada44_act5`
+
+> *Original `desc`:* Weimar archive intake.
+
+> *Revised `desc`:* Sweelinck reads Fatima's chapter, Ibrahim's price and the scholar's defence. A queen who walked into a fire to prove what her husband said he never doubted, in front of an army. He glances at the first drawer he opened for this collection, The First Distinction, and asks what the prince put first.
+>
+> *Revised `hint`:* Tell Sweelinck what the prince put first (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "The kingdom's trust, ahead of hers. The fire answered the kingdom. It couldn't answer her." Sweelinck files the chapter under The Priority Question, in the drawer next to the first one.
+>
+> *Revised `failText`:* He files it under Ordeals. Her side of it is not on the card.
+
+
+### `ada45_act1`
+
+> *Original `desc`:* Ibrahim al-Sultani's study, Sultaniyya.
+
+> *Revised `desc`:* Ibrahim al-Sultani in Sultaniya has turned from the prince to his enemy. In the Rama story the demon king was not born a monster. He was a sage's grandson, learned in the sacred texts, a great king and a devoted worshipper. His hymns to his god were still being sung long after him. Ibrahim has drawn up the king's genealogy and his learning as a list of credentials, and he asks you to check it against the story.
+>
+> *Revised `hint`:* Check Ibrahim's list of the demon king's credentials (INT · Investigation, DC 12).
+>
+> *Revised `passText`:* Every line holds: the sage grandfather, the learning, the devotion, the hymns. "So the villain had a better education than the hero's allies," Ibrahim says, and heads the list The Villain's Credentials.
+>
+> *Revised `failText`:* You strike the hymns as legend. Ibrahim's list goes to Tabriz one credential short, and it was the one that mattered most.
+
+
+### `ada45_act2`
+
+> *Original `desc`:* Jalayirid checkpoint, Azerbaijan plateau road.
+
+> *Revised `desc`:* At Tabriz's eastern gate, where the road from Sultaniya comes across the plateau, the Jalayirid post reads what passes between the two court cities. The officer finds a list praising a king's learning and piety and asks which king.
+>
+> *Revised `hint`:* Persuade the officer the praised king is no one he serves (CHA · Persuasion, DC 11).
+>
+> *Revised `passText`:* "A demon king with ten heads, who lost." The officer says the sultan has only one head and lets you through.
+>
+> *Revised `failText`:* He sends the list to the court chamberlain, who reads it twice to be sure it is not flattery of a rival, and returns it a day later.
+
+
+### `ada45_act3`
+
+> *Original `desc`:* Aisha bint Suleiman's archive study, Tabriz.
+
+> *Revised `desc`:* Aisha bint Suleiman keeps the court's histories in an archive study in Tabriz. She reads Ibrahim's list and says she would never put it in a chronicle. Chronicles record what a king did, not where he studied. She asks you why a villain's credentials belong in any record at all.
+>
+> *Revised `hint`:* Persuade Aisha the credentials belong in the record (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* "Without them he's just a monster, and nobody will recognise the next one. The next one will be learned too." Aisha takes the list into her own notes, under Court Historian's Reserve.
+>
+> *Revised `failText`:* Aisha files the deeds and leaves the credentials out. The demon king in her notes is a monster and nothing else.
+
+
+### `ada45_act4`
+
+> *Original `desc`:* Tabriz, incomplete-record counter-argument.
+
+> *Revised `desc`:* A scholar at the Tabriz court argues against Aisha's notes. A record of a villain's learning without his crimes is incomplete, he says, and an incomplete record is a flattering one. He wants the crimes written in beside the credentials, or neither.
+>
+> *Revised `hint`:* Weigh the scholar's argument about the incomplete record (WIS · Insight, DC 11).
+>
+> *Revised `passText`:* "He's right. Put the crimes beside the learning, and the record says what it should: both, in one man." Aisha writes the crimes in beside the credentials.
+>
+> *Revised `failText`:* You defend the list as it is. The papers go to Weimar with the king's learning and none of what he did with it.
+
+
+### `ada45_act5`
+
+> *Original `desc`:* Weimar archive intake.
+
+> *Revised `desc`:* Sweelinck reads Ibrahim's list, Aisha's notes and the scholar's crimes written beside it. A demon king who was a sage's grandson, a scholar and a devotee, and who took another man's wife and started a war. Sweelinck asks whether the archive needs his credentials at all.
+>
+> *Revised `hint`:* Tell Sweelinck why the record needs both halves (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "Leave out the learning and he's easy to beat in a story and hard to recognise in life." Sweelinck files the papers under The Complete Record.
+>
+> *Revised `failText`:* He files the crimes under Tyrants and the credentials under Scholars. The man is in two drawers, and neither one holds him.
+
+
+### `ada46_act1`
+
+> *Original `desc`:* Hassan ibn Yusuf's study, Basra.
+
+> *Revised `desc`:* Hassan ibn Yusuf in Basra has an old story that the Rama story tells as a precedent. A dove fleeing a hawk took shelter with King Shibi. The hawk demanded its meal back, and the king offered his own flesh, weight for weight. He cut from his thigh and the scale did not move. He cut more and it still did not move, until he climbed onto the scale himself. Hassan has written it up as a law of graduated cost and asks you what he has got wrong.
+>
+> *Revised `hint`:* Find what Hassan's graduated cost gets wrong (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "The cost wasn't graduated. Nothing he cut ever balanced it. It was all of him or none." Hassan crosses out half a page and sends the rest to Baghdad.
+>
+> *Revised `failText`:* You find the law sound. Hassan sends it as written, a cost that rises step by step, which the story never shows.
+
+
+### `ada46_act2`
+
+> *Original `desc`:* Jalayirid checkpoint, Tigris river road.
+
+> *Revised `desc`:* At Baghdad's south gate, where the Tigris river road comes up from Basra, the Jalayirid checkpoint reads what Basra's jurists send to the capital. The officer reads about a king cutting his own flesh for a bird and asks whether this is a Basra custom.
+>
+> *Revised `hint`:* Persuade the officer it is not a Basra custom (CHA · Persuasion, DC 11).
+>
+> *Revised `passText`:* "An old king, far east, a long time ago. Basra only writes about him." The officer is relieved for Basra and lets you through.
+>
+> *Revised `failText`:* He keeps the paper for a qadi's clerk, who reads it overnight and returns it with the word excessive in the margin.
+
+
+### `ada46_act3`
+
+> *Original `desc`:* Umar ibn Khalil's study, Baghdad.
+
+> *Revised `desc`:* Umar ibn Khalil in Baghdad reads Hassan's paper and recognises the logic. A promise of shelter, once made, cannot be paid off in parts. He wants to add a section, but only if you can tell him why the dove's weight kept growing.
+>
+> *Revised `hint`:* Persuade Umar of the reason the scale never levelled (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* "It didn't grow. The duty was never a weight, so no amount of flesh could match it." Umar writes The Obligation's Logic, and puts the scale at the centre.
+>
+> *Revised `failText`:* Umar decides the scale was enchanted and says so. His section explains the trick and loses the point.
+
+
+### `ada46_act4`
+
+> *Original `desc`:* Baghdad, Sufi theologian's cosmic reading.
+
+> *Revised `desc`:* A Sufi theologian in Baghdad reads Umar's section and goes further. The dove that outweighs a king is the soul, he says, and the scale is the world, and there is no outer limit to what is owed to one who asks. He wants his reading put in as the last word.
+>
+> *Revised `hint`:* Weigh the theologian's reading against the story (WIS · Insight, DC 11).
+>
+> *Revised `passText`:* "Put it in, but not last. The story ends with a king on a scale, not with the world." The theologian accepts the middle of the parcel.
+>
+> *Revised `failText`:* You let him have the last word. The papers reach Weimar as a parable, and the king's actual flesh goes missing from them.
+
+
+### `ada46_act5`
+
+> *Original `desc`:* Weimar archive intake.
+
+> *Revised `desc`:* Sweelinck reads Hassan's paper with half a page crossed out, Umar's logic and the theologian's soul. A king who cut his own flesh for a bird and found the scale would not level until he stood on it himself. He asks why it would not level.
+>
+> *Revised `hint`:* Tell Sweelinck why the scale would not level (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "Because shelter isn't a weight. It took all of him or none of him." Sweelinck files the papers under The Scale That Did Not Level, next to The Unconditional.
+>
+> *Revised `failText`:* He files it under Self-Sacrifice. The dove's request is not on the card.
+
+
+### `ada47_act1`
+
+> *Original `desc`:* Umar ibn Khalil's study, Baghdad.
+
+> *Revised `desc`:* Umar ibn Khalil has one more text from the Rama story, a short one. On the last day of the war the prince stood exhausted, facing the demon king. An old sage came down to the field and taught him a hymn to the Sun, name after name, and told him to say it before he fought. Umar has the names copied out in order and asks you what kind of list it is.
+>
+> *Revised `hint`:* Tell Umar what kind of list the hymn's names make (WIS · Insight, DC 11).
+>
+> *Revised `passText`:* "A sky. Each name is the sun doing something different." Umar calls the copy The Names, and sends it to Tabriz, where there are people who measure the sky.
+>
+> *Revised `failText`:* You call it a litany. Umar sends it to Tabriz labelled as prayer, and the astronomers there will not read it.
+
+
+### `ada47_act2`
+
+> *Original `desc`:* Jalayirid checkpoint, Kurdistan road to Tabriz.
+
+> *Revised `desc`:* At Tabriz's southern gate, where the Kurdistan road comes in, the Jalayirid checkpoint reads anything that names a god. The officer reads Umar's copy, a hymn of a great many names to a god who is the sun.
+>
+> *Revised `hint`:* Persuade the officer the copy is for the astronomers (CHA · Persuasion, DC 11).
+>
+> *Revised `passText`:* "It's going to the observatory, not the mosque. They'll count the names as stars." The officer finds that dull enough to be harmless and lets you through.
+>
+> *Revised `failText`:* He sends it to the court's religious officer, who keeps it a day and returns it with a note that it is not to be recited.
+
+
+### `ada47_act3`
+
+> *Original `desc`:* Ali ibn Mahmud's astronomical study, Tabriz.
+
+> *Revised `desc`:* Ali ibn Mahmud keeps an astronomical study in Tabriz, with instruments that came up from the old observatory at Maragha. He reads Umar's copy name by name against his own tables. He says some of the names are positions, some are motions and some are effects, and he asks you to sort them.
+>
+> *Revised `hint`:* Sort the hymn's names into Ali's classes (INT · Investigation, DC 12).
+>
+> *Revised `passText`:* Positions, motions, effects, and a fourth class Ali hadn't named: the sun as witness. He writes The Celestial Taxonomy with four columns.
+>
+> *Revised `failText`:* You sort them into Ali's three. The fourth class goes unnoticed and its names are filed as effects.
+
+
+### `ada47_act4`
+
+> *Original `desc`:* Tabriz, Sufi scholar's form-as-content argument.
+
+> *Revised `desc`:* A Sufi scholar in Tabriz reads Ali's columns and objects. Sorting the names misses why the sage taught them to a tired soldier before a fight, he says. The saying is the teaching. A man who has said the whole sky once stands differently.
+>
+> *Revised `hint`:* Weigh the Sufi scholar's argument (WIS · Insight, DC 11).
+>
+> *Revised `passText`:* "Keep the columns, and keep his note. One says what the names mean, the other says what saying them did." Ali lets the note go in beside his table.
+>
+> *Revised `failText`:* You side with the table. The papers reach Weimar as astronomy, and the tired soldier is not in them.
+
+
+### `ada47_act5`
+
+> *Original `desc`:* Weimar archive intake.
+
+> *Revised `desc`:* Sweelinck reads Umar's copy, Ali's four columns and the Sufi's note. A sage on a battlefield teaching an exhausted prince the whole sky as a hymn, in the time before the last fight. He asks whether it is a prayer or a cosmology.
+>
+> *Revised `hint`:* Tell Sweelinck what the hymn is (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "Both. He was given the whole sky in the time it takes to say it, and then he went and fought." Sweelinck files the papers under The Complete Cosmology.
+>
+> *Revised `failText`:* He files it under Prayers. Ali's columns go in behind it, where astronomers will not look.
+
+
+### `ada48_act1`
+
+> *Original `desc`:* Aisha bint Suleiman's study, Tabriz.
+
+> *Revised `desc`:* Aisha bint Suleiman in Tabriz has written the last brief Sweelinck asked for. It concerns the demon king's brother, Vibhishana. He told the king to give the captive queen back, was thrown out for it, crossed the sea, and asked the prince for shelter. He told the prince every secret of his brother's city, and was crowned its king when the war was done. Aisha has written it as a defection brief and asks you to find what is missing.
+>
+> *Revised `hint`:* Find what Aisha's defection brief leaves out (INT · Investigation, DC 12).
+>
+> *Revised `passText`:* The warning. He told his brother first, to his face, and was thrown out for it. "Then he didn't desert," Aisha says. "He was sent away." She adds a page and sends the brief to Sultaniya.
+>
+> *Revised `failText`:* You find the brief complete. Aisha sends it without the warning, and the brother reads as a man who ran.
+
+
+### `ada48_act2`
+
+> *Original `desc`:* Jalayirid checkpoint, final road.
+
+> *Revised `desc`:* At Sultaniya's gate the Jalayirid post reads the last papers of a long collection that has come through it before. The officer has seen this courier's face, and his reading of Aisha's brief is short: it is about a man who went over to the enemy.
+>
+> *Revised `hint`:* Persuade the officer the brief praises no deserter of his (CHA · Persuasion, DC 11).
+>
+> *Revised `passText`:* "He warned his own king first, and the king threw him out." The officer, who has warned a few commanders himself, lets you through without another word.
+>
+> *Revised `failText`:* He holds the brief for the court's chamberlain, who reads it and returns it, saying it is an old story and no one here would do such a thing.
+
+
+### `ada48_act3`
+
+> *Original `desc`:* Ibrahim al-Sultani's study, Sultaniyya.
+
+> *Revised `desc`:* Ibrahim al-Sultani in Sultaniya says the prince was right to take the brother in, as the prince's promise of shelter required. But he also says the brother broke his own alliance, the oldest kind, to his brother and his city. He asks you which obligation came first.
+>
+> *Revised `hint`:* Persuade Ibrahim which of the brother's obligations came first (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* "His brother broke it first, when he wouldn't hear him. The alliance was already over when he crossed the sea." Ibrahim writes The Alliance Obligation, and puts the warning at the start of it.
+>
+> *Revised `failText`:* Ibrahim decides the blood tie came first and writes that the brother broke it. His paper calls him a traitor.
+
+
+### `ada48_act4`
+
+> *Original `desc`:* Sultaniyya, theological betrayal counter-reading.
+
+> *Revised `desc`:* A theologian in Sultaniya reads Ibrahim's paper and offers the other reading, the one the brother's city gave. He crossed over to a foreign prince, gave him the secrets of his own people's walls, and took a crown from the war that killed them. He wants it filed as betrayal.
+>
+> *Revised `hint`:* Weigh the theologian's reading of the brother (WIS · Insight, DC 11).
+>
+> *Revised `passText`:* "File it. His city's reading belongs in the record, and so does the fact that he warned it first." The theologian accepts a place in the brief, beside the warning.
+>
+> *Revised `failText`:* You reject it outright. The brief reaches Weimar with only the winners' account of him.
+
+
+### `ada48_act5`
+
+> *Original `desc`:* Weimar archive intake, final entry.
+
+> *Revised `desc`:* Sweelinck reads Aisha's brief, Ibrahim's paper and the theologian's betrayal. A brother who warned his king, was thrown out, asked his enemy for shelter, and was crowned in the ruins. It is the last paper in the collection. Sweelinck asks why he left it for the end.
+>
+> *Revised `hint`:* Tell Sweelinck why the brother's brief is the last paper (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "Every other paper is about what someone was. This one's about a man who chose, and paid for it on both sides." Sweelinck files it under The Final Document, and closes the cabinet.
+>
+> *Revised `failText`:* He files it under Defectors. The collection ends with a man being called a name.
 
 
 ---
