@@ -1,8 +1,9 @@
 # SPDX-License-Identifier: MIT — Copyright (c) 2026 Paul Richeson
 #
-# Publishes the playable surface to GitHub Pages: the landing page, the game
-# and the editor. Nothing is built — the game IS the artefact, so the job just
-# copies three files. .nojekyll stops Pages running the site through Jekyll,
+# Publishes the playable surface to GitHub Pages: the landing page, the game,
+# the editor, and the mission readers in missions/ (generated from play.html by
+# src/scripts/build-mission-story.js and committed). Nothing is built here — the
+# job only copies files. .nojekyll stops Pages running the site through Jekyll,
 # which would otherwise try to process 5.5 MB of inline HTML and JS.
 #
 # Two jobs, build then deploy (3 December 2026). With the upload and the deploy
@@ -21,6 +22,7 @@ on:
       - 'index.html'
       - 'play.html'
       - 'edit.html'
+      - 'missions/**'
       - 'assets/screenshots/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
@@ -44,6 +46,8 @@ jobs:
           mkdir -p _site
           cp index.html play.html edit.html _site/
           cp LICENSE _site/LICENSE
+          mkdir -p _site/missions
+          cp missions/*.html _site/missions/
           mkdir -p _site/assets/screenshots
           cp assets/screenshots/*.png _site/assets/screenshots/
           touch _site/.nojekyll
