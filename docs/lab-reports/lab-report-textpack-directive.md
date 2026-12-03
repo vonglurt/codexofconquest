@@ -1000,6 +1000,12 @@ during a Ramayana act. No text in these arcs names her; filed as a row, not fixe
 at `CAI` (`ada13_act2`–`4`, `ada23_act1`–`2`, `ada34_act1`–`2`, `ada37_act2`–`4`) are all written for Cairo.
 Same shape as §TEXT-07 (D31: move the node, not the story); filed as a row.
 
+**Correction, 2026-12-03 (§TEXT-08 closed, `e5394cec`).** The symptom above is wrong. `_hasActiveQuestFor`
+reads a hard-coded table of six NPCs, so Armida's `questActive` pool never fires for any quest
+of hers or anyone's. A quest's `npc` reaches only `_checkDearFriendUpgrade` on completion and the
+giver named in API context lines. The 18 were set to `archivus_sweelinck` on D30's ground, not
+for a leak; §TEXT-09's ten moved to `KHR` in the same commit. `check:walk` 46/46.
+
 ```
 $ ./bin/api textpack apply build/textpack/ada31-37.edit.txt         ✓ written 140 · autoSaved
 $ npm run check:walk --prefix src -- --jobs 1                       ✓ 46/46 (badge bumped 39,859 → 39,894 first)
