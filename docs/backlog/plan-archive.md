@@ -19,6 +19,12 @@
 
 ---
 
+## Archived 2026-12-03 — §TEXT-13 (Knights of the Cross scenes off the Kraków court)
+
+### §TEXT-13 — four Knights of the Cross scenes at Jurand's castle and the Teutonic border trigger at the Kraków court (NEW 2026-12-03 during §TEXT-01, 🟡 move what has a node, as the user chose for §TEXT-10)
+
+- [x] ✅ SHIPPED 2026-12-03 `2242cbf1` **§TEXT-13 — `arn_08_act1` (a merchant comes to Jurand's castle) and `arn_09_act3` (the return to Jurand) → `JUR`; `arn_10_act1` (Zbyszko rides to a Teutonic garrison) and `arn_10_act3` (the helmet taken on the field) → `TKT`.** All four were at `KRK`. Each id occurs once in `play.html`; none carries a gate or pass flag. Read back from disk: all four moved. `check:walk` 46/46 after the moves. Record: lab report §IV-AJ.
+
 ## Archived 2026-12-03 — §TEXT-12 (Song of Roland scenes off the Birka shore)
 
 ### §TEXT-12 — six Song of Roland scenes named in Aix, the Pyrenees and Roncevaux trigger on the Birka shore (NEW 2026-12-03 during §TEXT-01, 🟡 move what has a node, as the user chose for §TEXT-10)

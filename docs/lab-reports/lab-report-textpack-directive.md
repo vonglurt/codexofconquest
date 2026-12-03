@@ -220,8 +220,8 @@ draft that added deltas by hand was wrong on four rows.
 
 | Measure | Start of day | Now |
 |---|---:|---:|
-| Arcs through the pass | 0 | 173 (+10 ADA titles) |
-| Fields written by textpack | 0 | 2,733 (sum of the apply receipts) |
+| Arcs through the pass | 0 | 178 (+10 ADA titles) |
+| Fields written by textpack | 0 | 2,769 (sum of the apply receipts) |
 | Quests | 2,853 | 2,723 (130 twins retired: §TEXT-03 65, §TEXT-05 65) |
 | Arcs (textpack rule) | 2,703 (old rule) | 644 |
 | Quests with DC in `desc` | 267 | **0** (162 by rewrite, 105 retired with the twins) |
@@ -1369,6 +1369,34 @@ $ npm run check:walk --prefix src -- --jobs 1                       ✓ 46/46 (b
 ```
 
 The fields in full are in Appendix AB.
+
+### IV-AJ. Thirty-fifth pass — *The Knights of the Cross* complete, `arn_06` to `arn_10`; §TEXT-13 (2026-12-03)
+
+25 quests, **36 fields**: 25 hints, 6 `desc`, 5 `failText`; no `passText` changed. Every `arn`
+quest (50) now has a `hint`.
+
+`arn_06`/`07` are courier arcs and lost the last designer instructions ("Understand the institutional
+logic…", "Resolve the procedural disagreement…", "Keep moving.") and the road-thinking `failText`s
+(§IV-AG). `arn_07_act5` filed the parchment "alongside the vow parchment from cycle 4", a pipeline
+label (D27); it is now "the vow the archive already holds". `arn_08`–`10` are witness arcs: kept, a
+hint each; `arn_10_act2` (STR 15, a mounted duel) now has you holding Zbyszko's second horse at the
+field's edge, and three failures that stalled the witness arc now cost a search, a night's doubt,
+or the sight of the fight's turn.
+
+**§TEXT-13, filed and closed.** Four witness acts triggered at the Kraków court (`KRK`) while their
+text stands elsewhere on the map: the merchant arriving at Jurand's castle (`arn_08_act1`) and the
+return to Jurand (`arn_09_act3`) → `JUR`; the challenge at a Teutonic garrison (`arn_10_act1`) and the
+helmet taken on the field (`arn_10_act3`) → `TKT`. The §TEXT-10 (a) rule. No gate or flag reads any of
+the four. The first attempt returned non-zero for all four with no write; a retry one at a time
+went through, read back from disk, and `check:walk` was re-run after the moves.
+
+```
+$ ./bin/api textpack apply build/textpack/arn-b.edit.txt            ✓ written 36 · autoSaved      (120a1e02)
+$ ./bin/api put quest arn_08_act1 activateNode=JUR                  (×4, JUR/TKT)               (2242cbf1)
+$ npm run check:walk --prefix src -- --jobs 1                       ✓ 46/46, before and after the moves (badge 40,334 → 40,359)
+```
+
+The fields in full are in Appendix AC.
 
 ## V. Considerations
 
@@ -10905,6 +10933,178 @@ Every changed field, original then revised. A `hint` had no original.
 ### `arn_05_act5`
 
 > *Revised `hint`:* Tell Sweelinck what the institution's word records (WIS · Insight, DC 10).
+
+## Appendix AC — thirty-fifth pass, *The Knights of the Cross* `arn_06` to `arn_10`
+
+Every changed field, original then revised. A `hint` had no original.
+
+### `arn_06_act1`
+
+> *Original `desc`:* The royal herald hands over the standard with transit papers from Jagiełło's chancery. The papers specify destination: the Papal court at Rome, attention of the Office of Holy Orders. The standard was captured at Grunwald, laid at the king's feet, and is being sent to the institution that gave the Order its crusading authority. The king wants the authority's source to hold the evidence of where that authority ended. Understand the institutional logic before you take the bundle.
+
+> *Revised `desc`:* The royal herald hands over the standard with transit papers from Jagiełło's chancery, addressed to the papal court at Rome, for the Office of Holy Orders. The standard was taken at Grunwald and laid at the king's feet, and now it goes to the institution that gave the Order its crusading authority. The king wants the source of that authority to hold the proof of where it ended.
+
+> *Revised `hint`:* Understand why the standard goes to Rome (WIS · Insight, DC 12).
+
+
+### `arn_06_act2`
+
+> *Revised `hint`:* Take the mountain route without drawing the Order's watchers (DEX · Stealth, DC 12).
+
+
+### `arn_06_act3`
+
+> *Original `desc`:* A Papal official at Rome wants to receive the standard in a formal ceremony with witnesses before routing it to the Office of Holy Orders. His logic: the receipt should be documented publicly so the Order cannot claim it was never delivered. Your instruction: delivered to the Office, transit papers as documentation. Both goals are the same goal. Resolve the procedural disagreement before the Office closes for the evening.
+
+> *Revised `desc`:* In Rome a papal official wants to receive the standard at a formal ceremony before witnesses, then pass it to the Office of Holy Orders, so the Order can never claim it was not delivered. Your instruction is to deliver it to the Office, with the transit papers as the record. Both of you want the same thing, and the Office closes at evening.
+
+> *Revised `hint`:* Make the official's ceremony and the Office's receipt one handover (CHA · Persuasion, DC 13).
+
+
+### `arn_06_act4`
+
+> *Revised `hint`:* Keep to the road north with the papers sealed (CON, DC 11).
+
+> *Original `failText`:* You think about the standard for most of the road north — the blessing it received, the campaign it did not survive. The archive receives the transit papers. What you think about is not part of the record.
+
+> *Revised `failText`:* You spend most of the road north on the standard, the blessing it was given and the campaign it did not survive, and lose half a day to it.
+
+
+### `arn_06_act5`
+
+> *Revised `hint`:* Tell Sweelinck what the transit record shows (WIS · Insight, DC 10).
+
+
+### `arn_07_act1`
+
+> *Original `desc`:* Zbyszko hands you the sealed parchment at Spychów. He says: take it to Weimar. He says nothing else. The seal is fresh — he made it this morning. The parchment records the formal completion of his battle vow: three knights named, three dates, three combats, three peacock crests. At the bottom, in different ink from the vow's terms: Danusia's name and her death date. He added them after the completion and before the sealing. Understand before the road why the completion record goes to the archive and not to the Polish court.
+
+> *Revised `desc`:* At Spychów, Zbyszko hands you a sealed parchment and tells you to take it to Weimar. He says nothing else. He sealed it this morning. It records the completion of his battle vow: three knights named, three dates, three combats, three peacock crests. At the bottom, in a different ink from the vow's terms, are Danusia's name and the date of her death. He added them after the completion and before the seal.
+
+> *Revised `hint`:* Understand why this goes to the archive and not the court (WIS · Insight, DC 11).
+
+
+### `arn_07_act2`
+
+> *Revised `hint`:* Persuade Macko the archive is where the parchment belongs (CHA · Persuasion, DC 12).
+
+
+### `arn_07_act3`
+
+> *Revised `hint`:* Persuade the herald to copy only what is already public (CHA · Persuasion, DC 12).
+
+
+### `arn_07_act4`
+
+> *Original `desc`:* Three days east to Weimar. The parchment is sealed. Zbyszko's signet is on it. You know what is at the bottom because he told you when he handed it over. Nothing requires doing anything with that knowledge between here and delivery. Keep moving. The archive is the right place for it. That is all the road requires.
+
+> *Revised `desc`:* Three days east of London, on the road to Weimar, the parchment is sealed under Zbyszko's signet. You know what is written at the bottom, because he told you when he gave it to you. Nothing between here and Weimar asks you to do anything with that knowledge.
+
+> *Revised `hint`:* Carry it to Weimar and leave the seal alone (CON, DC 11).
+
+> *Original `failText`:* You think about what is at the bottom for most of the road to Weimar. The parchment stays sealed. The thinking is not part of the delivery.
+
+> *Revised `failText`:* You spend most of the road thinking about what is at the bottom, and lose half a day to it. The seal stays whole.
+
+
+### `arn_07_act5`
+
+> *Original `desc`:* Sweelinck breaks the seal. He reads the vow's terms. He reads the three names and dates and the completion notation. He reads the bottom. He is quiet for a moment. Then he closes the parchment, opens the category, and files this record alongside the vow parchment from cycle 4 — the beginning and the end of the same obligation, in the same archive space.
+
+> *Revised `desc`:* In the Weimar archive, Archivus Sweelinck breaks the seal and reads the vow's terms, the three names and dates, and the completion. Then he reads the bottom, and is quiet for a moment. He closes the parchment, opens the category, and files it beside the vow the archive already holds: the beginning and the end of the same obligation, side by side.
+
+> *Revised `hint`:* Tell Sweelinck what the last line is (WIS · Insight, DC 10).
+
+
+### `arn_08_act1`
+
+> *Revised `hint`:* Find the letter sewn into the cloth (WIS · Perception, DC 13).
+
+> *Original `failText`:* You cannot find the letter in the bundle. You search but find nothing.
+
+> *Revised `failText`:* Your fingers find only padding at first. It takes Jurand's steward, who knows how borderland women sew, to find the second seam.
+
+
+### `arn_08_act2`
+
+> *Revised `hint`:* Hear what Danusia is really saying (WIS · Insight, DC 13).
+
+
+### `arn_08_act3`
+
+> *Revised `hint`:* Understand what the letter is worth to the Order (WIS · Insight, DC 14).
+
+
+### `arn_08_act4`
+
+> *Revised `hint`:* Follow how the letter moves the court (INT · History, DC 12).
+
+
+### `arn_08_act5`
+
+> *Revised `hint`:* Give Sweelinck what the letter proves (CHA · Persuasion, DC 12).
+
+
+### `arn_09_act1`
+
+> *Revised `hint`:* Understand what Jurand is offering (WIS · Insight, DC 13).
+
+
+### `arn_09_act2`
+
+> *Revised `hint`:* Read the commander's true position (WIS · Insight, DC 14).
+
+
+### `arn_09_act3`
+
+> *Revised `hint`:* Help Jurand take in the refusal (WIS · Insight, DC 12).
+
+
+### `arn_09_act4`
+
+> *Revised `hint`:* Understand what the refused offer proves (INT · History, DC 13).
+
+
+### `arn_09_act5`
+
+> *Revised `hint`:* Give Sweelinck the refusal as the cause of what followed (CHA · Persuasion, DC 12).
+
+
+### `arn_10_act1`
+
+> *Revised `hint`:* Understand what kind of fight Zbyszko has called (WIS · Insight, DC 12).
+
+
+### `arn_10_act2`
+
+> *Original `desc`:* Zbyszko and the Teutonic knight meet on the field between the borders. Armor gleams. Horses charge. The fight is brutal and precise. Zbyszko is young and driven by the vow. The knight is older, skilled in the Order's tradition. The stakes are absolute—one of them will not leave the field alive. Zbyszko's sword finds the moment. The knight falls. Zbyszko stands.
+
+> *Revised `desc`:* Zbyszko and the Teutonic knight meet on the field between the borders, and you hold Zbyszko's second horse at the field's edge. Armour gleams and the horses charge. The fight is brutal and exact: Zbyszko young and driven by the vow, the knight older and trained in the Order's ways. One of them will not leave the field. Zbyszko's sword finds its moment, the knight falls, and Zbyszko stands.
+
+> *Revised `hint`:* Keep Zbyszko's second horse ready through the fight (STR · Athletics, DC 15).
+
+> *Original `failText`:* The fight goes badly. You do not see how Zbyszko will survive to fight the next one.
+
+> *Revised `failText`:* The horse breaks from you when the lances meet, and you chase it across the field. You do not see how the fight turns until it is over.
+
+
+### `arn_10_act3`
+
+> *Revised `hint`:* See what the first helmet changes in Zbyszko (WIS · Insight, DC 12).
+
+> *Original `failText`:* Zbyszko is wounded too badly to continue. Doubt creeps in.
+
+> *Revised `failText`:* Zbyszko is hurt worse than he lets the witnesses see, and for a night you doubt there will ever be a second helmet.
+
+
+### `arn_10_act4`
+
+> *Revised `hint`:* Follow how the court takes the news (INT · History, DC 12).
+
+
+### `arn_10_act5`
+
+> *Revised `hint`:* Give Sweelinck what the first helmet proves (CHA · Persuasion, DC 12).
 
 
 ---
