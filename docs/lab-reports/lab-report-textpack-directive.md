@@ -220,8 +220,8 @@ draft that added deltas by hand was wrong on four rows.
 
 | Measure | Start of day | Now |
 |---|---:|---:|
-| Arcs through the pass | 0 | 141 (+10 ADA titles) |
-| Fields written by textpack | 0 | 2,483 (sum of the apply receipts) |
+| Arcs through the pass | 0 | 146 (+10 ADA titles) |
+| Fields written by textpack | 0 | 2,523 (sum of the apply receipts) |
 | Quests | 2,853 | 2,723 (130 twins retired: §TEXT-03 65, §TEXT-05 65) |
 | Arcs (textpack rule) | 2,703 (old rule) | 644 |
 | Quests with DC in `desc` | 267 | **0** (162 by rewrite, 105 retired with the twins) |
@@ -1207,6 +1207,31 @@ $ npm run check:walk --prefix src -- --jobs 1                       ✓ 46/46 (b
 ```
 
 The fields in full are in Appendix V.
+
+### IV-AD. Twenty-ninth pass — the Poetic Edda complete, `rkv_07` to `rkv_11`; §TEXT-11 begun (2026-12-03)
+
+25 quests, **40 fields**: 25 hints, 6 `desc`, 4 `passText`, 5 `failText`. Every `rkv`
+quest (55) now has a `hint`.
+
+`rkv_07` (Gudrun's lament, the doubled word) is in the scholar-and-courier style and lost its
+designer instructions as in §IV-AC; its last `passText` said "The Poetic Edda series is complete"
+with four arcs still to come, and no longer does. `rkv_08`–`rkv_11` are witness arcs, like
+`hft_08`–`hft_11`: kept as written, a hint each, and `rkv_10_act3` (STR 14 in a fight) puts you at
+the back of Thrym's hall beside the scribe.
+
+**§TEXT-11, option (c), the user's call: each book's NPCs are fixed as the pass reaches it.**
+`rkv` first: 35 quests whose `npc` was not the frame — 31 `alvise_grimani`, 2
+`brother_konstantinos_ist` (`rkv_05_act3`–`4`), 2 `fra_bernardo_rom` (`rkv_06_act3`–`4`); no `rkv` text
+names any of them — set to `archivus_sweelinck`, whom `rkv_08`–`rkv_11` already named and at whose
+desk every `rkv` arc ends. Read back: `rkv` quests with another `npc` 35 → **0**.
+
+```
+$ ./bin/api textpack apply build/textpack/rkv-b.edit.txt            ✓ written 40 · autoSaved
+$ ./bin/api put quest <id> npc=archivus_sweelinck                   ×35
+$ npm run check:walk --prefix src -- --jobs 1                       ✓ 46/46 (badge 40,154 → 40,179 first)
+```
+
+The fields in full are in Appendix W.
 
 ## V. Considerations
 
@@ -9565,6 +9590,194 @@ Every changed field, original then revised. A `hint` had no original.
 > *Revised `desc`:* In the Weimar archive, Archivus Sweelinck reads the formula twice and looks up. It was spoken while the hammer was in the air between two pairs of hands. The priest said the words, and Thor took the hammer. The words made that moment what it was: not comedy, not violence, but the ritual that held both.
 
 > *Revised `hint`:* Tell Sweelinck what the words did (WIS · Insight, DC 11).
+
+## Appendix W — twenty-ninth pass, the Poetic Edda `rkv_07` to `rkv_11`
+
+Every changed field, original then revised. A `hint` had no original.
+
+### `rkv_07_act1`
+
+> *Original `desc`:* Gudrun could not weep after Sigurd was killed. Other women showed her their grief and she remained dry-eyed. Then Gullrönd lifted the cloth from Sigurd's body and Gudrun looked at his face — and she wept until the tears turned the grass gold. A woman in the hall had parchment in her sewing bag and wrote as she listened. The transcription error in the third stanza — a word written twice because the scribe's hand trembled — is the evidence the poem was not composed later. A London scholar is about to publish a framing that argues it was. Understand why the doubled word is the argument.
+
+> *Revised `desc`:* Gudrun could not weep after Sigurd was killed. Other women showed her their own griefs and she stayed dry-eyed. Then Gullrönd lifted the cloth from Sigurd's body, and Gudrun looked at his face and wept until her tears turned the grass gold. A woman in the hall had parchment in her sewing bag and wrote as she listened. In the third stanza one word is written twice, where the writer's hand shook. A London scholar is about to publish an argument that the poem was composed long afterward.
+
+> *Revised `hint`:* Understand why the doubled word answers the London scholar (WIS · Insight, DC 11).
+
+> *Original `passText`:* A scribe composing a poem does not write the same word twice. A scribe listening to a woman begin to weep for the first time and writing as fast as she can does. The physical detail of the transcription error is the entire argument against the London scholar's framing. This is why the vellum must reach London before his publication closes the question.
+
+> *Revised `passText`:* A poet composing does not write the same word twice. A woman listening to another begin to weep, writing as fast as she can, does. The slip of the hand is the whole case against the London scholar, and the vellum has to reach London before his publication closes the question.
+
+
+### `rkv_07_act2`
+
+> *Original `desc`:* The London scholar has agents intercepting copies of the poem en route. The transcript is personal correspondence, not a literary document. Hold that description through the Channel crossing.
+
+> *Revised `desc`:* From Ægir's hall the road runs to the Channel ports, and the London scholar has agents at them, stopping copies of the poem on the way. But the transcript is a letter from one woman to another with the poem enclosed, not a literary work in transit.
+
+> *Revised `hint`:* Carry it across the Channel as the private letter it is (CHA · Persuasion, DC 12).
+
+> *Original `passText`:* The transcript is a letter from one woman scholar to another. It contains a poem as an enclosure. It is not literary material being transported to a scholar for professional reasons. It passes the Channel without being flagged.
+
+> *Revised `passText`:* It is a letter from one woman scholar to another, with a poem folded inside it, and it crosses the Channel without being flagged.
+
+
+### `rkv_07_act3`
+
+> *Original `desc`:* The scholar has published a preliminary statement claiming the lament was composed after the fact. His agents know the transcript is coming and want to acquire it before it can contradict the preliminary statement. The doubled word in the third stanza disproves his framing. Make the physical argument before the agents acquire the transcript.
+
+> *Revised `desc`:* In London the scholar has already published a preliminary statement that the lament was composed after the fact. His agents know the transcript is coming and want it before it can contradict him. The doubled word in the third stanza does exactly that.
+
+> *Revised `hint`:* Show the agents the doubled word before they take the vellum (CHA · Persuasion, DC 13).
+
+
+### `rkv_07_act4`
+
+> *Original `desc`:* Someone on the road asks about the scholar's framing question — whether the lament was composed in grief or after grief. The answer is the doubled word. Say it once, concisely, and continue north.
+
+> *Revised `desc`:* On the road north out of London, a traveller has heard about the scholar's question: was the lament composed in grief, or afterward? The answer is the doubled word, and it needs saying only once.
+
+> *Revised `hint`:* Say it once, plainly, and go on (CON, DC 11).
+
+> *Original `failText`:* You explain the third stanza twice. The second time is unnecessary but he needed it. You continue north.
+
+> *Revised `failText`:* You explain the third stanza twice. He needed the second time. You go on north.
+
+
+### `rkv_07_act5`
+
+> *Original `desc`:* Sweelinck reads the transcript. He reads the third stanza. He reads it again. He sets the vellum down. The transcription error in the third stanza is the document. A scribe composing a poem does not write the same word twice. A scribe listening to a woman begin to weep for the first time and writing as fast as she can does.
+
+> *Revised `desc`:* In the Weimar archive, Archivus Sweelinck reads the transcript, reads the third stanza, reads it again, and sets the vellum down. The slip in the third stanza is the document. A poet composing does not write the same word twice. A woman listening to grief begin, writing as fast as she can, does.
+
+> *Revised `hint`:* Tell Sweelinck what the doubled word proves (WIS · Insight, DC 11).
+
+> *Original `passText`:* Sweelinck writes: 'Unmediated Grief Records — The Lament Written as It Was Spoken. First entry. That is the archive's note on the framing question. The doubled word is the document.' He files the transcript. The Poetic Edda series is complete.
+
+> *Revised `passText`:* Sweelinck writes: 'Unmediated Grief Records — The Lament Written as It Was Spoken. First entry. That is the archive's note on the framing question. The doubled word is the document.' He files the transcript.
+
+
+### `rkv_08_act1`
+
+> *Revised `hint`:* Hear what kind of prophecy the seeress speaks (WIS · Insight, DC 13).
+
+> *Original `passText`:* You understand: the seeress is not prophecying hope. She is recording what cannot be changed.
+
+> *Revised `passText`:* You understand: the seeress is not prophesying hope. She is recording what cannot be changed.
+
+> *Original `failText`:* You turn away from the vision. The darkness is too much.
+
+> *Revised `failText`:* You turn away from the vision. Its darkness is too much.
+
+
+### `rkv_08_act2`
+
+> *Revised `hint`:* Write down the breaking in its order (INT · Investigation, DC 14).
+
+
+### `rkv_08_act3`
+
+> *Revised `hint`:* Keep your attention through the moment before the end (WIS · Insight, DC 14).
+
+> *Original `failText`:* The overwhelming nature of the vision breaks your concentration.
+
+> *Revised `failText`:* The vision is too large, and your attention breaks.
+
+
+### `rkv_08_act4`
+
+> *Revised `hint`:* Keep writing through to the renewal (INT · History, DC 13).
+
+
+### `rkv_08_act5`
+
+> *Revised `hint`:* Give Sweelinck both halves of the vision (CHA · Persuasion, DC 12).
+
+
+### `rkv_09_act1`
+
+> *Revised `hint`:* Understand what is being wagered (WIS · Insight, DC 12).
+
+
+### `rkv_09_act2`
+
+> *Revised `hint`:* Follow the questions for the one that is a trap (INT · Investigation, DC 13).
+
+
+### `rkv_09_act3`
+
+> *Revised `hint`:* Read the giant's face at the last question (WIS · Insight, DC 13).
+
+
+### `rkv_09_act4`
+
+> *Revised `hint`:* Understand what the giant is paying for (WIS · Insight, DC 12).
+
+> *Original `failText`:* The moment feels incomplete. You need the giant to speak.
+
+> *Revised `failText`:* The moment feels unfinished to you. You are still waiting for the giant to speak.
+
+
+### `rkv_09_act5`
+
+> *Revised `hint`:* Give Sweelinck the question and the silence together (CHA · Persuasion, DC 12).
+
+
+### `rkv_10_act1`
+
+> *Revised `hint`:* See what Thor's disguise costs him (WIS · Insight, DC 12).
+
+
+### `rkv_10_act2`
+
+> *Revised `hint`:* Judge how far the scribe's account can be trusted (WIS · Insight, DC 13).
+
+
+### `rkv_10_act3`
+
+> *Original `desc`:* Thrym brings out Mjolnir to sanctify the marriage. The moment he places it in the 'bride's' lap, Thor is himself again. He draws the hammer and kills Thrym and all the giant's household in that moment. The revenge is swift. The bride's veil does not even fall before the thunder.
+
+> *Revised `desc`:* Thrym has Mjolnir brought in to hallow the marriage. You are at the back of the hall beside the scribe. The moment the hammer is laid in the 'bride's' lap, Thor is himself again. He takes it up and kills Thrym and the whole of the giant's household. The bride's veil has not fallen before the thunder.
+
+> *Revised `hint`:* Keep your feet in the hall as the hammer falls (STR · Athletics, DC 14).
+
+> *Original `failText`:* The battle is confused. You cannot follow the movements.
+
+> *Revised `failText`:* The fleeing household throws you down, and you see the end of it only in pieces.
+
+
+### `rkv_10_act4`
+
+> *Revised `hint`:* Understand why the scribe's account matters (WIS · Insight, DC 12).
+
+
+### `rkv_10_act5`
+
+> *Revised `hint`:* Give Sweelinck what the account proves (CHA · Persuasion, DC 12).
+
+
+### `rkv_11_act1`
+
+> *Revised `hint`:* Hear how Sigurd speaks at the end (WIS · Insight, DC 13).
+
+
+### `rkv_11_act2`
+
+> *Revised `hint`:* Follow each doom to the person it is meant for (INT · Investigation, DC 14).
+
+
+### `rkv_11_act3`
+
+> *Revised `hint`:* See the strength in Sigurd's acceptance (WIS · Insight, DC 13).
+
+
+### `rkv_11_act4`
+
+> *Revised `hint`:* Understand what the writing woman is saving (WIS · Insight, DC 12).
+
+
+### `rkv_11_act5`
+
+> *Revised `hint`:* Give Sweelinck Sigurd's last words (CHA · Persuasion, DC 12).
 
 
 ---
