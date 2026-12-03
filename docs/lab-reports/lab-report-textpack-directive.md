@@ -220,8 +220,8 @@ draft that added deltas by hand was wrong on four rows.
 
 | Measure | Start of day | Now |
 |---|---:|---:|
-| Arcs through the pass | 0 | 87 (+10 ADA titles) |
-| Fields written by textpack | 0 | 1,616 (sum of the apply receipts) |
+| Arcs through the pass | 0 | 94 (+10 ADA titles) |
+| Fields written by textpack | 0 | 1,756 (sum of the apply receipts) |
 | Quests | 2,853 | 2,723 (130 twins retired: §TEXT-03 65, §TEXT-05 65) |
 | Arcs (textpack rule) | 2,703 (old rule) | 644 |
 | Quests with DC in `desc` | 267 | **0** (162 by rewrite, 105 retired with the twins) |
@@ -936,6 +936,39 @@ $ npm run check:walk --prefix src -- --jobs 1                       ✗ 45/46: c
 ```
 
 The texts in full are in Appendix N.
+
+### IV-V. Twenty-first pass — ADA-24 to 30 (2026-12-03)
+
+`ada24`–`ada30`, 35 quests, **140 fields**, same frame (D30). Every arc's subtitles name a text,
+so all seven are scholars' writings about the Rama story.
+
+| Arc | Episode | Token | Plant → payoff |
+|---|---|---|---|
+| `ada24` | Maricha refuses the demon king and confesses he sees the prince in every tree | Grigor's essay, Giorgi's Neoplatonic margin, one quire from a silent copyist | "terror that turned into attention" → a new drawer, *The Third Category* |
+| `ada25` | the river Godavari saw the abduction and stayed silent from fear | Theodoros's witness statement in court form; the monk's deer clipped to the back | the missing "Reasons Given" → "who it was afraid of. That's testimony too" |
+| `ada26` | Jatayu fights the demon king, dies, and is buried with a son's rites | Bahram's record of debts to animals; a Komnenian patron wants an eagle | "the debt was family" → "he paid what a son pays" |
+| `ada27` | Kabandha, cursed into a headless monster, freed by fire, gives the best advice | Umar's question, Hassan's draft opinion, a Basra advocate's real case | "is there a third answer" → *The Third Status*, between Liability and Insanity |
+| `ada28` | Hanuman as envoy: spared under the rule, his tail set alight, the city burned | Yusuf's register of envoy speech, Ibrahim's file of parallel cases | the missing third part, consequence → "the city burned with the same fire" |
+| `ada29` | Sita drops her ornaments to the monkeys; the brother knows only the anklets | Khalil's custody case; Ahmad's boatman's strongbox | "not a finder, a trustee" → *The Placed Objects*, anklets on the card |
+| `ada30` | Tara warns Vali that his brother has an ally; Vali goes out and dies | Nikephoros's treatise; Mehmed's page on brothers; a Manzikert appendix | "accurate, and it changed nothing" → *The Decision Not to Hear* |
+
+**Seed place against node (D31), six more.** Each second act's seed is a road post short of the
+node; each is written to stand at the node's gate: `ada24_act2` at Tbilisi's south gate, reading
+the pass the Jalayirid post stamped east of Erzurum; `ada25_act2` at Adrianople's western gate,
+off the Egnatia road; `ada27_act2` at Basra's north gate, which Basra calls the Baghdad gate;
+`ada28_act2` at Antioch's coast gate, on the road from Tripoli; `ada29_act2` at Aleppo's Antioch
+gate, where the Orontes bridge road ends; `ada30_act2` at Adrianople's eastern gate, the one the
+garrison calls the Bosphorus gate. None needed a node moved.
+
+**One DEX act.** `ada24_act4` (DEX 12) is the copyist: lift each sheet off the drying board
+without breaking his line, Stealth per D26.
+
+```
+$ ./bin/api textpack apply build/textpack/ada24-30.edit.txt         ✓ written 140 · autoSaved
+$ npm run check:walk --prefix src -- --jobs 1                       ✗ 45/46: check:badge 39,824 → 39,859 (35 hints)
+```
+
+The texts in full are in Appendix O.
 
 ## V. Considerations
 
@@ -6032,6 +6065,464 @@ Seeds as in Appendix L: a place in `desc`, the two generic sentences, no `hint`.
 > *Revised `passText`:* "Without, so it's judged. With a card that says who, so it's honest." Sweelinck files it under The Analysis Without the Speaker, and writes her name on the card in his own hand.
 >
 > *Revised `failText`:* He files it under Mirrors for Princes, anonymous. Her name is not on any card.
+
+## Appendix O — twenty-first pass, ADA-24 to 30 written from their seeds
+
+Seeds as in Appendix L: a place in `desc`, the two generic sentences, no `hint`.
+
+### `ada24_act1`
+
+> *Original `desc`:* Grigor Poghosyan's study, Erzincan.
+
+> *Revised `desc`:* Grigor Poghosyan is writing about a demon who would not lie to his king. In the Rama story Maricha had once taken the prince's arrow, been thrown into the sea by it, and lived. When the demon king came to ask his help in taking the queen, Maricha refused, and he confessed why: since that arrow he has seen the prince in every tree. Grigor argues that Maricha is neither the prince's follower nor his enemy. He needs the line that proves it before the essay goes to Tbilisi.
+>
+> *Revised `hint`:* Find the line in the confession that proves Grigor's point (INT · Investigation, DC 12).
+>
+> *Revised `passText`:* It's the trees: Maricha is afraid of the prince and can't stop thinking about him. "Terror that turned into attention," Grigor says, and makes the line his epigraph.
+>
+> *Revised `failText`:* You offer the arrow and the sea. Grigor says that proves Maricha was hurt, not what he became. He sends the essay without an epigraph.
+
+
+### `ada24_act2`
+
+> *Original `desc`:* Jalayirid checkpoint, Armenian highlands east of Erzurum.
+
+> *Revised `desc`:* At Tbilisi's south gate the Georgian guard asks for the pass the Jalayirid post stamped in the highlands east of Erzurum. The Jalayirid clerk described the essay in Persian, and the guard reads Persian badly. He has made out the word for demon and the word for king, and he is not happy about either.
+>
+> *Revised `hint`:* Work out what the Jalayirid clerk actually wrote on the pass (INT · Investigation, DC 12).
+>
+> *Revised `passText`:* "A book about a demon who was afraid of a king," you read aloud. The guard decides that is a sermon and lets you through.
+>
+> *Revised `failText`:* You guess, and guess wrong. The guard sends for a monk who reads Persian, and you spend the afternoon at the gate waiting for him.
+
+
+### `ada24_act3`
+
+> *Original `desc`:* Giorgi Metreveli's study, Tbilisi scholarly quarter.
+
+> *Revised `desc`:* Giorgi Metreveli reads Grigor's essay in his study in the scholarly quarter and is delighted. He reads Maricha the way his teachers read Proclus: the wound turns the soul around, fear is the first step back to the source, and the demon who sees the prince in every tree is a soul already on its way home. He wants to send his commentary to Weimar with the essay, and he asks what you think of it.
+>
+> *Revised `hint`:* Tell Giorgi what his frame leaves out (WIS · Insight, DC 11).
+>
+> *Revised `passText`:* "Maricha still went with the demon king, and still played the golden deer." Giorgi is quiet for a while. "The wound turned him," he says at last, "but not all the way," and he writes that in.
+>
+> *Revised `failText`:* You praise the commentary. Giorgi sends it as it stands, and Maricha goes to Weimar halfway to salvation, which is further than the story takes him.
+
+
+### `ada24_act4`
+
+> *Original `desc`:* Tbilisi, Giorgi's study, copyist at work.
+
+> *Revised `desc`:* Giorgi's copyist works in silence, and his rule is old: whoever breaks his line owes him a day's work. He is copying Grigor's essay and Giorgi's commentary into one quire for Weimar. Each sheet has to be lifted from his drying board as he finishes it.
+>
+> *Revised `hint`:* Take each sheet from the board without breaking the copyist's line (DEX · Stealth, DC 12).
+>
+> *Revised `passText`:* The last sheet comes off the board with the copyist's pen still moving. He never looks up. Giorgi seals the quire in front of him.
+>
+> *Revised `failText`:* Your sleeve catches the inkpot. The copyist puts down his pen and looks at you, and you spend the next day ruling his margins.
+
+
+### `ada24_act5`
+
+> *Original `desc`:* Weimar archive intake.
+
+> *Revised `desc`:* Sweelinck reads Grigor's essay, with Giorgi's line in the margin: the wound turned him, but not all the way. A demon who refused his king, told him the truth about why, and then did as he was told. Sweelinck has a drawer for the prince's followers and a drawer for his enemies. He asks which one Maricha goes in.
+>
+> *Revised `hint`:* Tell Sweelinck where Maricha belongs (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "Neither. He served the king he feared and believed in the prince who'd hurt him." Sweelinck files the essay under The Third Category, and starts a new drawer for it.
+>
+> *Revised `failText`:* He files it with the enemies, since Maricha did go. Giorgi's line goes with it, and does not belong there.
+
+
+### `ada25_act1`
+
+> *Original `desc`:* Tarchaneiotes's study, Thessaloniki.
+
+> *Revised `desc`:* Theodoros Tarchaneiotes in Thessaloniki has written the river up as a witness. In the Rama story, when the queen had been taken, the prince ran to the river Godavari and asked it where she was. The river had seen the whole thing, and it said nothing, because it was afraid of the demon king. Theodoros has drafted the scene as a witness statement in court form, and he says it has a hole in it.
+>
+> *Revised `hint`:* Find what the river's witness statement is missing (INT · Investigation, DC 11).
+>
+> *Revised `passText`:* The statement records what the river saw, but not why it was silent. You find the fear in the text and Theodoros adds it, under the heading Reasons Given. "Now it's evidence," he says.
+>
+> *Revised `failText`:* You find nothing missing. Theodoros sends the statement with its hole, a river that saw everything and stayed silent for no recorded reason.
+
+
+### `ada25_act2`
+
+> *Original `desc`:* Ottoman frontier post, Via Egnatia.
+
+> *Revised `desc`:* The Ottoman post at Adrianople's western gate checks everything that comes in off the Egnatia road from Thessaloniki. The officer reads Greek, and the statement before him is laid out like a court deposition, with a witness who refused to testify against a king.
+>
+> *Revised `hint`:* Persuade the officer the deposition is about a river (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* "The witness is a river, and the king is a demon." The officer reads the heading again, then the Reasons Given, and lets you through with a look that says he knows a few rivers like that.
+>
+> *Revised `failText`:* He holds the statement for the garrison's Greek clerk, who reads it overnight and returns it with a single remark in the margin: sensible river.
+
+
+### `ada25_act3`
+
+> *Original `desc`:* Philanthropenos's study, Adrianople.
+
+> *Revised `desc`:* Manuel Philanthropenos is a Greek scholar living in the Ottoman capital, and he keeps his study as quiet as his opinions. Theodoros wants him to sign the statement as second reader. Philanthropenos reads it through twice. He says he understands the river very well, and he does not pick up his pen.
+>
+> *Revised `hint`:* Persuade Philanthropenos to sign as second reader (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* "The river stayed silent and the story still blamed no one for it. That's what you'd be signing." He signs, small, at the bottom.
+>
+> *Revised `failText`:* He does not sign. "I live on the river's bank," he says, and slides the statement back to you.
+
+
+### `ada25_act4`
+
+> *Original `desc`:* Adrianople Greek community, monk's study.
+
+> *Revised `desc`:* A monk in Adrianople's Greek community has heard about the statement and comes to Philanthropenos's door with a competing citation. In the same story, when the river would not answer, the deer of the forest turned their heads south and showed the prince the way. The monk wants the deer cited in place of the river.
+>
+> *Revised `hint`:* Work out what the monk wants the deer citation for (WIS · Insight, DC 11).
+>
+> *Revised `passText`:* He wants the deer to shame the river. "Cite both," you say. "The river was afraid and the deer weren't. That's the evidence." The monk agrees, and writes out the deer passage himself.
+>
+> *Revised `failText`:* You let the deer replace the river. The statement goes on to Weimar with brave animals in it and no frightened witness.
+
+
+### `ada25_act5`
+
+> *Original `desc`:* Weimar archive intake.
+
+> *Revised `desc`:* Sweelinck reads Theodoros's statement: a witness who saw it all and said nothing, with the reason entered, Philanthropenos's small signature, and the monk's deer clipped to the back. He asks what a silent witness's account is worth to an archive.
+>
+> *Revised `hint`:* Tell Sweelinck what the river's silence records (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "Who it was afraid of. That's testimony too." Sweelinck files the statement under The River's Account, and the deer with it, as corroboration.
+>
+> *Revised `failText`:* He files it under Unreliable Witnesses. The deer are filed separately, as natural history.
+
+
+### `ada26_act1`
+
+> *Original `desc`:* Bahram al-Amasyawi's study, Amasya.
+
+> *Revised `desc`:* Bahram al-Amasyawi keeps a record of every story he can find where a man owed something to an animal. In the Rama story the old vulture king Jatayu saw the demon king carrying the queen off and fought him in the air. He was cut down, and he lived just long enough to tell the prince which way they had gone. The prince buried him with the rites he would have given his own father. Bahram wants the scene added to his record before it goes to Trebizond.
+>
+> *Revised `hint`:* Find what the prince's rites show about the debt (INT · Investigation, DC 11).
+>
+> *Revised `passText`:* The rites are a son's rites, not a hunter's or a king's. "So the debt was family," Bahram says, and enters it under a heading of its own.
+>
+> *Revised `failText`:* You record the fight and the death and miss the rites. Bahram enters the scene as a battle.
+
+
+### `ada26_act2`
+
+> *Original `desc`:* Pontic highland road, descending to Trebizond.
+
+> *Revised `desc`:* On the Pontic highland road, where it drops toward Trebizond, a herdsmen's toll stops you. The herdsmen lose sheep to vultures every spring, and one of them can read enough to make out that your record praises one.
+>
+> *Revised `hint`:* Persuade the herdsmen to let a book that praises a vulture pass (CHA · Persuasion, DC 11).
+>
+> *Revised `passText`:* "This one fought a king to save a woman. Your vultures haven't done that." They laugh, take the toll, and let you through.
+>
+> *Revised `failText`:* They double the toll for the vulture. The book goes on to Trebizond, and your purse is lighter.
+
+
+### `ada26_act3`
+
+> *Original `desc`:* Alexios Philanthropos's study, Trebizond.
+
+> *Revised `desc`:* Alexios Philanthropos, a natural philosopher in Trebizond, has studied vultures for twenty years and thinks Bahram's record is sentimental. Birds do not have duties, he says, and a dying vulture does not give directions. He has a cage of live ones in his courtyard to prove it. He asks you whether the story is about the bird at all.
+>
+> *Revised `hint`:* Answer Alexios's question about who the story is for (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "It's about the prince. Whatever the bird owed, he decided he owed it back." Alexios looks at his cage. "Then it's ethics," he says, "and not my field," and signs the record as read.
+>
+> *Revised `failText`:* You defend the vulture's sense of duty. Alexios writes a dry note on the bird's actual habits and pins it to the record.
+
+
+### `ada26_act4`
+
+> *Original `desc`:* Trebizond court, Komnenian patron visit.
+
+> *Revised `desc`:* Emperor Alexios Komnenos's court in Trebizond has heard about the record, and a Komnenian patron wants it copied for the palace. He would pay for the copy, but he wants the vulture changed to an eagle, which is a more fitting bird for an emperor to own a book about.
+>
+> *Revised `hint`:* Persuade the patron to keep the vulture (CHA · Persuasion, DC 11).
+>
+> *Revised `passText`:* "An eagle wouldn't be remarkable. The vulture's the point." The patron grumbles, pays for the copy, and lets the original go to Weimar with the vulture in it.
+>
+> *Revised `failText`:* The palace copy gets an eagle. The original reaches Weimar late, with a note from the patron's secretary apologising for the delay.
+
+
+### `ada26_act5`
+
+> *Original `desc`:* Weimar archive intake.
+
+> *Revised `desc`:* Sweelinck reads Bahram's record, with Alexios's signature and the patron's receipt clipped to it. A vulture who fought a king, gave his last words to a stranger's son, and was buried by him as a father. He asks who owed whom.
+>
+> *Revised `hint`:* Tell Sweelinck how the debt ran (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "The prince owed the bird, and he paid what a son pays." Sweelinck files the record under The Debt Across Species.
+>
+> *Revised `failText`:* He files it under Animal Fables. Bahram's heading, the debt was family, is not on the card.
+
+
+### `ada27_act1`
+
+> *Original `desc`:* Umar ibn Khalil's study, Baghdad Sufi quarter.
+
+> *Revised `desc`:* Umar ibn Khalil has a question for the Sufi quarter in Baghdad, and he has taken it from the Rama story. A heavenly being was cursed into a monster with no head and a mouth in its belly, and it seized everything that passed within reach of its arms. The princes cut off its arms and burned the body, and from the fire the being came out restored. Then, still in the smoke, it gave them the best advice they had on the whole journey. Umar wants to know whether the monster's crimes were the being's.
+>
+> *Revised `hint`:* Read what Umar's question is really asking (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "Whether a man answers for what he did in a form he didn't choose." Umar nods. "The jurists in Basra will say yes or no. I want to know if there's a third answer." He sends the question south.
+>
+> *Revised `failText`:* You answer the question as he asked it, yes or no. Umar sends it south anyway, and the third answer goes unmentioned.
+
+
+### `ada27_act2`
+
+> *Original `desc`:* Baghdad south gate, judicial monitor.
+
+> *Revised `desc`:* At Basra's north gate, the one Basra calls the Baghdad gate, a judicial monitor from the qadi's court reads anything that comes down from the capital with a legal question in it. Umar's question asks whether a creature's crimes can be excused.
+>
+> *Revised `hint`:* Persuade the monitor the question excuses no one in Basra (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* "The creature was headless, armless and burned. No one here qualifies." The monitor laughs and stamps the question for Hassan ibn Yusuf.
+>
+> *Revised `failText`:* He stamps it and copies it for the qadi's own file, where it will be cited in a case Umar never intended.
+
+
+### `ada27_act3`
+
+> *Original `desc`:* Hassan ibn Yusuf's study, Basra.
+
+> *Revised `desc`:* Hassan ibn Yusuf, a jurisprudent in Basra, reads Umar's question with the scene beside it. In law, he says, there is the sane man who answers for his acts and the madman who does not. A being cursed into a body that eats is neither. He asks you to make the case for a third status.
+>
+> *Revised `hint`:* Make the case to Hassan for a third status (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* "The curse was laid by someone, for a reason, and lifted by the princes. The acts in between were the curse's. The advice afterwards was his own." Hassan writes this down as a draft opinion.
+>
+> *Revised `failText`:* Hassan hears you out and files the being under madness. The opinion he drafts has two categories, as it always did.
+
+
+### `ada27_act4`
+
+> *Original `desc`:* Basra, defendant's advocate intervention.
+
+> *Revised `desc`:* An advocate in Basra has heard about Hassan's draft and arrives at his study with a client in mind: a man who robbed a caravan after he was drugged by his own partners. He wants the draft opinion for his defense, and he wants it today.
+>
+> *Revised `hint`:* Judge whether the advocate's client fits the third status (WIS · Insight, DC 11).
+>
+> *Revised `passText`:* His client was put into the state by others, as the creature was cursed by others, and the advocate isn't stretching it. Hassan lets him copy the draft with the scene attached.
+>
+> *Revised `failText`:* You turn the advocate away. He copies the opinion from memory outside the door, and gets the scene wrong in court.
+
+
+### `ada27_act5`
+
+> *Original `desc`:* Weimar archive intake.
+
+> *Revised `desc`:* Sweelinck reads Umar's question, Hassan's draft opinion, and the advocate's note of thanks. A heavenly being turned into a monster by a curse, freed by fire, and wise the moment it was free. He asks whether the archive should file it as a crime, an excuse or a lesson.
+>
+> *Revised `hint`:* Tell Sweelinck what the cursed form was (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "A status. The curse did the acts, and he gave the advice." Sweelinck files the question and the opinion under The Third Status, between Liability and Insanity.
+>
+> *Revised `failText`:* He files it under Monsters. Hassan's draft goes in behind it, where no jurist will look.
+
+
+### `ada28_act1`
+
+> *Original `desc`:* Yusuf al-Bayruti's study, Beirut.
+
+> *Revised `desc`:* Yusuf al-Bayruti in Beirut studies the speech of envoys. In the Rama story the monkey-envoy Hanuman went to the demon king's court and spoke as a messenger should: whose envoy he was, what message he carried, what would happen if it was refused. The king ordered him killed. His own brother stopped him, since an envoy may not be killed, and so the court set the monkey's tail on fire instead. Yusuf has written a register of the envoy's speech, and he needs it checked.
+>
+> *Revised `hint`:* Check Yusuf's register against the envoy's speech (INT · Investigation, DC 11).
+>
+> *Revised `passText`:* The register is right except in one place: Yusuf left out the threat, and an envoy's message is incomplete without it. He puts it back. "Courtesy, message, consequence," he says. "Three parts."
+>
+> *Revised `failText`:* You pass the register as it is. Yusuf sends it with two parts of three, and a diplomat in Antioch will notice.
+
+
+### `ada28_act2`
+
+> *Original `desc`:* Mamluk coast road checkpoint, near Tripoli.
+
+> *Revised `desc`:* At Antioch's coast gate a Mamluk checkpoint stops everything that comes up the coast road from Tripoli. The officer reads the register and finds it is a manual for addressing hostile kings.
+>
+> *Revised `hint`:* Persuade the officer the manual is about a monkey (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* "A monkey, a demon king and a tail on fire." The officer reads the tail passage, decides no envoy of his sultan's would stand for it, and waves you on.
+>
+> *Revised `failText`:* He confiscates the register for the governor's chancery, which copies it, and returns it a week later with a chancery seal.
+
+
+### `ada28_act3`
+
+> *Original `desc`:* Ibrahim al-Antaki's study, Antioch.
+
+> *Revised `desc`:* Ibrahim al-Antaki has served as an envoy to three courts, and he reads Yusuf's register in his study with a professional's interest. He asks you a question he says every envoy asks once. The king kept the rule against killing an envoy, and set his tail on fire anyway. Did the king break the rule or not?
+>
+> *Revised `hint`:* Answer Ibrahim's question about the tail (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "He kept the letter and broke the reason. The rule is there so the message gets home." Ibrahim nods slowly. "Then you understand diplomacy," he says, and signs the register.
+>
+> *Revised `failText`:* You say the king kept the rule. Ibrahim signs the register, and remarks that you would make a convenient ambassador for a bad king.
+
+
+### `ada28_act4`
+
+> *Original `desc`:* Antioch, parallel cases handover.
+
+> *Revised `desc`:* Ibrahim has a file of real cases, envoys harmed short of death at courts from Cairo to Tabriz, and he offers them to go with the register. The chancery clerk who keeps the file says it may not leave Antioch.
+>
+> *Revised `hint`:* Persuade the clerk to release the parallel cases (CHA · Persuasion, DC 11).
+>
+> *Revised `passText`:* "They'll be filed next to a monkey who burned a city in return. Your envoys would like the company." The clerk lets the cases go, sealed.
+>
+> *Revised `failText`:* The clerk keeps the file. The register goes to Weimar with the monkey and no other cases beside it.
+
+
+### `ada28_act5`
+
+> *Original `desc`:* Weimar archive intake.
+
+> *Revised `desc`:* Sweelinck reads Yusuf's register, Ibrahim's signature and the parallel cases. An envoy spoken to correctly, spared correctly, and set on fire, who ran across the roofs with his burning tail and set the city alight. He asks where the violation was.
+>
+> *Revised `hint`:* Tell Sweelinck who broke protocol (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "The court did, when it set fire to the envoy. The city burned with the same fire." Sweelinck files the register under The Protocol Violation.
+>
+> *Revised `failText`:* He files it under Diplomatic Forms. The burning city is in the text, and not in the index.
+
+
+### `ada29_act1`
+
+> *Original `desc`:* Khalil ibn Suleiman's study, Antioch.
+
+> *Revised `desc`:* Khalil ibn Suleiman in Antioch has a property case from the Rama story. As the demon king carried the queen through the air, she wrapped her jewellery in her shawl and dropped it among the monkeys on a mountain below. Their king kept the bundle. Months later he showed it to the prince, and the prince's brother knew only the anklets, because he had never looked higher than the queen's feet. Khalil wants to know what the monkey-king was, legally, while he held it.
+>
+> *Revised `hint`:* Work out the custody problem in Khalil's case (INT · Investigation, DC 11).
+>
+> *Revised `passText`:* She dropped the bundle on purpose, to people who could see her falling. "So he wasn't a finder," Khalil says. "He was a trustee." He writes it up for Aleppo.
+>
+> *Revised `failText`:* You treat the bundle as lost property. Khalil writes it up that way and the monkey-king becomes a finder, entitled to a reward.
+
+
+### `ada29_act2`
+
+> *Original `desc`:* Mamluk checkpoint, Orontes bridge.
+
+> *Revised `desc`:* At Aleppo's Antioch gate, where the road from the Orontes bridge ends, the Mamluk post reads anything about jewellery with care, since jewellery is taxed. Khalil's case is all jewellery.
+>
+> *Revised `hint`:* Persuade the officer there's nothing in the case to tax (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* "The jewels are in a story, and the story's in Antioch." The officer reads a line, finds no weights or values, and lets you through.
+>
+> *Revised `failText`:* He assesses a duty on the case, as a document concerning valuables. You pay it.
+
+
+### `ada29_act3`
+
+> *Original `desc`:* Ahmad ibn Dawud's office, Aleppo legal district.
+
+> *Revised `desc`:* Ahmad ibn Dawud keeps an office in Aleppo's legal district and a cabinet of found-property cases. He says Khalil's trusteeship has a match in his files, a merchant who threw his strongbox to strangers on the bank as his boat went down. He asks you to find which one.
+>
+> *Revised `hint`:* Find the comparable case in Ahmad's cabinet (INT · Investigation, DC 12).
+>
+> *Revised `passText`:* The boatman's strongbox, eleven years ago. The strangers held it for his heirs and were paid a trustee's fee, not a finder's reward. Ahmad puts it next to Khalil's case.
+>
+> *Revised `failText`:* You find a different strongbox, one that was lost, not thrown. Ahmad puts it next to Khalil's case anyway, and it weakens it.
+
+
+### `ada29_act4`
+
+> *Original `desc`:* Aleppo, merchant's court representative.
+
+> *Revised `desc`:* A jewellers' representative has heard about Ahmad's comparison and comes to his office to object. If dropped jewellery is held in trust, the finders' trade in the souk loses half its stock. He wants the comparison withdrawn before it goes anywhere.
+>
+> *Revised `hint`:* Persuade the jewellers' representative to let the comparison stand (CHA · Persuasion, DC 11).
+>
+> *Revised `passText`:* "Only what's dropped on purpose, to someone, as a message. How much of your stock was thrown?" He thinks about it, and agrees the souk has nothing to fear from the queen.
+>
+> *Revised `failText`:* He takes the comparison to the market court, and it goes to Weimar with an objection from the jewellers attached.
+
+
+### `ada29_act5`
+
+> *Original `desc`:* Weimar archive intake.
+
+> *Revised `desc`:* Sweelinck reads Khalil's case, Ahmad's comparison and the boatman's strongbox. A queen who dropped her jewels among strangers on her way into captivity, a monkey-king who kept them, and a brother who knew only the anklets. Sweelinck has a drawer for lost property. He asks if this goes in it.
+>
+> *Revised `hint`:* Tell Sweelinck what the ornaments were (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "They were placed. She dropped them where the right people would find them." Sweelinck files the case under The Placed Objects, with the anklets noted on the card.
+>
+> *Revised `failText`:* He files it under Lost Property. The queen did not lose anything, and the card says she did.
+
+
+### `ada30_act1`
+
+> *Original `desc`:* Nikephoros Angelos's study, Constantinople.
+
+> *Revised `desc`:* Nikephoros Angelos in Constantinople is writing about warnings that were correct and unheard. In the Rama story the monkey-king Vali was challenged by his exiled brother, beat him, and was challenged again the same day. His wife Tara warned him: a beaten brother does not come back so soon without an ally, and she knew which one. Vali went out anyway, and an arrow from the trees killed him. Nikephoros needs to show the warning was right in every detail.
+>
+> *Revised `hint`:* Check Tara's warning against what happened (INT · Investigation, DC 12).
+>
+> *Revised `passText`:* The ally, the reason, the danger: every part came true. "So it was accurate," Nikephoros says, "and it changed nothing." He calls the treatise The Accurate Warning.
+>
+> *Revised `failText`:* You find the warning right in general and miss the ally she named. Nikephoros calls it a premonition, which is less than it was.
+
+
+### `ada30_act2`
+
+> *Original `desc`:* Ottoman checkpoint, Constantinople western gate.
+
+> *Revised `desc`:* At Adrianople's eastern gate, the one the garrison calls the Bosphorus gate because everything from Constantinople comes through it, the Ottoman officer reads anything about warnings to rulers. Nikephoros's treatise is about nothing else.
+>
+> *Revised `hint`:* Persuade the officer the treatise warns no one he serves (CHA · Persuasion, DC 11).
+>
+> *Revised `passText`:* "It's about a monkey-king who didn't listen to his wife." The officer says his sultan listens to everybody, and lets you through laughing.
+>
+> *Revised `failText`:* He holds the treatise for the garrison's scholar, who reads it in a night and returns it with Hm in the margin.
+
+
+### `ada30_act3`
+
+> *Original `desc`:* Mehmed ibn Ahmad's study, Adrianople.
+
+> *Revised `desc`:* Mehmed ibn Ahmad in Adrianople reads Nikephoros's treatise and says the Greek has missed the point. It is a story about brothers, he says, and the warning is a detail. He will add his commentary only if the treatise is renamed. He waits to hear why he should not.
+>
+> *Revised `hint`:* Persuade Mehmed the warning is the point (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* "The brothers fought twice. Only one of those days had a warning, and that's the day Vali died." Mehmed concedes, keeps the title, and writes a page on brothers anyway.
+>
+> *Revised `failText`:* He renames it The Brothers. Nikephoros's title survives as a subtitle in smaller script.
+
+
+### `ada30_act4`
+
+> *Original `desc`:* Adrianople, military historian's parallel offer.
+
+> *Revised `desc`:* A military historian in Adrianople hears the treatise discussed and offers a parallel: a Byzantine emperor at Manzikert, three hundred years ago, who was warned about his flanks and rode out anyway. He wants it added as an appendix. He also wants it understood that his emperor was braver than any monkey.
+>
+> *Revised `hint`:* Judge whether the historian's parallel fits (WIS · Insight, DC 11).
+>
+> *Revised `passText`:* It fits, and not for the reason he thinks. "Both men heard the warning and decided it didn't apply to them." The historian decides he can live with that, and writes the appendix.
+>
+> *Revised `failText`:* You accept the parallel as offered, bravery and all. The appendix praises the emperor and forgets the warning.
+
+
+### `ada30_act5`
+
+> *Original `desc`:* Weimar archive intake.
+
+> *Revised `desc`:* Sweelinck reads Nikephoros's treatise, Mehmed's page on brothers, and the historian's Manzikert. A wife who told her king exactly what was waiting for him, and a king who went out to meet it. Sweelinck asks whether Vali failed to hear, or heard and chose.
+>
+> *Revised `hint`:* Tell Sweelinck what Vali did with the warning (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "He heard every word, and decided the challenge mattered more." Sweelinck files the treatise under The Decision Not to Hear.
+>
+> *Revised `failText`:* He files it under Ignored Counsel. The word ignored lets Vali off, and the card keeps it.
 
 
 ---
