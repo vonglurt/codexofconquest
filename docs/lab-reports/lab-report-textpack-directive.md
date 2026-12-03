@@ -220,8 +220,8 @@ draft that added deltas by hand was wrong on four rows.
 
 | Measure | Start of day | Now |
 |---|---:|---:|
-| Arcs through the pass | 0 | 135 (+10 ADA titles) |
-| Fields written by textpack | 0 | 2,398 (sum of the apply receipts) |
+| Arcs through the pass | 0 | 141 (+10 ADA titles) |
+| Fields written by textpack | 0 | 2,483 (sum of the apply receipts) |
 | Quests | 2,853 | 2,723 (130 twins retired: §TEXT-03 65, §TEXT-05 65) |
 | Arcs (textpack rule) | 2,703 (old rule) | 644 |
 | Quests with DC in `desc` | 267 | **0** (162 by rewrite, 105 retired with the twins) |
@@ -1182,6 +1182,31 @@ $ npm run check:walk --prefix src -- --jobs 1                       ✓ 46/46 (b
 ```
 
 The fields in full are in Appendix U.
+
+### IV-AC. Twenty-eighth pass — the Poetic Edda, `rkv_01` to `rkv_06` (2026-12-03)
+
+Next by census: `rkv` (the Poetic Edda — Völuspá, Lokasenna, Þrymskviða, Vafþrúðnismál, Hávamál's
+rune-winning), 55 quests, none with a `hint`. 30 quests, **85 fields**: 30 hints, 30
+`desc`, 11 `passText`, 14 `failText`.
+
+Same pipeline defect as `hft` (§IV-AA): each `desc` ended with the designer's instruction
+("Understand what the rings are and pick them up", "Fight through to the standing stone", "Hold the
+distinction without lecturing"), moved to the `hint`; eleven `passText`s that explained the solution
+("The distinction is clear: …", "The bark is not the knowledge…") now say it as the scene. The
+scholars' acts sit at their cities (`VEN`, `CON`, `ROM`) and the text names them there.
+
+**Found on the path: §TEXT-11.** 319 quests across 14 books carry `npc: 'alvise_grimani'`, a Venetian
+estate executor whom only `nwi04_act1`–`2` name. It is a pipeline default; its one engine effect is a
+Dear Friend check for Grimani on each completion (`_checkDearFriendUpgrade(q.npc)`). Also filed
+there: `rkv_06_act2` (the Alpine border) and `rkv_07_act2` (a Channel crossing) trigger inside Ægir's
+hall (`AEG`). 🟠 — 319 writes is the user's call.
+
+```
+$ ./bin/api textpack apply build/textpack/rkv-a.edit.txt            ✓ written 85 · autoSaved
+$ npm run check:walk --prefix src -- --jobs 1                       ✓ 46/46 (badge 40,124 → 40,154 first)
+```
+
+The fields in full are in Appendix V.
 
 ## V. Considerations
 
@@ -9167,6 +9192,379 @@ Every changed field, original then revised. A `hint` had no original.
 > *Original `failText`:* The record is filed and forgotten.
 
 > *Revised `failText`:* He files the record, and it sits there unread.
+
+## Appendix V — twenty-eighth pass, the Poetic Edda `rkv_01` to `rkv_06`
+
+Every changed field, original then revised. A `hint` had no original.
+
+### `rkv_01_act1`
+
+> *Original `desc`:* The heath is empty. The grass is pressed flat in a rough circle — the shape of where they stood. In the center: two rings, gold, lying in the bent grass. You did not see the encounter. By the time you reached the heath they were gone. The rings were there. They are cold and have been warm recently. Understand what the rings are and pick them up.
+
+> *Revised `desc`:* The heath is empty. The grass is pressed flat in a rough circle, the shape of where they stood. In the middle lie two gold rings in the bent grass. You did not see the meeting; by the time you reached the heath they were gone, and the rings were here. They are cold, and they were warm not long ago.
+
+> *Revised `hint`:* Work out what the rings are before you touch them (WIS · Insight, DC 12).
+
+> *Original `failText`:* The rings are two plain gold rings. Then you feel the weight of them — not physical weight but the specific gravity of objects that have changed hands in a significant transaction. You try again.
+
+> *Revised `failText`:* At first they are two plain gold rings. Then you feel their weight, not in the hand but the kind objects carry when they have paid for something great. You look again.
+
+
+### `rkv_01_act2`
+
+> *Original `desc`:* The village market is assembling in the morning's flat light. An old man at the corner is watching travelers from the direction of the heath. He can see the rings through your coat somehow — or feel the weight of them — and he is one of the people who knows what kind of rings these are. He steps toward you. Answer the old man's questions without giving the rings away or letting him decide where they should go. He may be right about what he knows. But he is not the destination.
+
+> *Revised `desc`:* The village market is setting up in the flat morning light. An old man on the corner is watching travellers come in from the heath. Somehow he sees the rings through your coat, or feels them, and he is one of the few who knows what such rings are. He steps toward you. He may be right about everything he knows, but he is not where the rings are going.
+
+> *Revised `hint`:* Answer the old man without giving up the rings or their road (CHA · Persuasion, DC 14).
+
+> *Original `failText`:* He reaches for the rings. He is not violent; he is certain. You find the argument that acknowledges what he knows and names where you are going. He steps back.
+
+> *Revised `failText`:* He reaches for the rings, not violently, only certain. You grant what he knows and tell him where you are going, and he steps back.
+
+
+### `rkv_01_act3`
+
+> *Original `desc`:* The ford is higher than usual — upstream runoff has brought the water up. The current is fast and the bottom is uneven stone. The field's edge is visible on the far side: a standing stone in the morning grey. The rings are small and the current would take them instantly. Cross the ford without dropping the rings.
+
+> *Revised `desc`:* The ford is higher than usual with water from upstream. The current is fast and the bottom is uneven stone. On the far side, at the field's edge, a standing stone shows in the grey morning. The rings are small, and the current would take them in an instant.
+
+> *Revised `hint`:* Cross the ford with the rings closed in your fist (STR · Athletics, DC 14).
+
+> *Original `failText`:* The current pulls at your feet. One ring shifts in your grip. You close your hand tighter and find your footing on the uneven bottom and start again from the bank.
+
+> *Revised `failText`:* The current pulls at your feet and one ring shifts in your grip. You close your hand tighter, go back to the bank, and start again.
+
+
+### `rkv_01_act4`
+
+> *Original `desc`:* The standing stone at the field's edge is carved with marks older than the current rune-system — a prior notation for transactions of this kind. At its base is a natural hollow between the stone and the ground. Other things have been placed there before. The old man from the village is already here, standing back, watching. He is a witness. Find the correct placement in the hollow and determine the form for placing the rings.
+
+> *Revised `desc`:* The standing stone at the field's edge is carved with marks older than the runes, an earlier way of recording payments like this one. At its base is a natural hollow between stone and earth, and things have been laid there before. The old man from the village is already here, standing back, a witness.
+
+> *Revised `hint`:* Read the hollow for where and how the rings belong (WIS · Perception, DC 14).
+
+> *Original `passText`:* You see it: the two rings belong at the back of the hollow, facing east — how all such payments in this system are oriented. The old man's stillness changes slightly. You receive the Stone-Carver's Mark-Chip — a fragment of the stone's carved surface that came away when you examined it.
+
+> *Revised `passText`:* You see it in how the older offerings lie: the rings go at the back of the hollow, facing east. The old man's stillness changes slightly. A chip of the carved face comes away as you study it. You receive the Stone-Carver's Mark-Chip.
+
+> *Original `failText`:* The hollow has two possible positions. One is correct. You look at the other objects placed there before — at how they were oriented — and try the correct one.
+
+> *Revised `failText`:* The hollow has two places the rings could go. You study how the older offerings lie, and choose again.
+
+
+### `rkv_01_act5`
+
+> *Original `desc`:* The field is quiet. The old man stands back. The dawn light is beginning to color the eastern edge. You are holding the rings over the hollow — the last inch between the payment and the record. It is a simple physical act, but it closes a transaction that was opened when the seeress first said: I remember the giants born of old. Place the rings in the hollow. Be present for the moment when the payment is recorded.
+
+> *Revised `desc`:* The field is quiet and the old man stands back. Dawn is colouring the eastern edge. You hold the rings over the hollow, the last inch between the payment and the record. It is a simple act, but it closes a transaction opened when the seeress first said: I remember the giants born of old.
+
+> *Revised `hint`:* Lay the rings in the hollow with a steady hand (CON, DC 12).
+
+> *Original `failText`:* Your hand hesitates — not from doubt but from the weight of what the rings represent. You breathe. You try again.
+
+> *Revised `failText`:* Your hand hesitates, not from doubt but from the weight of what the rings are. You breathe, and try again.
+
+
+### `rkv_02_act1`
+
+> *Original `desc`:* The feast at Ægir's is ending in the specific way Loki intended. He came in, sat down, said everything he had been saving about every god in the room, and walked out when Thor's threats became credible. On the floor near the threshold, half under a bench, is a small piece of alder-wood — thumb-sized. It was in Loki's hand at some point during the feast and now it is on the floor and he is gone. Understand before you look at it that you are not supposed to look at it. The commission is the carrying, not the knowing.
+
+> *Revised `desc`:* The feast at Ægir's hall is ending the way Loki meant it to. He came in, sat down, said everything he had been saving about every god in the room, and walked out once Thor's threats became real. On the floor by the threshold, half under a bench, lies a thumb-sized piece of alder-wood carved on its faces. It was in Loki's hand at some point in the feast. Now he is gone, and it is not something you are meant to read. Your errand is to carry it, not to know it.
+
+> *Revised `hint`:* Take the chip without looking at its faces (WIS · Insight, DC 12).
+
+> *Original `passText`:* You close your hand around the chip with the carved faces inward. You do not look. The closed hand is the beginning of the commission. You are through the threshold before the first god turns. You receive Loki's Rune-Chip — alder-wood, closed, faces inward; dangerous; to be deposited not read.
+
+> *Revised `passText`:* You close your hand round the chip with the carved faces inward and do not look. You are over the threshold before the first god turns. You receive Loki's Rune-Chip — alder-wood, faces inward, to be laid down and never read.
+
+
+### `rkv_02_act2`
+
+> *Original `desc`:* The hall's corridor is full of movement. Odin's ravens are circling near the ceiling. Several lesser gods are debating loudly. A figure with a spear is coming down the corridor from the wrong direction, looking at everything in reach. You are a person holding something in a closed hand in a divine corridor at the worst possible moment. Be the person who belongs in this corridor. The hand is just a hand. You have business outside.
+
+> *Revised `desc`:* The corridor outside the hall is full of movement. Odin's ravens circle near the roof, lesser gods argue loudly, and a figure with a spear is coming the wrong way down the corridor, looking at everything within reach. You are someone with a closed hand in a gods' corridor at the worst possible moment, and you need to look like someone with business outside.
+
+> *Revised `hint`:* Walk the corridor as if you belong in it (CON, DC 12).
+
+
+### `rkv_02_act3`
+
+> *Original `desc`:* Heimdall's warden is at the gate, noting everyone who leaves in the hour after Loki. He looks at you. He looks at your right hand. He looks at your face. Your right hand is closed. Your left hand is empty and at your side. You are going out through the gate. You have a reason. The reason does not include what you are carrying. Leave through the gate as the least interesting person who attended this feast.
+
+> *Revised `desc`:* Heimdall's warden stands at the gate of Ásgarðr, noting everyone who leaves in the hour after Loki. He looks at you, at your right hand, at your face. The right hand is closed. The left hangs empty at your side. You have a reason for leaving, and it does not include what you are carrying.
+
+> *Revised `hint`:* Pass the warden as the least interesting guest at the feast (DEX · Stealth, DC 13).
+
+
+### `rkv_02_act4`
+
+> *Original `desc`:* Two of the gods' pursuit party have doubled back from losing Loki's trail. They are checking everyone who left in the last hour. One has seen you and is pointing. The standing stone is one hundred feet ahead. The chip is still closed in your right hand. Fight through to the standing stone.
+
+> *Revised `desc`:* Two of the gods' search party have lost Loki's trail and doubled back. They are stopping everyone who left in the last hour, and one has seen you and is pointing. The standing stone is a hundred feet ahead, and the chip is still closed in your right hand.
+
+> *Revised `hint`:* Get through the two searchers to the stone (STR · Athletics, DC 13).
+
+
+### `rkv_02_act5`
+
+> *Original `desc`:* The standing stone is old. At its base: a carved rib-bone from something large, a piece of vellum whose ink has run, two smaller chips of various materials. Things too dangerous to keep. Things too true to destroy. You crouch at the stone's base. You place the chip in the grass at the stone's foot with the carved faces still inward. The deposit converts active accusation to archived truth. Location is everything. Place the chip at the stone without opening it.
+
+> *Revised `desc`:* The standing stone is old. At its foot lie a carved rib-bone from something large, a piece of vellum whose ink has run, and two smaller chips of other materials: things too dangerous to keep and too true to destroy. You crouch at the base. Left here, Loki's accusation stops being a weapon and becomes a record.
+
+> *Revised `hint`:* Lay the chip at the stone without opening your hand to look (CON, DC 11).
+
+
+### `rkv_03_act1`
+
+> *Original `desc`:* Loki gives the pin with no explanation — a small bronze pin, the kind used to secure a veil. The plan at Þrymr's hall required Thor to hold still while the veil held. At the feast's worst moment — Þrymr reaching up to lift the veil — the pin was what kept the plan alive long enough for the hammer to appear. Understand why a veil-pin is an archive object: the plan required exact timing; the pin is the evidence that the timing was met. Accept the commission with that frame.
+
+> *Revised `desc`:* Loki gives you the pin without explaining it: a small bronze pin of the kind that holds a veil. The plan at Þrymr's hall needed Thor to keep still while the veil held. At the worst moment of the feast, when Þrymr reached up to lift it, this pin kept the plan alive long enough for the hammer to be brought in.
+
+> *Revised `hint`:* Understand why a veil-pin belongs in an archive (WIS · Insight, DC 11).
+
+> *Original `passText`:* The pin is small. It held a plan together. Without it at the right position at the right moment, Þrymr sees the beard, and the hammer stays in Jötunheim. You receive the Bridal Veil Pin — evidence that the comedy was not improvised.
+
+> *Revised `passText`:* It is small, and it held a plan together. Without it in place at that moment, Þrymr sees the beard and the hammer stays in Jötunheim. You receive the Bridal Veil Pin — evidence that the comedy was not improvised.
+
+> *Original `failText`:* It is a veil-pin. Then you understand what it secured and when. The plan's timing required it. You nod.
+
+> *Revised `failText`:* It looks like any veil-pin, until you think about what it held and when. You nod.
+
+
+### `rkv_03_act2`
+
+> *Original `desc`:* A giant's kinsman is on the road, looking for someone from Þrymr's hall to take his anger on. He is not subtle about it and he is blocking the road. He did not attend the feast but his cousin's hall is ashes. Get past him before the Birka authentication window closes.
+
+> *Revised `desc`:* On the road from Ægir's hall a giant's kinsman stands in the way, looking for anyone from Þrymr's feast to take his anger out on. He was not at the feast, but his cousin's hall is ashes, and he is not subtle. The Birka scholar will seal his account soon.
+
+> *Revised `hint`:* Get past the giant's kinsman (STR · Athletics, DC 12).
+
+
+### `rkv_03_act3`
+
+> *Original `desc`:* A scholar at Birka is countersigning an official account of the Þrymskviða events that does not mention the veil-pin. His account will be the filed version unless the pin's presence is established first. He is not hostile — he simply did not have the pin as evidence when he wrote. Establish the pin's role before his agent presses the countersignature seal.
+
+> *Revised `desc`:* At Birka a scholar is about to countersign the official account of the events at Þrymr's hall, and it does not mention the veil-pin. Unless the pin's part is shown first, his account will be the one filed. He is not hostile. He simply never had the pin in front of him.
+
+> *Revised `hint`:* Show the scholar what the pin did before the seal goes on (CHA · Persuasion, DC 13).
+
+> *Original `failText`:* The agent moves to press the seal. You interpose the pin and the argument simultaneously. The scholar reads it. He is persuaded but the delay cost something — the countersignature is provisional pending your archive deposit.
+
+> *Revised `failText`:* His agent is pressing the seal as you put the pin and your argument in front of him together. The scholar is persuaded, but late: the countersignature stands only until the pin reaches the archive.
+
+
+### `rkv_03_act4`
+
+> *Original `desc`:* Someone on the road retells Þrymskviða as pure comedy — Thor in the dress, Thor eating an ox, the beard under the veil. The pin is not in his account. The pin is not a punchline; it is what made the comedy work. Hold the distinction without correcting him. The archive has the record.
+
+> *Revised `desc`:* Someone on the road is telling the story of Þrymr's hall as pure comedy: Thor in the dress, Thor eating an ox, the beard under the veil. There is no pin in his telling. But the pin is not a joke. It is what let the joke work.
+
+> *Revised `hint`:* Let him tell it without correcting him (CON, DC 11).
+
+
+### `rkv_03_act5`
+
+> *Original `desc`:* Sweelinck holds the pin between two fingers. He turns it. He sets it down. The plan required this to be in a specific position at a specific moment. It was. Without it, Þrymr sees the beard. The hammer stays in Jötunheim. The myth of Thor retrieving Mjölnir by force requires the comedy to have worked.
+
+> *Revised `desc`:* In the Weimar archive, Archivus Sweelinck holds the pin between two fingers, turns it, and sets it down. The plan needed it in one place at one moment, and it was there. Without it Þrymr sees the beard and the hammer stays in Jötunheim. The tale of Thor taking back Mjölnir by force depends on a comedy that worked.
+
+> *Revised `hint`:* Tell Sweelinck what the pin did (WIS · Insight, DC 11).
+
+
+### `rkv_04_act1`
+
+> *Original `desc`:* In Vafþrúðnismál, Odin won the wisdom contest with the one question only Odin could ask: what did he whisper in Baldr's ear before the funeral pyre? The giant knew he had been speaking to Odin himself and the contest ended. But before the match, Vafþrúðnir was careful enough to carve his best guess and seal it in a stone box. The bone is in the ruin. The archive will receive it sealed. Understand that the bone is not Odin's answer — it is a giant's guess at Odin's answer. The difference determines how it is filed.
+
+> *Revised `desc`:* Odin won the contest of wisdom with Vafþrúðnir by asking the one question only Odin could ask: what did he whisper in Baldr's ear before the pyre? The giant knew then whom he was speaking to, and the contest ended. But before the match, Vafþrúðnir had carved his best guess at the answer on a bone and sealed it in a stone box. The box is here in the ruin, and the archive is to receive it sealed. It is not Odin's answer. It is a giant's guess at it.
+
+> *Revised `hint`:* Understand what the sealed bone is, and what it is not (WIS · Insight, DC 12).
+
+> *Original `passText`:* The distinction is clear: the sealed guess is evidence that the question was not unknowable to everyone, only unanswerable by anyone other than Odin. Filed as Secret Knowledge Records, not as Revealed Truth. The ravens are watching the box.
+
+> *Revised `passText`:* You see it. The guess proves the question was not beyond everyone's thinking, only beyond anyone's answering but Odin's. It belongs with secret knowledge, not revealed truth. Overhead, the ravens are watching the box.
+
+> *Original `failText`:* The ravens are near the ruin before the distinction is clear. You understand it before they can determine the box's destination on your behalf.
+
+> *Revised `failText`:* The ravens are at the ruin before you have it straight. You work it out just before they can decide where the box goes for you.
+
+
+### `rkv_04_act2`
+
+> *Original `desc`:* Odin's ravens have been following the box since the ruin was opened. They are noting, not attacking. Carry the box without the ravens' attention registering it as significant. A closed box on an ordinary cart is not interesting. A closed box being watched by a carrier who knows what it contains is very interesting.
+
+> *Revised `desc`:* Odin's ravens have followed the box since the ruin was opened. They are watching, not attacking. A closed box on an ordinary cart is dull. A closed box watched over by a carrier who knows what is in it is not.
+
+> *Revised `hint`:* Carry the box like any other cargo (DEX · Stealth, DC 12).
+
+
+### `rkv_04_act3`
+
+> *Original `desc`:* A Venetian theologian wants to open the box before it is filed. He is writing a treatise on divine secrets. The bone's condition — sealed, unread — is part of its archive value. If he reads it and the guess is close to right, he will carry a dangerous fact for the rest of his life. Explain this without insulting his scholarship. He can read the bone at the archive with appropriate documentation.
+
+> *Revised `desc`:* In Venice a theologian writing a treatise on divine secrets wants to open the box before it is filed, and his agents wait outside. But the bone's sealed, unread state is part of its value, and if he reads it and the guess is close, he will carry a dangerous fact for the rest of his life. He could read it at the archive, properly recorded.
+
+> *Revised `hint`:* Persuade the theologian to read it at the archive instead (CHA · Persuasion, DC 13).
+
+> *Original `passText`:* He considers. The arrangement is actually better for his treatise: he will be documented as the first scholar to read the guess at the archive, with the sealed condition confirmed. His agents stand down. The box continues sealed.
+
+> *Revised `passText`:* He thinks it over and sees it is better for his treatise: he will be on record as the first scholar to read the guess, with its seal confirmed unbroken. His agents stand down, and the box goes on sealed.
+
+> *Original `failText`:* The agents move to take the box. You hold the argument open long enough for the scholar to see the better arrangement. He accepts it, the agents stand down, and the box continues sealed.
+
+> *Revised `failText`:* His agents move for the box. You keep the argument going long enough for him to see the better bargain, and he calls them off.
+
+
+### `rkv_04_act4`
+
+> *Original `desc`:* On the road, you begin to wonder what the answer is. What did Odin whisper in Baldr's ear? The bone is in the box. The box is sealed. Hold the question without opening the box. The curiosity is part of the commission's difficulty.
+
+> *Revised `desc`:* On the road north from Venice, you start to wonder. What did Odin whisper in Baldr's ear? The answer, or a giant's guess at it, is in the box in your hands, and the box is sealed with wax over a cord.
+
+> *Revised `hint`:* Leave the seal alone (WIS · Insight, DC 11).
+
+> *Original `passText`:* The question is interesting. The box is sealed. These are two separate facts. The archive will receive the box sealed, and the answer — if the giant guessed right — will be there when the world is ready for it. You continue north.
+
+> *Revised `passText`:* The question is interesting, and the box is sealed. Those are two separate facts. The archive will receive it sealed, and if the giant guessed right, the answer will be there when the world is ready.
+
+> *Original `failText`:* The box is in your hands. The seal is a wax impression over a cord. You set the box on the road surface and pick it up again. The cord is still tied. You continue.
+
+> *Revised `failText`:* You set the box down on the road and pick it up again. The cord is still tied. You go on.
+
+
+### `rkv_04_act5`
+
+> *Original `desc`:* Sweelinck takes the box and does not open it. He turns it once and reads the outside of the seal. He sets it down. Vafþrúðnir guessed before the match. Whether he guessed right, the archive does not determine. The question is the record: Odin asked what he whispered in Baldr's ear; only Odin could ask this; only Odin knows the answer; a giant guessed and sealed the guess.
+
+> *Revised `desc`:* In the Weimar archive, Archivus Sweelinck takes the box and does not open it. He turns it once, reads the outside of the seal, and sets it down. Vafþrúðnir guessed before the match, and whether he guessed right is not for the archive to find out. Odin asked what he whispered in Baldr's ear, only Odin could ask it, only Odin knows, and a giant guessed and sealed his guess.
+
+> *Revised `hint`:* Tell Sweelinck why the box stays sealed (WIS · Insight, DC 11).
+
+> *Original `failText`:* The box is received. Sweelinck files it without comment. The category is new: Secret Knowledge Records. He opens it with the box still sealed.
+
+> *Revised `failText`:* He takes the box and files it without comment, opening a new category, Secret Knowledge Records, with the box still sealed.
+
+
+### `rkv_05_act1`
+
+> *Original `desc`:* Odin hung on Yggdrasil for nine days and nine nights, wounded by a spear, looking down into the void, until the runes revealed themselves and he took them up screaming. What the world received was the runes in mind and mouth. What was left on the tree was the bark he cut when he inscribed the first runes. A section of Yggdrasil's bark with those first cuttings — dull silver-grey, thicker than ordinary bark, the cuts shallow and exact — was preserved by the well-keeper at Mimir's well. The bark is fragile and the inscriptions are on the inner surface. Understand this before the sea route.
+
+> *Revised `desc`:* Odin hung on Yggdrasil nine days and nine nights, wounded by a spear, looking down into the void, until the runes showed themselves and he took them up screaming. The world received the runes in mind and mouth. What stayed on the tree was the bark he cut when he carved the first of them. The keeper of Mimir's well kept a piece of it: dull silver-grey, thicker than ordinary bark, the cuts shallow and exact on the inner surface. It is fragile, and a sea crossing lies ahead.
+
+> *Revised `hint`:* Understand what you are being trusted with (WIS · Insight, DC 11).
+
+> *Original `passText`:* The bark is not the knowledge. The bark is the physical evidence that the knowledge was acquired at a specific moment on a specific tree by a specific act. The inner surface must be protected. The commission is physical care as much as delivery.
+
+> *Revised `passText`:* The bark is not the knowledge. It is the evidence that the knowledge was won on one tree, at one moment, by one act. Its inner surface has to be protected the whole way, and the care is as much the errand as the delivery.
+
+> *Original `failText`:* The bark is a piece of tree. Then you look at the cuts — the specific depth and angle, the substrate — and understand what it is. The inner surface must not be exposed.
+
+> *Revised `failText`:* At first it is a piece of bark. Then you look at the cuts, their depth and angle, and understand. The inner surface must never be exposed.
+
+
+### `rkv_05_act2`
+
+> *Original `desc`:* The bark requires specific packing and physical care over sea and overland routes. The inscriptions are shallow and the bark is drier than it should be. Get it to Constantinople without the inner surface being exposed to salt air. Both the physical substrate and its content must arrive intact.
+
+> *Revised `desc`:* The bark has to cross the sea and then go overland, and it is drier than it should be, its inscriptions shallow. Salt air on the inner surface would ruin it. The route runs from Ægir's hall to Constantinople.
+
+> *Revised `hint`:* Get the bark across the sea with its inner surface untouched (STR · Athletics, DC 13).
+
+
+### `rkv_05_act3`
+
+> *Original `desc`:* A Byzantine scholar of ancient inscription systems can authenticate the difference between a direct bark inscription and a copy. Another collector has a competing fragment he claims is also an original Yggdrasil inscription. His fragment is a copy — the grain direction and tool marks are wrong. Demonstrate the physical difference before his agents can prevent the authentication from completing.
+
+> *Revised `desc`:* In Constantinople a Byzantine scholar of ancient scripts can tell a bark carved directly from a copy. Another collector claims his own fragment is also an original from Yggdrasil, and his agents are waiting to stop the test. His piece is a copy: the grain and the tool marks are wrong.
+
+> *Revised `hint`:* Show the scholar the difference in the grain (CHA · Persuasion, DC 13).
+
+
+### `rkv_05_act4`
+
+> *Original `desc`:* A travelling Norse scholar at a road inn wants to borrow the bark to verify his translation. He means to make a copy without asking — you can see the vellum already open on his table. Recognize the intent before handing it over.
+
+> *Revised `desc`:* At an inn on the road out of Constantinople, a travelling Norse scholar asks to borrow the bark to check his translation. His vellum is already open on the table. He means to copy it without asking.
+
+> *Revised `hint`:* See what the scholar means to do before you hand it over (WIS · Insight, DC 11).
+
+
+### `rkv_05_act5`
+
+> *Original `desc`:* Sweelinck handles the bark with linen cloth. He does not touch the inner surface. He examines the cuts once, slowly, and sets it down. The nine days on the tree produced the runes. The bark is the nine days. Everything else is the world knowing the runes.
+
+> *Revised `desc`:* In the Weimar archive, Archivus Sweelinck handles the bark through linen and never touches the inner surface. He studies the cuts once, slowly, and sets it down. The nine days on the tree made the runes. This bark is the nine days. Everything after is the world knowing the runes.
+
+> *Revised `hint`:* Tell Sweelinck what the bark is (WIS · Insight, DC 11).
+
+
+### `rkv_06_act1`
+
+> *Original `desc`:* At Þrymr's hall, the priest carried Mjölnir to the 'bride's' lap to consecrate the marriage — standard Norse wedding ceremony. The specific formula he spoke while the hammer was in the air between his hands and the bride's reception was recorded by Loki on a clay tablet immediately after. Loki noticed the gap in the record-keeping. The tablet is the straight account inside the comedy: what the priest said and did in the gap between two sets of hands. Understand the frame before the Alpine crossing.
+
+> *Revised `desc`:* At Þrymr's hall the priest laid Mjölnir in the 'bride's' lap to hallow the marriage, as a Norse wedding requires. Loki wrote down on a clay tablet, straight afterward, the formula the priest spoke while the hammer was in the air between his hands and the bride's. Nobody else thought to record it. The tablet is the plain account inside the comedy: what was said in the gap between two pairs of hands.
+
+> *Revised `hint`:* Understand what the tablet records (WIS · Insight, DC 11).
+
+> *Original `passText`:* The tablet records the blessing formula — the ritual procedure — not the theft. What is being preserved is the liturgical words spoken at the exact moment the plan's timing required them. The commission is the straight account inside the comedy.
+
+> *Revised `passText`:* It records the blessing, not the theft: the ritual words spoken at the very moment the plan needed them. You are carrying the serious part of a comic story.
+
+> *Original `failText`:* The tablet is a clay tablet with writing. Then you read the opening line — the formula spoken while the hammer was in the air — and understand that the straight record is inside the comedy. The archive frame is clear.
+
+> *Revised `failText`:* At first it is a clay tablet with writing on it. Then you read the first line, the words spoken while the hammer was in the air, and understand.
+
+
+### `rkv_06_act2`
+
+> *Original `desc`:* At the Alpine border a customs officer classifies the clay tablet as a religious instrument in active use and moves to impound it for ecclesiastical review. It is not in active use. It is a historical record of a specific event. Name the distinction before the impound order is written.
+
+> *Revised `desc`:* At the Alpine border a customs officer decides the clay tablet is a religious instrument in active use, and moves to impound it for church review. It is not in use. It is a record of something that happened once.
+
+> *Revised `hint`:* Persuade the officer the tablet is a record, not a relic (CHA · Persuasion, DC 12).
+
+> *Original `passText`:* A historical record of a completed event is not a liturgical instrument in active use. The customs officer accepts the distinction with reluctance and lets the tablet through as a document, not a relic.
+
+> *Revised `passText`:* A record of a finished event is not a liturgical instrument. The officer accepts it reluctantly and passes the tablet as a document.
+
+
+### `rkv_06_act3`
+
+> *Original `desc`:* A Roman scholar of pre-Christian blessing rites wants the tablet for three days. Three days misses the archive intake window. He can read it at the archive — offer this arrangement before the collector's agents make the alternative worse.
+
+> *Revised `desc`:* In Rome a scholar of pre-Christian blessing rites wants the tablet for three days, which would miss the archive's intake. A collector's agents are waiting to make him a worse offer. He could read it at the archive instead.
+
+> *Revised `hint`:* See what the scholar really needs for his treatise (WIS · Insight, DC 13).
+
+> *Original `passText`:* The scholar sees the advantage: documented first-reader status at the archive, the sealed condition of the intake confirmed, a better position for his treatise than a private three-day loan. The agents stand down. The tablet continues to Weimar.
+
+> *Revised `passText`:* He sees the advantage: he will be on record at the archive as its first reader, with its condition confirmed, which serves his treatise better than a private loan. The agents stand down, and the tablet goes on to Weimar.
+
+> *Original `failText`:* The agents move. You hold the arrangement open — three days versus archive access with documentation — long enough for the scholar to recognize the better option. He accepts. The tablet continues.
+
+> *Revised `failText`:* The agents move. You keep the offer in front of him, three days against recorded access at the archive, until he sees which is better. He accepts.
+
+
+### `rkv_06_act4`
+
+> *Original `desc`:* Someone on the road retells Þrymskviða as pure comedy. The blessing formula is not in his account. The formula was spoken while the hammer was genuinely in the air between two sets of hands — the moment when it was neither safely delivered nor safely gone. The tablet is the straight account of that moment. Hold the distinction without lecturing.
+
+> *Revised `desc`:* On the road north from Rome someone is telling the story of Þrymr's hall as pure comedy, and the blessing is not in it. But the words were spoken while the hammer was truly in the air between two pairs of hands, neither safely given nor safely gone. The tablet is the account of that moment.
+
+> *Revised `hint`:* Let him tell it without lecturing him (CON, DC 11).
+
+> *Original `passText`:* The comedy is accurate about what was visible. The blessing was the invisible thing at the center. The tablet is the center's account. You continue north.
+
+> *Revised `passText`:* His comedy is right about everything anyone could see. The blessing was the unseen thing at the centre, and the tablet is its account. You go on north.
+
+
+### `rkv_06_act5`
+
+> *Original `desc`:* Sweelinck reads the formula. He reads it twice. He looks up. The blessing was spoken while the hammer was in the air between two sets of hands. The priest spoke the words. Thor received the hammer. The words are what made the moment a moment — not comedy, not violence, but the ritual that held both.
+
+> *Revised `desc`:* In the Weimar archive, Archivus Sweelinck reads the formula twice and looks up. It was spoken while the hammer was in the air between two pairs of hands. The priest said the words, and Thor took the hammer. The words made that moment what it was: not comedy, not violence, but the ritual that held both.
+
+> *Revised `hint`:* Tell Sweelinck what the words did (WIS · Insight, DC 11).
 
 
 ---
