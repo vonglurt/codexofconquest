@@ -220,8 +220,8 @@ draft that added deltas by hand was wrong on four rows.
 
 | Measure | Start of day | Now |
 |---|---:|---:|
-| Arcs through the pass | 0 | 157 (+10 ADA titles) |
-| Fields written by textpack | 0 | 2,622 (sum of the apply receipts) |
+| Arcs through the pass | 0 | 163 (+10 ADA titles) |
+| Fields written by textpack | 0 | 2,665 (sum of the apply receipts) |
 | Quests | 2,853 | 2,723 (130 twins retired: §TEXT-03 65, §TEXT-05 65) |
 | Arcs (textpack rule) | 2,703 (old rule) | 644 |
 | Quests with DC in `desc` | 267 | **0** (162 by rewrite, 105 retired with the twins) |
@@ -1294,6 +1294,32 @@ $ npm run check:walk --prefix src -- --jobs 1                       ✓ 46/46 (b
 ```
 
 The fields in full are in Appendix Y.
+
+### IV-AG. Thirty-second pass — Egil's Saga, `rix_01` to `rix_06` (2026-12-03)
+
+Next by census: `rix` (Egil's Saga — Head-Ransom at York, Arinbjarnarkviða, Sonatorrek, Ásgerðr's
+inheritance), 55 quests, none with a `hint`. 30 quests, **43 fields**: 30 hints, 6 `desc`,
+7 `failText`; no `passText` changed.
+
+Four road acts (`rix_03_act4`, `rix_04_act4`, `rix_05_act4`, `rix_06_act4`) opened on a fragment ("The
+Alpine road, north of Venice.") and ended "Keep moving."; their `failText`s read "The thinking is not
+part of the delivery", a designer's note to himself. Each now opens on a sentence and its failure
+costs half a day spent turning the document over. `rix_02_act1`'s and `rix_02_act4`'s failures broke
+the arc the next act continues (Egil finds the token himself; Egil goes in unprepared) and now set
+the next act up instead. `rix_04_act1` triggers at York but put the clerk "at Winchester": he is now
+at York, up from Winchester, and act 2's "southern road" is the road south from York.
+
+**§TEXT-11 (c), third book.** `rix`'s off-frame `npc`s were mostly not Grimani but the York node's
+resident: 29 `isaac_of_york` (Scott's Isaac, whom no `rix` text names), 2 `alvise_grimani`, 2
+`brother_konstantinos_ist`, 2 `fra_bernardo_rom` → `archivus_sweelinck`. Grimani left: 255.
+
+```
+$ ./bin/api textpack apply build/textpack/rix-a.edit.txt            ✓ written 43 · autoSaved
+$ ./bin/api put quest <id> npc=archivus_sweelinck                   ×35
+$ npm run check:walk --prefix src -- --jobs 1                       ✓ 46/46 (badge 40,254 → 40,284 first)
+```
+
+The fields in full are in Appendix Z.
 
 ## V. Considerations
 
@@ -10297,6 +10323,211 @@ Every changed field, original then revised. A `hint` had no original.
 > *Original `passText`:* The records are shelved. The monument's inflation is documented. The full history is now visible.
 
 > *Revised `passText`:* The records are shelved. The monument's inflation is documented, and the Song of Roland's shelf is complete.
+
+## Appendix Z — thirty-second pass, Egil's Saga `rix_01` to `rix_06`
+
+Every changed field, original then revised. A `hint` had no original.
+
+### `rix_01_act1`
+
+> *Revised `hint`:* Take the scroll and match Egil's calm (WIS · Insight, DC 14).
+
+
+### `rix_01_act2`
+
+> *Revised `hint`:* Walk the corridor as if you carry nothing worth asking about (CHA · Deception, DC 14).
+
+
+### `rix_01_act3`
+
+> *Revised `hint`:* Get past the man from the alcove (STR · Athletics, DC 12).
+
+
+### `rix_01_act4`
+
+> *Revised `hint`:* Reach Arinbjörn before the hall door is fully open (CON, DC 12).
+
+
+### `rix_01_act5`
+
+> *Revised `hint`:* Watch the agent at the back of the hall (WIS · Perception, DC 12).
+
+
+### `rix_02_act1`
+
+> *Revised `hint`:* Take what the raven brought before Egil turns round (WIS · Perception, DC 12).
+
+> *Original `failText`:* You hold the token for a moment and then set it on the table beside the lamp, meaning to think about it. In the morning Egil finds it himself and is furious that you didn't wake him. You lost the window in which the token could do its work.
+
+> *Revised `failText`:* You hesitate, and the raven shifts on the sill as if to go. You reach again before it does, and this time your hand is steady.
+
+
+### `rix_02_act2`
+
+> *Revised `hint`:* Work out what the seal itself can do (WIS · Insight, DC 13).
+
+
+### `rix_02_act3`
+
+> *Revised `hint`:* Cross the corridor as someone on a dull errand (DEX · Stealth, DC 13).
+
+
+### `rix_02_act4`
+
+> *Revised `hint`:* Persuade Egil to trust a message you cannot source (CHA · Persuasion, DC 12).
+
+> *Original `failText`:* Egil is unconvinced. He goes to the recitation without the counter-move prepared. Arinbjörn has to improvise a counter-argument without the counter-evidence. The hearing is delayed one day instead of three.
+
+> *Revised `failText`:* Egil is not convinced. He hands the strip back and goes to wait for dawn. If the seal is to be shown at the first bell, you will have to show it yourself.
+
+
+### `rix_02_act5`
+
+> *Revised `hint`:* Read the agent as he weighs the seal (WIS · Insight, DC 11).
+
+
+### `rix_03_act1`
+
+> *Revised `hint`:* Understand why a corrected draft is worth more than a fair copy (WIS · Insight, DC 12).
+
+
+### `rix_03_act2`
+
+> *Revised `hint`:* Persuade the skald to wait for the archive's copy (CHA · Persuasion, DC 12).
+
+
+### `rix_03_act3`
+
+> *Revised `hint`:* Keep the scroll case from Gunnhildr's agent (STR · Athletics, DC 12).
+
+
+### `rix_03_act4`
+
+> *Original `desc`:* Three days east of Birka, the road to Weimar. The scroll is in the case. The corrections are inside. Egil composed this for a man who was already at a distance that felt like permanent absence — Arinbjörn had sailed to Norway and could no longer be reached. The praise poem for a living man, written when the distance became what permanent absence would feel like. Keep moving.
+
+> *Revised `desc`:* Three days east of Birka, on the road to Weimar, the scroll is in its case with the corrections inside. Egil made this poem for a man already so far away that the distance felt like death. Arinbjörn had sailed to Norway and could no longer be reached, and it is praise for a living friend, written when his absence began to feel permanent.
+
+> *Revised `hint`:* Keep your mind on the road and the case sealed (WIS · Insight, DC 11).
+
+> *Original `failText`:* You think about the corrections on the road — what he crossed out, what he rewrote at the bottom. The thinking is not part of the delivery.
+
+> *Revised `failText`:* You spend the road turning the corrections over in your mind, what he struck through and what he wrote again, and lose half a day to it.
+
+
+### `rix_03_act5`
+
+> *Revised `hint`:* Tell Sweelinck what the corrections record (WIS · Insight, DC 10).
+
+
+### `rix_04_act1`
+
+> *Original `desc`:* Æthelstan's court clerk at Winchester hands over the compensation document. The silver chests have been moved, the compensation has been paid, the legal obligation has been settled. Two chests of silver — extraordinary for a battle death. The document names Þórólf's death at Vínheiðr, specifies the amount, and contains a settlement clause that acknowledges the king's responsibility. That acknowledgment is unusual. Standard compensation for a battle death does not require acknowledgment of fault.
+
+> *Revised `desc`:* At York, Æthelstan's court clerk, up from Winchester, hands over the compensation document. The silver chests have gone and the debt is settled: two chests of silver, extraordinary for a death in battle. The document names Þórólf's death at Vínheiðr, states the sum, and carries a settlement clause in which the king accepts responsibility. That is unusual. A battle death does not ordinarily need any admission of fault.
+
+> *Revised `hint`:* Understand what the archive wants from this document (WIS · Insight, DC 11).
+
+> *Original `failText`:* You take the document. The distinction between a receipt and an acknowledgment settles on the road south when you read the settlement clause carefully.
+
+> *Revised `failText`:* You take the document. Only on the road south, reading the clause properly, do you see the difference between a receipt and an admission.
+
+
+### `rix_04_act2`
+
+> *Original `desc`:* An English cleric on the southern road has read the document in passing and wants to understand why Æthelstan acknowledged responsibility for a death in battle. Standard compensation does not require it. His question is precise and partly correct — the language is unusual. He has a point. The document travels to the archive regardless.
+
+> *Revised `desc`:* On the road south from York an English cleric who has glimpsed the document wants to know why Æthelstan admitted responsibility for a death in battle, when ordinary compensation asks for no such thing. His question is precise and half right: the language is unusual. The document goes to the archive all the same.
+
+> *Revised `hint`:* Persuade the cleric the archive is where his question belongs (CHA · Persuasion, DC 12).
+
+
+### `rix_04_act3`
+
+> *Revised `hint`:* Decline the Venetian collector (CHA · Persuasion, DC 13).
+
+
+### `rix_04_act4`
+
+> *Original `desc`:* The Alpine road, north of Venice. Three days to Weimar. The document is in the sealed wallet. Æthelstan paid what was owed. Þórólf is still dead. The silver is buried somewhere in Iceland. The settlement clause acknowledged the king's responsibility and completed the legal obligation and left everything else exactly as it was. Keep moving.
+
+> *Revised `desc`:* On the Alpine road north of Venice, three days from Weimar, the document is in its sealed wallet. Æthelstan paid what was owed, and Þórólf is still dead. The silver is buried somewhere in Iceland. The clause admitted the king's responsibility, settled the obligation, and left everything else exactly as it was.
+
+> *Revised `hint`:* Keep your mind on the road and the wallet sealed (WIS · Insight, DC 11).
+
+> *Original `failText`:* You think about the settlement clause on the road north — what it would cost a king to write that sentence, and what it cost to not write it differently. The thinking is not part of the delivery.
+
+> *Revised `failText`:* You spend the road north on that clause, on what it cost a king to write that sentence and what it would have cost to write it otherwise, and lose half a day to it.
+
+
+### `rix_04_act5`
+
+> *Revised `hint`:* Tell Sweelinck why the clause is the document (WIS · Insight, DC 10).
+
+
+### `rix_05_act1`
+
+> *Revised `hint`:* Understand why the account of the poem matters (WIS · Insight, DC 12).
+
+
+### `rix_05_act2`
+
+> *Revised `hint`:* Persuade the scholar the two documents travel apart (CHA · Persuasion, DC 12).
+
+
+### `rix_05_act3`
+
+> *Revised `hint`:* Persuade the Byzantine scholar to wait until after deposit (CHA · Persuasion, DC 13).
+
+
+### `rix_05_act4`
+
+> *Original `desc`:* West from Constantinople, three weeks to Weimar. The account is in the wallet. Þorgerðr is at Borg farm. Egil is still alive, composing occasional verse, going blind. The poem he composed in three days in darkness because his daughter said she would live is in circulation. The conditions under which it was composed are in your wallet. Keep moving.
+
+> *Revised `desc`:* West from Constantinople, three weeks from Weimar, the account is in your wallet. Þorgerðr is at Borg, and Egil is still alive there, making the odd verse and going blind. The poem he made in three days of darkness, because his daughter said she would live if he did, is known everywhere. How it came to be made is in your wallet.
+
+> *Revised `hint`:* Keep your mind on the road and the account sealed (WIS · Insight, DC 11).
+
+> *Original `failText`:* You think about the six stanzas on the road west — what Þorgerðr said when she arrived, what Egil said back, how it began. The thinking is not part of the delivery.
+
+> *Revised `failText`:* You spend the road west on the six stanzas, on what Þorgerðr said when she came and what Egil said back, and lose half a day to it.
+
+
+### `rix_05_act5`
+
+> *Revised `hint`:* Tell Sweelinck how the poem began (WIS · Insight, DC 10).
+
+
+### `rix_06_act1`
+
+> *Revised `hint`:* Understand what the archive wants from the ruling (WIS · Insight, DC 12).
+
+
+### `rix_06_act2`
+
+> *Revised `hint`:* Persuade the Norwegian scholar to apply after deposit (CHA · Persuasion, DC 12).
+
+
+### `rix_06_act3`
+
+> *Revised `hint`:* Persuade the church official to let the ruling travel first (CHA · Persuasion, DC 13).
+
+
+### `rix_06_act4`
+
+> *Original `desc`:* North from Rome, five days to Weimar. The ruling is in the sealed wallet. Ásgerðr received her inheritance. Egil won it through legal argument, which is more characteristic of him than his reputation as a berserk skald suggests. The underlined passage created a precedent. Keep moving.
+
+> *Revised `desc`:* North from Rome, five days from Weimar, the ruling is in your sealed wallet. Ásgerðr has her inheritance. Egil won it by argument, which is more like him than his name as a berserk poet suggests, and the underlined passage made a precedent.
+
+> *Revised `hint`:* Keep your mind on the road and the wallet sealed (WIS · Insight, DC 11).
+
+> *Original `failText`:* You think about the underlined passage on the road north — the three-step argument, how the logic assembled itself. The thinking is not part of the delivery.
+
+> *Revised `failText`:* You spend the road north on the underlined passage, on the three steps and how they fit together, and lose half a day to it.
+
+
+### `rix_06_act5`
+
+> *Revised `hint`:* Tell Sweelinck why the case is still cited (WIS · Insight, DC 10).
 
 
 ---
