@@ -221,7 +221,7 @@ draft that added deltas by hand was wrong on four rows.
 | Measure | Start of day | Now |
 |---|---:|---:|
 | Arcs through the pass | 0 | 66 (+10 ADA titles) |
-| Fields written by textpack | 0 | 1,148 (sum of the apply receipts) |
+| Fields written by textpack | 0 | 1,195 (sum of the apply receipts) |
 | Quests | 2,853 | 2,723 (130 twins retired: §TEXT-03 65, §TEXT-05 65) |
 | Arcs (textpack rule) | 2,703 (old rule) | 644 |
 | Quests with DC in `desc` | 267 | **0** (162 by rewrite, 105 retired with the twins) |
@@ -232,6 +232,7 @@ draft that added deltas by hand was wrong on four rows.
 | Hints in the old form `STAT Skill DC n.` | 48 | 17, all in the dead `blq_05`–`blq_10` stubs |
 | Hints leading with the check (`Skill DC n — …`) | 195 | 0 |
 | Player text with a stat-block fight (§TEXT-06a) | 59 | 0 |
+| `failText`s the game can never show (D29) | — | 187 quests, marked in packs |
 | Prefixed skill names | 4 | 0 |
 | `check:walk` gates | 45 | 46 (`check:textpack`) |
 
@@ -740,6 +741,64 @@ statblocks 0 · act-in-body 0
 $ npm run check:walk --prefix src -- --jobs 1              ✓ 46/46
 ```
 
+### IV-R. Seventeenth pass — the Birka originals (2026-12-02)
+
+The five hand-written Birka arcs §TEXT-01 had deferred: `quest_wis` (8 quests), `quest_alch` (7),
+`quest_spark` (5), `quest_spark2` (5), `quest_wm` (5). **47 fields** (commit `239dc5b8` says 52;
+the receipts are 17 + 9 + 16 + 5). Their descriptions were already in the house voice; their
+defect was the other end of the quest.
+
+**Status lines where the payoff should be.** The pipeline had filled `passText` and `failText`
+with progress reports:
+
+> *Original `quest_wis_01` passText:* I was waiting for someone to notice. Silas Vance rope-calloused hands have been read. The gap is found.
+> *Original failText:* Silas Vance at the Tilbury third berth has not been read yet. WIS Insight DC 13 required.
+>
+> *Revised passText:* 'I was waiting for someone to notice.' Silas Vance puts the bolt down, the way a sailor coils a line. He has never sold cloth in his life, and now someone knows it.
+> *Revised failText:* Silas Vance sells you a yard of cloth you did not want, smiling, and the performance holds. The mask is good today.
+
+Each revised fail lets the other side win a round (P6), and each pass pays off the `desc`'s plant
+(P5): the rope calluses, Dorit's hand on the ledger, the navigator Keel never mentions.
+
+**The bookend (P8).** `quest_wis_00`'s `passText` was *"The laws worked whether or not anyone
+wanted them to."* — the line the arc's last quest says. It now opens the portfolio on "six laws,
+six places", and `quest_wis_07` turns the opening line: *"He was right. That is why they
+scattered it … And that is why scattering it did not work."*
+
+**Smaller repairs.** `quest_alch_01` never said the shepherd was Roen; it does now.
+`quest_alch_05`'s *"He dived in for a stranger stone without hesitation"* is a harbor diver who
+will not take a coin. `quest_spark2_01`'s garbled *"the animal must be. It is sitting on my pen."*
+is a sentence the Commissioner breaks off. `quest_spark_04` lost *"This is a who done it."*
+`quest_spark_03` and five live `blq` hints still had the two-skill old form ("WIS Medicine or
+Nature DC 13."); they name the bit's stat now (D24).
+
+**`quest_wm` gets prose, not payoffs (D28).** The Weimar arc's descriptions were stage
+directions ("Gain access.", "Read all three."); they are prose now, facts unchanged (the
+unredacted personnel file is checked against `wmDoc3Unredacted`). None of the five has a
+`passText`, and none was added: the arc completes on flags the archive panel sets, and the panel
+narrates the documents itself. A `passText` would repeat it.
+
+**A failText nobody reads (D29).** The engine displays `failText` in exactly one place,
+`_resolveQuestUQF`, which only runs for a UQF quest with a `skill_check` bit. **187 quests in 108
+arcs** carry a `failText` that can never appear: 110 side quests, 40 epics, 7 mains, and the 30
+legacy `blq` stubs. This pass skipped the unshown ones (`quest_alch`'s travel quests, all of
+`quest_wm`), and the textpack now says so in each quest's context line:
+
+```
+#ctx side · … · before: quest_alch_02 · failText unshown (no skill_check bit)
+```
+
+`check:textpack`'s selftest gained the check (20/20). The server reads `textpack.js` at start, so
+the marker reaches server pulls after the next `make wbapi`; offline pulls have it already.
+
+```
+$ ./bin/api textpack apply build/textpack/quest_wis.edit.txt     ✓ written 17
+$ ./bin/api textpack apply build/textpack/quest_alch.edit.txt    ✓ written 9
+$ ./bin/api textpack apply build/textpack/spark-all.edit.txt     ✓ written 16
+$ ./bin/api textpack apply build/textpack/quest_wm.edit.txt      ✓ written 5
+$ npm run check:walk --prefix src -- --jobs 1                    ✓ 46/46
+```
+
 ## V. Considerations
 
 1. **Text is interface.** The field table is written per moment of play, not per quest. A
@@ -806,6 +865,8 @@ agent under the directive, or the data (when the game's own fields settled it).
 | D25 | A repair that is uniform across many arcs is drafted by rule and shipped only after every changed sentence and every changed token is read | agent | 123 one-arc packs for one substitution would cost more and read less carefully; the rule alone made 20 errors in draft | 293 fields; draft errors listed in §IV-O, all fixed before apply |
 | D26 | A hint's skill: the bit's if named; else the hint's own if it belongs to the bit's ability; else the ability's default | agent | the roll prints the bit; a skill of another ability teaches the player a roll that never happens; "Dialogue" is not among the corpus's skills | 14 re-chosen skills, 3 DCs corrected, in §IV-P |
 | D27 | Body text names places, people and documents, not acts or arc ids; titles' series labels and Sweelinck's filing cross-references keep theirs | agent | the player sees quests, not acts; a shelf mark is in-world only in the archivist's mouth | 11 act references and 6 arc-id citations rewritten; ~150 titles and the filing lines untouched |
+| D28 | An arc whose completion is narrated by its own panel gets prose descriptions but no new `passText` | agent | `quest_wm` completes on flags the Weimar archive panel sets, and the panel narrates each document | five `desc`s rewritten, zero `passText`s added |
+| D29 | `failText` on a quest with no UQF `skill_check` bit is not edited, and the textpack marks it | agent + data | `_resolveQuestUQF` is the only place `failText` is displayed | 187 quests; `#ctx … · failText unshown` |
 
 ## VII. Conclusion
 
