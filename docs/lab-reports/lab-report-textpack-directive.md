@@ -220,8 +220,8 @@ draft that added deltas by hand was wrong on four rows.
 
 | Measure | Start of day | Now |
 |---|---:|---:|
-| Arcs through the pass | 0 | 112 (+10 ADA titles) |
-| Fields written by textpack | 0 | 2,116 (sum of the apply receipts) |
+| Arcs through the pass | 0 | 118 (+10 ADA titles) |
+| Fields written by textpack | 0 | 2,194 (sum of the apply receipts) |
 | Quests | 2,853 | 2,723 (130 twins retired: §TEXT-03 65, §TEXT-05 65) |
 | Arcs (textpack rule) | 2,703 (old rule) | 644 |
 | Quests with DC in `desc` | 267 | **0** (162 by rewrite, 105 retired with the twins) |
@@ -1049,6 +1049,44 @@ $ npm run check:walk --prefix src -- --jobs 1                       ✓ 46/46 (b
 ```
 
 The texts in full are in Appendix Q.
+
+### IV-Y. Twenty-fourth pass — the Shah-Nameh, `kya_c1` to `kya_c6` (2026-12-03)
+
+First source book after the Ramayana, chosen by census: `kya` had the most quests without a `hint`
+(60 of 60). Unlike ADA these arcs are written; the pass is wording and stub repair, not writing.
+30 quests, **78 fields**: 30 new hints, 30 `desc`, 18 `failText`; no title or `passText` changed.
+
+| Arc | Artifact carried | Act 5 filing (unchanged) |
+|---|---|---|
+| `kya_c1` | five Great Mongol Shah-Nameh folios, Kavah's apron | Ilkhanid Manuscript Records — Shah-Nameh, Kavah Episode |
+| `kya_c2` | the two-falls commentary, four annotations in three hands | Legal Questions of Uncertain Provenance |
+| `kya_c3` | the Fire Chain Scroll, 88 keepers | Fire Custody Chain, Siddeh Origin |
+| `kya_c4` | the First Lesson Parchment, demon script and transcription | Teaching Documents Under Duress |
+| `kya_c5` | the Zábulistán Chronicle, the queen named | Unnamed Women, Volume I |
+| `kya_c6` | the guild ledger of the banner, six dynasties | Derafsh Kaviani Material Records |
+
+**Stub repair.** (1) Every `desc` opened with a place fragment ("Weimar Archive. Archivus
+Sweelinck…", "Black Sea coastal road."); each now opens on a sentence (P2). (2) Five `failText`s
+promised a second check the quest does not run — "Investigation DC 11 to describe the category
+system", "Athletics DC 11 to recover", "Persuasion DC 12 at the magistrate's table", "a second
+argument … convinces him", "On failure of both" — rewritten as the outcome only. (3) `kya_c1a2`
+said the rider "overtakes them"; now "you".
+
+**Hint skills (D26).** Default per stat, except where the beat names another skill of the same
+ability: `kya_c1a3` Deception (the pages pass as correspondence), `kya_c1a4` Religion (the
+religious classification), `kya_c2a3` Sleight of Hand (the folio taken from a hand), `kya_c5a2`
+Perception (spotting the handler), History on the archive acts and two INT acts that read a record.
+
+**D31, four.** `kya_c1a4` and `kya_c4a4` ("Balkan road") trigger at `CON`: written as the road north
+out of Constantinople. `kya_c2a4` ("Jalayirid-Byzantine borderland") at `TBZ`: the western road
+outside Tabriz. `kya_c6a4` ("northern road through Hungary") at `DBV`: Ragusa's land gate.
+
+```
+$ ./bin/api textpack apply build/textpack/kya-c1-6.edit.txt         ✓ written 78 · autoSaved
+$ npm run check:walk --prefix src -- --jobs 1                       ✓ 46/46 (badge 39,949 → 40,009 first; one-line entries split in three)
+```
+
+The fields in full are in Appendix R.
 
 ## V. Considerations
 
@@ -7779,6 +7817,351 @@ Seeds as in Appendix L: a place in `desc`, the two generic sentences, no `hint`.
 > *Revised `passText`:* "Every other paper is about what someone was. This one's about a man who chose, and paid for it on both sides." Sweelinck files it under The Final Document, and closes the cabinet.
 >
 > *Revised `failText`:* He files it under Defectors. The collection ends with a man being called a name.
+
+## Appendix R — twenty-fourth pass, Shah-Nameh `kya_c1` to `kya_c6`
+
+Every changed field, original then revised. A `hint` had no original.
+
+### `kya_c1a1`
+
+> *Original `desc`:* Trebizond harbor district, 1367. Genoese trader Bartolomeo has five folios from the dispersed Great Mongol Shah-Nameh — the section depicting Feridún's defeat of the serpent-king Zohák and the raising of the blacksmith's leather apron as the emblem of Persian kingship. He paid the cost of a good horse. Two Jalayirid merchants have been asking about the folios since he acquired them. They are watching the warehouse. He needs a scholarly buyer who will take them cleanly before the Jalayirid agents press their claim.
+
+> *Revised `desc`:* Bartolomeo the Genoese keeps a warehouse on Trebizond's harbour, and in it five folios from the dispersed Great Mongol Shah-Nameh. They show Feridún's defeat of the serpent-king Zohák, and the blacksmith's leather apron raised as the banner of Persian kingship. He paid the price of a good horse for them. Two Jalayirid merchants have been asking about them ever since, and now they watch the warehouse. He needs a scholarly buyer who will take the folios cleanly before the Jalayirids press their claim.
+
+> *Revised `hint`:* Convince Bartolomeo you are the buyer the folios need (CHA · Persuasion, DC 12).
+
+> *Original `failText`:* He hesitates, citing the Jalayirid offer price. A second argument about the document's political sensitivity — a craftsman's apron as the symbol of legitimate rule — convinces him. The folios are handed over under scrutiny.
+
+> *Revised `failText`:* He hesitates over the Jalayirid price, and only parts with the folios once you point out what a craftsman's apron raised against a king would mean in a Jalayirid court. He hands them over watching every fold of the leather.
+
+
+### `kya_c1a2`
+
+> *Original `desc`:* Black Sea coastal road. One of the Jalayirid merchants has sent a fast rider after you with two armed companions. The rider overtakes them on the coastal road and demands the pages be shown — claiming they are property of the Sultan. He is not violent but has two armed companions backing the claim. The question is whether this is a state seizure or a private commercial dispute.
+
+> *Revised `desc`:* On the coast road out of Trebizond a fast rider overtakes you with two armed companions. He was sent by one of the Jalayirid merchants, and he demands to see the pages, which he says belong to the Sultan. He is not violent, but the two men behind him are armed. Whether this is a state seizure or a private quarrel decides what you owe him.
+
+> *Revised `hint`:* Tell a state seizure from a private claim (WIS · Insight, DC 12).
+
+> *Original `failText`:* The men do not accept the argument. Two armed companions move to enforce. They yield when the cost of the road fight becomes clear.
+
+> *Revised `failText`:* The men will not accept the argument, and the two companions move to take the pages. They back off once a fight on the road starts to look expensive.
+
+
+### `kya_c1a3`
+
+> *Original `desc`:* Constantinople, Byzantine scholar quarter. Nikephoros Gregoras's student — a young paleographer — examines the five pages. He recognizes the Great Mongol Shah-Nameh's distinctive style immediately and is astounded. He explains what the images mean: the blacksmith's apron as the emblem of just rule, raised against a serpent-king. A Genoese merchant guild representative is watching his house. Word has spread that the pages are in Constantinople. The guild wants a finder's fee before the pages leave the city.
+
+> *Revised `desc`:* In the Galata quarter of Constantinople, a young paleographer who studied under Nikephoros Gregoras turns the five pages over. He knows the Great Mongol Shah-Nameh's style at once, and he is astounded. He explains the images to you: the blacksmith's apron as the emblem of just rule, raised against a serpent-king. Word has spread that the pages are in the city, and a Genoese guild representative is watching his house. The guild wants a finder's fee before the pages leave Constantinople.
+
+> *Revised `hint`:* Get the pages past the guild representative as ordinary correspondence (CHA · Deception, DC 12).
+
+> *Original `failText`:* The guild representative spots the leather wrapping. He demands a finder's fee of forty silver pieces or a formal delay. The fee is paid and the pages leave Constantinople with a guild receipt attached.
+
+> *Revised `failText`:* The representative spots the leather wrapping and demands forty silver pieces or a formal delay. You pay, and the pages leave Constantinople with a guild receipt tied to them.
+
+
+### `kya_c1a4`
+
+> *Original `desc`:* Balkan mountain road. A local lord has imposed a checkpoint — plague-related road closures in 1367 have given him grounds for document inspection. Religious manuscripts are exempt from his toll; commercial goods are taxed. The five folios from the Shah-Nameh could be classified either way: Persian religious epic or commercial manuscript trade goods.
+
+> *Revised `desc`:* On the road north out of Constantinople, a local lord has set up a checkpoint. The plague closures of 1367 give him grounds to inspect documents. Religious manuscripts pass free and trade goods pay toll. The five folios could be either: a Persian sacred epic, or merchandise.
+
+> *Revised `hint`:* Show the lord the religious content of the folios (INT · Religion, DC 12).
+
+> *Original `failText`:* He classifies them as commercial goods. Toll: thirty gold pieces. Paid under protest, the receipt noting the religious content disputed.
+
+> *Revised `failText`:* He classifies the folios as trade goods and charges thirty gold pieces. You pay under protest, and the receipt records that the religious content was disputed.
+
+
+### `kya_c1a5`
+
+> *Original `desc`:* Weimar Archive. Archivus Sweelinck receives the five folios. He examines the lapis lazuli and gold work, the depictions: Kavah tearing the blood-register before Zohák's court; the apron raised on the javelin-point; crowds rallying to the banner; Feridún binding the serpent-king in the mountain cave. He asks: this banner — raised by a blacksmith against a serpent-king — what do you think it means?
+
+> *Revised `desc`:* In the Weimar archive, Archivus Sweelinck lays out the five folios and studies the lapis and gold. They show Kavah tearing up the register of blood before Zohák's court, the apron raised on a javelin point, the crowds rallying to it, and Feridún chaining the serpent-king in a mountain cave. He asks what you think it means, a banner raised by a blacksmith against a serpent-king.
+
+> *Revised `hint`:* Tell Sweelinck what the blacksmith's banner means (INT · History, DC 10).
+
+> *Original `failText`:* Sweelinck receives the folios without the framing. He files them under Persian manuscript trade, Ilkhanid period. The political charge is noted as a secondary observation.
+
+> *Revised `failText`:* Sweelinck takes the folios without your reading of them and files them under Persian manuscript trade, Ilkhanid period. The political charge goes in as a secondary note.
+
+
+### `kya_c2a1`
+
+> *Original `desc`:* Nishapur, the legal scholar Hassan ibn Mansur's study. He has kept a Pahlavi legal commentary on single combat for eleven years — fourteen folios with two contradictory annotations on the same page. The older annotation confirms the two-falls custom predates Firdusi; the newer annotation denies it can be verified and calls the first annotation false. The text itself does not say when the custom originated. He wants to know if you understand what is being carried.
+
+> *Revised `desc`:* In his study in Nishapur, the legal scholar Hassan ibn Mansur has kept a Pahlavi commentary on single combat for eleven years. It is fourteen folios with two annotations on the same page that contradict each other. The older one says the custom of the two falls is older than Firdusi. The newer one says nobody can know that, and calls the older note false. The text itself never says when the custom began. Hassan wants to know whether you understand what you would be carrying.
+
+> *Revised `hint`:* Show Hassan you understand what the folio holds (WIS · Insight, DC 12).
+
+
+### `kya_c2a2`
+
+> *Original `desc`:* A Jalayirid customs inspector at a caravanserai checkpoint on the road west from Nishapur. He is thorough and not hostile — he taxes commercial manuscripts at three percent of value. Scholarly documents travel free. He wants to open the folio to verify its nature. The Combat Custom Folio contains a legal commentary on Persian single combat customs.
+
+> *Revised `desc`:* At a caravanserai on the road west from Nishapur, a Jalayirid customs inspector asks to open your pack. He is thorough but not hostile. Commercial manuscripts pay three parts in a hundred of their value, and scholarly documents travel free. He wants to open the folio to see which it is. Inside is a legal commentary on Persian customs of single combat.
+
+> *Revised `hint`:* Persuade the inspector the folio is scholarship, not merchandise (CHA · Persuasion, DC 12).
+
+
+### `kya_c2a3`
+
+> *Original `desc`:* Tabriz, Jalayirid scholar quarter. Mahmud al-Kashani has been waiting for this folio since he heard it was in Nishapur. He opens it to the disputed page and adds a note in red ink beneath the older annotation: 'The custom is here — line 47. See Arsacid ref. M.K. 1367.' He turns to hand the folio back, satisfied. His colleague Yusuf raises his voice: 'You are annotating the question as though you have answered it. You have not.' They begin arguing. The folio is still in al-Kashani's hand.
+
+> *Revised `desc`:* In Tabriz's scholar quarter, Mahmud al-Kashani has been waiting for this folio since he heard it was in Nishapur. He opens it to the disputed page and writes in red ink under the older note: 'The custom is here — line 47. See Arsacid ref. M.K. 1367.' His colleague Yusuf raises his voice: 'You are annotating the question as though you had answered it.' They start arguing, and the folio is still in al-Kashani's hand.
+
+> *Revised `hint`:* Get the folio back before the argument turns physical (DEX · Sleight of Hand, DC 13).
+
+
+### `kya_c2a4`
+
+> *Original `desc`:* Jalayirid-Byzantine borderland. Three men stop you on the road. They are hired — working for a Persian courtier who would prefer the folio destroyed. He is not interested in the scholarly question. He is interested in the Shah-Nameh's reputation: if Rustem invented the law, the poem's greatest hero committed a procedural fraud against a dying son, and that answer is worse than no answer. One of the men carries a letter authorizing payment for 'the return of a certain folio to its rightful owners.'
+
+> *Revised `desc`:* Outside Tabriz on the western road, three hired men stop you. Their employer is a Persian courtier who wants the folio destroyed. He has no interest in the scholarly question, only in the poem's good name. If Rustem invented the law, then the Shah-Nameh's greatest hero cheated his dying son, and that answer is worse than none. One of the three carries a letter authorising payment for 'the return of a certain folio to its rightful owners.'
+
+> *Revised `hint`:* Keep the folio from the three men (STR · Athletics, DC 12).
+
+> *Original `failText`:* The men get the pack briefly before you recover it. The folio is intact. The destruction-order letter still found on one man.
+
+> *Revised `failText`:* The men get the pack away from you for a moment before you take it back. The folio is unharmed, and the letter is still on one of them.
+
+
+### `kya_c2a5`
+
+> *Original `desc`:* Weimar Archive. Archivus Sweelinck opens the folio. He reads both original annotations, the customs clearance, and al-Kashani's red-ink ruling. He reads the folio's text carefully for several minutes. Then he reads it again. The text describes the two-falls custom but does not date it. The Arsacid reference the older note cites does not appear in any concordance he has.
+
+> *Revised `desc`:* In the Weimar archive, Archivus Sweelinck opens the folio and reads both of the old annotations, the customs clearance, and al-Kashani's red-ink ruling. Then he reads the text itself, twice. It describes the two-falls custom without dating it. The Arsacid reference the older note cites is in no concordance he owns.
+
+> *Revised `hint`:* Help Sweelinck decide what the folio can and cannot prove (INT · History, DC 11).
+
+> *Original `failText`:* Filed under Persian legal manuscripts, single combat, provenance uncertain. The contradictory annotations noted but without the methodological framing.
+
+> *Revised `failText`:* He files it under Persian legal manuscripts, single combat, provenance uncertain. The contradictory annotations are noted without saying why they matter.
+
+
+### `kya_c3a1`
+
+> *Original `desc`:* Yazd, Azar Yazdan fire temple. Bahram Yazdi, head fire-keeper, is seventy. He made the 88th entry in the Fire Chain Scroll this morning — his own name, in his own hand — and tied the leather cord. A seven-foot parchment listing every keeper of the flame from Húsheng's first night to 1367: names, dates, one-line transmission note. A waqf property dispute has been escalating for two years; if court agents find the scroll, it becomes evidence in a property case. 'The fire in that room cannot tell you it is Húsheng's fire. But these names are from the first night. Take it where it will not be used as a deed of ownership.'
+
+> *Revised `desc`:* At the fire temple of Azar Yazdan in Yazd, the head fire-keeper Bahram Yazdi, seventy years old, wrote the eighty-eighth entry in the Fire Chain Scroll this morning: his own name, in his own hand. The scroll is seven feet of parchment naming every keeper of the flame from Húsheng's first night to 1367, with a date and a line on each handing-on. A dispute over the temple's endowment has been growing for two years, and if the court's agents find the scroll it becomes evidence in a property case. 'The fire in that room cannot tell you it is Húsheng's fire,' Bahram says. 'But these names are from the first night. Take it where it will not be used as a deed of ownership.'
+
+> *Revised `hint`:* Show Bahram you know what the scroll is, and what it is not (INT · History, DC 12).
+
+
+### `kya_c3a2`
+
+> *Original `desc`:* A Muzaffarid customs inspector at a permanent checkpoint three hours out of Yazd. He examines the scroll's outer leather, reads the Zoroastrian three-color cord — red, white, black — and asks what is inside. 'Religious documents of non-Muslim cults require a clerical review permit before transport. I will need to hold this three days for review.' The Fire Chain Scroll lists names and dates: the function of a genealogy, not a liturgy.
+
+> *Revised `desc`:* Three hours out of Yazd, a Muzaffarid customs inspector at a permanent checkpoint turns the scroll over and reads the Zoroastrian cord, red, white and black. 'Religious documents of non-Muslim cults need a clerical permit before transport. I will hold this three days for review.' But the scroll is a list of names and dates. It works as a genealogy, not a liturgy.
+
+> *Revised `hint`:* Persuade the inspector the scroll is a genealogy (CHA · Persuasion, DC 12).
+
+> *Original `failText`:* Three-day hold. During the delay, a waqf official's courier leaves Yazd for the scroll's location.
+
+> *Revised `failText`:* He holds it for three days. While you wait, a courier from the endowment's court leaves Yazd to find it.
+
+
+### `kya_c3a3`
+
+> *Original `desc`:* Tabriz, Jalayirid Persian scholar quarter. Ahmad al-Farghani unrolls the scroll partway and reads the first few entries: Kaiúmers, Húsheng. He looks up. 'No forger would have written it this way. A forger would have invented more impressive witnesses.' Problem: a Zoroastrian exile named Rustam the jeweler has heard through the Yazd community that the scroll is in Tabriz. He arrives at al-Farghani's door wanting a copy for a legal case. The waqf official's courier is two days behind.
+
+> *Revised `desc`:* In Tabriz, Ahmad al-Farghani unrolls the scroll partway and reads the first entries: Kaiúmers, Húsheng. He looks up. 'No forger would have written it this way. A forger would have chosen more impressive witnesses.' Then Rustam, a Zoroastrian jeweller in exile, arrives at the door. He has heard through the Yazd community that the scroll is here and wants a copy for a lawsuit. The court's courier is two days behind you.
+
+> *Revised `hint`:* Judge what to do about Rustam's request (WIS · Insight, DC 12).
+
+
+### `kya_c3a4`
+
+> *Original `desc`:* Road north from Tabriz, four hours from the Jalayirid-Byzantine boundary. A well-dressed rider overtakes you. He carries a sealed document case and the Muzaffarid court's travel seal. He is a legal process server from Yazd with a writ claiming the scroll as temple property under court custody. He is correct about the law. He is also correct that his authority does not extend past the boundary, which is four hours ahead on this road.
+
+> *Revised `desc`:* On the road north from Tabriz, four hours short of the Byzantine border, a well-dressed rider catches up with you. He carries a sealed document case with the Muzaffarid court's travel seal. He is a process server from Yazd with a writ claiming the scroll as temple property held by the court. He is right about the law. He is also right that his authority ends at the border, four hours up this road.
+
+> *Revised `hint`:* Keep ahead of the process server to the border (STR · Athletics, DC 12).
+
+> *Original `failText`:* The writ is served. The writ is unenforceable in Byzantine territory and Sweelinck will note it in the chain-of-custody record. The scroll continues.
+
+> *Revised `failText`:* He serves the writ. It has no force past the border, and Sweelinck will record it in the scroll's chain of custody. The scroll goes on.
+
+
+### `kya_c3a5`
+
+> *Original `desc`:* Weimar Archive. Archivus Sweelinck unrolls the scroll on the longest table in the archive room. Seven feet of Persian calligraphy. He reads the names from the beginning, taking his time. The room is quiet.
+
+> *Revised `desc`:* In the Weimar archive, Archivus Sweelinck unrolls the scroll along the longest table in the room, seven feet of Persian calligraphy. He reads the names from the beginning and takes his time. The room is quiet.
+
+> *Revised `hint`:* Tell Sweelinck why the list of names is evidence (INT · History, DC 10).
+
+> *Original `failText`:* Filed under Zoroastrian religious records, transmission chain. The 88 entries noted, provenance accepted.
+
+> *Revised `failText`:* He files it under Zoroastrian religious records, transmission chain. The eighty-eight entries are noted and the provenance accepted.
+
+
+### `kya_c4a1`
+
+> *Original `desc`:* Nishapur madrasa library. Yaqub ibn Ibrahim is packing books — dispersing twenty items to an Ottoman scholarly network, not as a sale but as a diplomatic gift. The First Lesson Parchment is in the donation queue. Three folios of Pahlavi: left column in proto-Pahlavi demonic script, right column in readable Pahlavi transliteration. A bottom note in Arabic, his own hand: 'If authentic, this is the oldest writing lesson in the world. If not, it demonstrates how a 9th-century scholar imagined what authentic would look like. Both descriptions are precisely correct.'
+
+> *Revised `desc`:* In the madrasa library at Nishapur, Yaqub ibn Ibrahim is packing twenty books as a diplomatic gift to an Ottoman scholarly network. The First Lesson Parchment is in the pile. It is three folios of Pahlavi: the left column in the old demon script, the right column a readable Pahlavi transcription. At the bottom is a note in Arabic, in his own hand: 'If authentic, this is the oldest writing lesson in the world. If not, it shows how a 9th-century scholar imagined authentic would look. Both descriptions are precisely correct.'
+
+> *Revised `hint`:* Persuade Yaqub to take the parchment out of the gift (CHA · Persuasion, DC 13).
+
+> *Original `failText`:* He is unconvinced by general principle. A second argument naming the Weimar archive specifically succeeds. On failure of both: four-day window before the Ottoman caravan departs.
+
+> *Revised `failText`:* General principles do not move him. Only when you name the Weimar archive does he agree, and by then the Ottoman caravan leaves in four days.
+
+
+### `kya_c4a2`
+
+> *Original `desc`:* Road west from Nishapur. A Turkish scholar-merchant is traveling the same road, connected to the Ottoman donation network. He recognized the madrasa seal on Yaqub's travel documentation and deduced that a notable item was redirected. He is polite and states his concern accurately: 'The parchment was in the queue. Redirecting it requires written authorization from the madrasa board.'
+
+> *Revised `desc`:* On the road west from Nishapur, a Turkish scholar-merchant from the Ottoman network falls in beside you. He has recognised the madrasa seal on your travel papers and worked out that something notable was taken out of the gift. He is polite, and he states his concern exactly: 'The parchment was in the queue. Taking it out needs written authority from the madrasa board.'
+
+> *Revised `hint`:* Persuade the scholar-merchant the parchment was Yaqub's to give (CHA · Persuasion, DC 12).
+
+
+### `kya_c4a3`
+
+> *Original `desc`:* Constantinople, Nikephoros Katakalon's paleography study. The best Pahlavi paleographer in Constantinople examines the two-column parchment for two hours, then another hour, then reads his own notes. 'The demonic script column is consistent with early Pahlavi syllabary ancestors. It is also consistent with what a very skilled 9th-century scholar would produce if he had studied those ancestors and extrapolated backwards. I cannot distinguish between these two descriptions. Both are precisely accurate.' He puts his notes down. 'What is the right question to ask about this?'
+
+> *Revised `desc`:* In Constantinople, Nikephoros Katakalon, the city's best reader of Pahlavi hands, studies the two columns for three hours and then reads his own notes. 'The demon column fits the ancestors of the Pahlavi syllabary. It also fits what a very good 9th-century scholar would produce if he had studied those ancestors and worked backwards. I cannot tell the two apart.' He puts the notes down. 'What is the right question to ask about this?'
+
+> *Revised `hint`:* Give Katakalon the right question (INT · Investigation, DC 12).
+
+> *Original `failText`:* He writes only: 'Authenticity undetermined. N. Katakalon, Constantinople.' Less useful framing but still truthful.
+
+> *Revised `failText`:* He writes only: 'Authenticity undetermined. N. Katakalon, Constantinople.' It is less useful, and still true.
+
+
+### `kya_c4a4`
+
+> *Original `desc`:* Balkan road. Two scholars traveling north — connected to the Ottoman network's Constantinople chapter. They carry a copy of the prior-intention letter from Nishapur stating that the madrasa board's original intention was to include the parchment in the Ottoman donation. A prior intention is not a legal transfer: Yaqub was authorized to remove the parchment from the queue and did so.
+
+> *Revised `desc`:* On the road north out of Constantinople, two scholars from the Ottoman network's chapter in the city stop you. They carry a copy of a letter from Nishapur saying the madrasa board had meant to include the parchment in the gift. But an intention is not a transfer. Yaqub had the authority to take the parchment out of the queue, and he did.
+
+> *Revised `hint`:* Show the scholars why an intention is not a transfer (CHA · Persuasion, DC 12).
+
+> *Original `failText`:* They take the dispute to a Dominican legal review house on the road. Two-day delay. The Dominican reviewer sides with you on the authorization question.
+
+> *Revised `failText`:* They take the dispute to a Dominican house on the road, which costs two days. The Dominican reviewer agrees with you about Yaqub's authority.
+
+
+### `kya_c4a5`
+
+> *Original `desc`:* Weimar Archive. Archivus Sweelinck reads both columns of the parchment. He reads Katakalon's notation on the back. He reads the Arabic bottom note that Yaqub identified as his own. He puts the parchment flat on the table and looks at it from arm's length.
+
+> *Revised `desc`:* In the Weimar archive, Archivus Sweelinck reads both columns of the parchment, then Katakalon's note on the back, then the Arabic note Yaqub claimed as his own. He lays the parchment flat and looks at it from arm's length.
+
+> *Revised `hint`:* Tell Sweelinck what the parchment teaches either way (INT · History, DC 10).
+
+> *Original `failText`:* Filed under Pahlavi manuscript records, demonic script tradition. Yaqub's note acknowledged as curatorial framing.
+
+> *Revised `failText`:* He files it under Pahlavi manuscript records, demon-script tradition. Yaqub's note is recorded as a curator's framing.
+
+
+### `kya_c5a1`
+
+> *Original `desc`:* Kabul, Malikshah al-Sultani's private library. He has held the Zábulistán Chronicle for forty years — four folios of a 10th-century court history giving Jemshíd's queen the name the Shah-Nameh omits. The text: 'He stopped asking for counsel and began demanding confirmation.' She chose poison when the capital fell; the chronicle names the day and who was present. Timurid advance forces are moving through Khorasan. He does not trust any local institution. He wants the chronicle somewhere that does not depend on one family's survival.
+
+> *Revised `desc`:* In his private library in Kabul, Malikshah al-Sultani has kept the Zábulistán Chronicle for forty years. It is four folios of a 10th-century court history that names Jemshíd's queen, whom the Shah-Nameh leaves unnamed. It says of the king: 'He stopped asking for counsel and began demanding confirmation.' She chose poison when the capital fell, and the chronicle gives the day and who was there. Timurid forces are moving through Khorasan. Malikshah trusts no local institution, and he wants the chronicle somewhere that does not depend on one family surviving.
+
+> *Revised `hint`:* Persuade Malikshah that Weimar will keep the chronicle as it is (CHA · Persuasion, DC 12).
+
+> *Original `failText`:* He wants more detail on the archive's classification practices before releasing the document. Investigation DC 11 to describe the category system in credible detail.
+
+> *Revised `failText`:* He wants to hear how the archive classifies its holdings before he lets the folios go, and he listens to all of it before he wraps them.
+
+
+### `kya_c5a2`
+
+> *Original `desc`:* Mountain pass caravanserai, three days out of Kabul. The hired translator is examining the chronicle's carved boards too carefully — studying the binding's decoration, not reading the text. Someone at a table arrived after you but took a position within earshot.
+
+> *Revised `desc`:* At a caravanserai in the mountain pass, three days out of Kabul, the translator you hired is looking at the chronicle's carved boards too closely, studying the binding and not the text. A man who came in after you has taken a seat within earshot.
+
+> *Revised `hint`:* Notice who the translator is working for (WIS · Perception, DC 12).
+
+> *Original `failText`:* The switch is made that night — a blank folio substituted for the chronicle. One additional day plus Athletics DC 11 to recover the real chronicle from the translator's contact.
+
+> *Revised `failText`:* That night the folios are swapped for blank ones. It costs a day on the road to find the translator's contact and take the real chronicle back.
+
+
+### `kya_c5a3`
+
+> *Original `desc`:* Tabriz, Ahmad al-Farghani's study. He reads the chronicle's account of Jemshíd's final years twice. 'She says: he stopped asking for counsel and began demanding confirmation. Ferdowsi says: God withdrew his blessing. These are the same thing, but from different distances. She was in the room.' Problem: a Khorasani copyist working in Tabriz has heard the chronicle arrived and is requesting access through the scholarly network. He harmonizes discrepancies between texts as a professional practice.
+
+> *Revised `desc`:* In Tabriz, Ahmad al-Farghani reads the chronicle's account of Jemshíd's last years twice. 'She says he stopped asking for counsel and began demanding confirmation. Ferdowsi says God withdrew his blessing. These are the same thing seen from different distances. She was in the room.' A Khorasani copyist working in Tabriz has heard the chronicle arrived and asks to see it. His trade is reconciling texts that disagree.
+
+> *Revised `hint`:* Persuade the network to refuse the copyist (CHA · Persuasion, DC 12).
+
+
+### `kya_c5a4`
+
+> *Original `desc`:* Road from Tabriz north. A professional manuscript dealer traveling the same direction makes a formal offer. His client is a collector of Sassanian-era court histories and has authorized a purchase price that is genuinely fair — not an insult, not a trap. The dealer has a Venetian commercial letter of authentication. He is not a thug. He is simply excellent at his job.
+
+> *Revised `desc`:* On the road north from Tabriz, a professional manuscript dealer going the same way makes a formal offer. His client collects Sassanian court histories and has authorised a price that is genuinely fair, not an insult and not a trap. The dealer carries a Venetian letter of authentication. He is no thug, just very good at his job.
+
+> *Revised `hint`:* Decline the dealer's offer for good (CHA · Persuasion, DC 13).
+
+
+### `kya_c5a5`
+
+> *Original `desc`:* Weimar Archive. Archivus Sweelinck reads the four folios slowly. When he reaches Sháhdokht's account of Jemshíd's deterioration, he sets the folio down and reads it again. 'She says: he stopped asking for counsel and began demanding confirmation. This is a precise account of how a king loses the gift of just rule. Ferdowsi describes the result. She describes the process.' He looks at the carved wooden boards. 'She was in the room.'
+
+> *Revised `desc`:* In the Weimar archive, Archivus Sweelinck reads the four folios slowly. At Sháhdokht's account of Jemshíd's decline he sets the folio down and reads it again. 'He stopped asking for counsel and began demanding confirmation. That is exactly how a king loses the gift of just rule. Ferdowsi describes the result, and she describes the process.' He looks at the carved boards. 'She was in the room.'
+
+> *Revised `hint`:* Tell Sweelinck how the chronicle stands to the epic (INT · History, DC 10).
+
+
+### `kya_c6a1`
+
+> *Original `desc`:* Tabriz, Anjuman-i Zargar guild house. Khalid ibn Ahmad al-Zargar, guild master, is dying steadily and he knows it. He places the Guild Ledger on the worktable — seventeen folios recording each Sassanian king's addition to the Derafsh Kaviani, 6th to 10th century, in a professional craft hand. Six dynasties. Each king's entry opens with the same phrase: 'added in acknowledgment of the banner's origin.' 'Every king who added to Kavah's apron acknowledged in the entry that it was Kavah's apron. That phrase is in there six times, from six different kings who could not have copied each other directly.'
+
+> *Revised `desc`:* At the guild house of the Anjuman-i Zargar in Tabriz, the guild master Khalid ibn Ahmad al-Zargar is dying, and he knows it. He puts the Guild Ledger on the worktable: seventeen folios recording what each Sassanian king added to the Derafsh Kaviani, from the 6th century to the 10th, in a craftsman's hand. There are six dynasties, and every king's entry opens with the same phrase: 'added in acknowledgment of the banner's origin.' 'Every king who added to Kavah's apron wrote that it was Kavah's apron,' Khalid says. 'Six times, from six kings who could not have copied each other.'
+
+> *Revised `hint`:* Work out what the repeated phrase proves (INT · Investigation, DC 12).
+
+
+### `kya_c6a2`
+
+> *Original `desc`:* Caravanserai on the road west from Tabriz. A Turkish merchant prince traveling west collects Sassanian historical materials and has heard through the Tabriz trade network that the Anjuman-i Zargar released its primary historical document. He introduces himself correctly and makes an offer that is neither insulting nor coercive.
+
+> *Revised `desc`:* At a caravanserai on the road west from Tabriz, a Turkish merchant prince who collects Sassanian history introduces himself. He has heard through the Tabriz trade that the Anjuman-i Zargar has let its oldest record go, and he makes an offer that is neither insulting nor a threat.
+
+> *Revised `hint`:* Turn the merchant prince down without naming the destination (CHA · Persuasion, DC 12).
+
+
+### `kya_c6a3`
+
+> *Original `desc`:* Ragusa waystation inn. The Ragusa inns serve as the last Mediterranean waystation before the northern road. A Genoese manuscript dealer at the main inn has a consignment going to Florence — twelve items, a courier leaving in two days. He spots the guild leather binding and asks: 'That's a professional binding. How old is it?' He has not identified the ledger yet, but he is excellent at his job.
+
+> *Revised `desc`:* Ragusa's inns are the last stop on the sea before the northern road. At the main inn by the harbour, a Genoese manuscript dealer is putting together twelve items for a courier to Florence who leaves in two days. He notices the guild leather on your ledger. 'That's a professional binding. How old is it?' He has not identified it yet, but he is very good at his job.
+
+> *Revised `hint`:* Judge how much the dealer really knows (WIS · Insight, DC 12).
+
+
+### `kya_c6a4`
+
+> *Original `desc`:* Northern road through Hungary. A well-dressed agent presents a letter claiming the ledger is property of a Tabriz family — the Rashidi household, descendants of a Persian court official — seeking return through commercial channels. The letter names the family. The Anjuman-i Zargar's own ledger entries document custody since 651 AD. The family name appears nowhere in the ledger's chain of custody.
+
+> *Revised `desc`:* At Ragusa's land gate, as you set out on the northern road, a well-dressed agent presents a letter. It says the ledger belongs to the Rashidi household of Tabriz, descendants of a Persian court official, who want it back through commercial channels. But the guild's own entries record its custody from 651, and the Rashidi name appears nowhere in seven centuries of them.
+
+> *Revised `hint`:* Find the gap in the agent's claim (INT · Investigation, DC 12).
+
+> *Original `failText`:* He produces a secondary document — a 13th-century notation of uncertain authenticity. The dispute goes to a local roadside magistrate. Persuasion DC 12 at the magistrate's table; you prevail.
+
+> *Revised `failText`:* He produces a second document, a 13th-century notation of doubtful age, and the dispute goes before a magistrate at the gate. It costs you an afternoon, and the magistrate finds for the guild.
+
+
+### `kya_c6a5`
+
+> *Original `desc`:* Weimar Archive. Archivus Sweelinck reads the ledger entry by entry. He spends a long time on the formulaic phrase. He reads it in six different hands, from six different centuries.
+
+> *Revised `desc`:* In the Weimar archive, Archivus Sweelinck reads the ledger entry by entry. He spends a long time on the repeated phrase, reading it in six hands from six centuries.
+
+> *Revised `hint`:* Tell Sweelinck what the kings were paying for (INT · History, DC 10).
+
+> *Original `failText`:* Filed under Persian guild records, Sassanian period, royal decorative arts. The repeated phrase noted as formulaic opening.
+
+> *Revised `failText`:* He files it under Persian guild records, Sassanian period, royal decorative arts. The repeated phrase is noted as a formula.
 
 
 ---
