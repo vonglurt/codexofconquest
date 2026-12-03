@@ -19,6 +19,12 @@
 
 ---
 
+## Archived 2026-12-03 — §TEXT-14 (Grettir's crossing at Reykjaness)
+
+### §TEXT-14 — Grettir's swim from the Reykjaness shore triggers on the Birka shore (NEW 2026-12-03 during §TEXT-01, 🟡 move it, as the user chose for §TEXT-10)
+
+- [x] ✅ SHIPPED 2026-12-03 `318461ec` **§TEXT-14 — `vby_01_act5` (The Crossing: Grettir wades out toward Drangey with the fire-pot) was at `BK`; acts 1–4 of the arc are at `RKN` (Reykjaness Shore-Farm).** Moved to `RKN` through `./bin/api put`. The id occurs once in `play.html`; its gate reads `vbyC1A4Done` (act 4, same arc) and its pass flag `vbyC1A5Done` is read nowhere. Read back: `RKN`. `check:walk` 46/46 after the move. Record: lab report §IV-AK.
+
 ## Archived 2026-12-03 — §TEXT-13 (Knights of the Cross scenes off the Kraków court)
 
 ### §TEXT-13 — four Knights of the Cross scenes at Jurand's castle and the Teutonic border trigger at the Kraków court (NEW 2026-12-03 during §TEXT-01, 🟡 move what has a node, as the user chose for §TEXT-10)

@@ -220,8 +220,8 @@ draft that added deltas by hand was wrong on four rows.
 
 | Measure | Start of day | Now |
 |---|---:|---:|
-| Arcs through the pass | 0 | 178 (+10 ADA titles) |
-| Fields written by textpack | 0 | 2,769 (sum of the apply receipts) |
+| Arcs through the pass | 0 | 183 (+10 ADA titles) |
+| Fields written by textpack | 0 | 2,801 (sum of the apply receipts) |
 | Quests | 2,853 | 2,723 (130 twins retired: §TEXT-03 65, §TEXT-05 65) |
 | Arcs (textpack rule) | 2,703 (old rule) | 644 |
 | Quests with DC in `desc` | 267 | **0** (162 by rewrite, 105 retired with the twins) |
@@ -1397,6 +1397,39 @@ $ npm run check:walk --prefix src -- --jobs 1                       ✓ 46/46, b
 ```
 
 The fields in full are in Appendix AC.
+
+### IV-AK. Thirty-sixth pass — Grettir's Saga, `vby_01` to `vby_05`; §TEXT-14 (2026-12-03)
+
+Next by census: `vby` (Grettir's Saga — the fire for the swimmer, the barrow-wight, Glámr's curse,
+the sentence of outlawry, Þorsteinn's oath), 50 quests, none with a `hint`. 25 quests, **32 fields**:
+25 hints, 4 `desc`, 3 `failText`; no `passText` changed.
+
+Well written, with the player in every scene. The barrow's fourth act ended on the designer's
+instruction ("Reach the chest before the beam falls…"), now the hint; three road acts lost "Keep
+moving." and their "not part of the delivery" failures (§IV-AG). Hint skills by beat: Deception for
+what the farmhands are told, Perception for the trap on the goat path, Acrobatics for pulling the
+lamp clear of the wight.
+
+**§TEXT-11 (c), fifth book.** `vby`: 29 `alvise_grimani`, 4 `brother_konstantinos_ist`, 2
+`fra_bernardo_rom` → `archivus_sweelinck`. Grimani left: 195.
+
+**§TEXT-14, filed and closed.** `vby_01_act5` — Grettir wading out from the Reykjaness shore with the
+fire-pot — triggered on the Birka shore (`BK`); its four siblings are at `RKN`. Moved to `RKN` (the
+§TEXT-10 (a) rule). The id occurs once in `play.html`; its pass flag `vbyC1A5Done` is read nowhere.
+
+**A pattern in the hangs.** The `put` straight after a `git commit` timed out (exit 124, nothing
+written) for the third time this session (§IV-AF, §IV-AJ); the retry a minute later went through.
+Each time the write followed a commit within a second. Not filed yet: three cases, one host, no
+server log read.
+
+```
+$ ./bin/api textpack apply build/textpack/vby-a.edit.txt            ✓ written 32 · autoSaved      (72d94b7e)
+$ ./bin/api put quest <id> npc=archivus_sweelinck                   ×35
+$ ./bin/api put quest vby_01_act5 activateNode=RKN                  (retry)                     (318461ec)
+$ npm run check:walk --prefix src -- --jobs 1                       ✓ 46/46, before and after the move (badge 40,359 → 40,384)
+```
+
+The fields in full are in Appendix AD.
 
 ## V. Considerations
 
@@ -11105,6 +11138,162 @@ Every changed field, original then revised. A `hint` had no original.
 ### `arn_10_act5`
 
 > *Revised `hint`:* Give Sweelinck what the first helmet proves (CHA · Persuasion, DC 12).
+
+## Appendix AD — thirty-sixth pass, Grettir's Saga `vby_01` to `vby_05`
+
+Every changed field, original then revised. A `hint` had no original.
+
+### `vby_01_act1`
+
+> *Revised `hint`:* Persuade Aldis to give the fire to you, not to him (CHA · Persuasion, DC 14).
+
+
+### `vby_01_act2`
+
+> *Revised `hint`:* Tell the farmhands what lets them step back (CHA · Deception, DC 14).
+
+
+### `vby_01_act3`
+
+> *Revised `hint`:* Hold the road against the outrider (STR · Athletics, DC 12).
+
+
+### `vby_01_act4`
+
+> *Revised `hint`:* See the trap on the goat path in the dark (WIS · Perception, DC 14).
+
+
+### `vby_01_act5`
+
+> *Revised `hint`:* Stand easy at the waterline while the rider looks (CON, DC 12).
+
+
+### `vby_02_act1`
+
+> *Revised `hint`:* Step into the barrow without a pause (CON, DC 12).
+
+
+### `vby_02_act2`
+
+> *Revised `hint`:* Read the fight and keep the light where Grettir needs it (WIS · Insight, DC 12).
+
+
+### `vby_02_act3`
+
+> *Revised `hint`:* Pull the lamp clear of the wight's reach (DEX · Acrobatics, DC 13).
+
+
+### `vby_02_act4`
+
+> *Original `desc`:* The wight has retreated to the innermost chamber. The treasure-room is framed with old oak that has been standing for longer than the longship that carries most Norsemen's sense of time. At the far end: a chest, iron-banded, not locked. The old oak framing is rotting at the joint-points. Grettir's second exchange with the wight — necessary, final — will bring at least one beam down. Reach the chest before the beam falls, push it to the entrance side of the chamber, and hold the torch above the debris.
+
+> *Revised `desc`:* The wight has fallen back to the innermost chamber. The treasure-room is framed in oak older than the longships that give most Norsemen their sense of time. At the far end is a chest, iron-banded and unlocked. The oak is rotting at the joints, and Grettir's last exchange with the wight, which has to happen, will bring at least one beam down.
+
+> *Revised `hint`:* Drag the chest clear before the beam falls, and keep the light up (STR · Athletics, DC 13).
+
+
+### `vby_02_act5`
+
+> *Revised `hint`:* Know when the torch's work is done (WIS · Insight, DC 11).
+
+
+### `vby_03_act1`
+
+> *Revised `hint`:* Understand what the farmer wrote down (WIS · Insight, DC 12).
+
+
+### `vby_03_act2`
+
+> *Revised `hint`:* Persuade the priest the record is not the curse (CHA · Persuasion, DC 12).
+
+
+### `vby_03_act3`
+
+> *Revised `hint`:* Get past Þórir's kinsmen in the harbour square (STR · Athletics, DC 12).
+
+
+### `vby_03_act4`
+
+> *Original `desc`:* The road east to Weimar. The transcript is in the wallet. The curse is written out on the birch bark. You know the clauses by now — fear of darkness, strength turning to ill, perpetual outlawry, greatness withheld. You have carried them for three days. Keep moving. The words are a record. They do not do more than that at this distance.
+
+> *Revised `desc`:* On the road east to Weimar the transcript is in your wallet, the curse written out on birch bark. You know its clauses by now: fear of the dark, strength turned to ill, outlawry for life, greatness withheld. You have carried them three days. At this distance they are only a record.
+
+> *Revised `hint`:* Keep your mind on the road and the wallet shut (WIS · Insight, DC 11).
+
+> *Original `failText`:* You spend time on the road thinking about the clauses in order — whether they were accurate, whether a dying man's words constitute a mechanism or a description. Neither question belongs to the delivery.
+
+> *Revised `failText`:* You spend the road turning the clauses over in order, whether they were true and whether a dying man's words can bind anyone, and lose half a day to it.
+
+
+### `vby_03_act5`
+
+> *Revised `hint`:* Tell Sweelinck what the transcript is a record of (WIS · Insight, DC 10).
+
+
+### `vby_04_act1`
+
+> *Revised `hint`:* Understand which words of the sentence the archive wants (WIS · Insight, DC 11).
+
+
+### `vby_04_act2`
+
+> *Revised `hint`:* Persuade the merchant the archive keeps both the man and the law (CHA · Persuasion, DC 12).
+
+
+### `vby_04_act3`
+
+> *Revised `hint`:* Decline the Venetian scholar's offer (CHA · Persuasion, DC 13).
+
+
+### `vby_04_act4`
+
+> *Original `desc`:* Alpine road north of Venice. Three days to Weimar. The lawspeaker's seal is on the copy in the wallet. Grettir is alive and outlawed on an island somewhere off the Icelandic coast, and the document you are carrying is why helping him is illegal. Keep moving.
+
+> *Revised `desc`:* On the Alpine road north of Venice, three days from Weimar, the copy is in your wallet under the lawspeaker's seal. Grettir is alive and outlawed on an island off Iceland, and the document you carry is the reason helping him is a crime.
+
+> *Revised `hint`:* Keep your mind on the road and the wallet shut (WIS · Insight, DC 11).
+
+> *Original `failText`:* You think about the clause on the road north — the one that made helping him illegal. You carried fire to Grettir at Reykjaness. The sentence is in your wallet. The contradiction is not your problem to resolve.
+
+> *Revised `failText`:* You spend the road north on the clause that made helping him a crime. You carried fire to Grettir at Reykjaness, and his sentence is in your wallet. You lose half a day to it.
+
+
+### `vby_04_act5`
+
+> *Revised `hint`:* Tell Sweelinck what the sentence leaves out (WIS · Insight, DC 10).
+
+
+### `vby_05_act1`
+
+> *Revised `hint`:* Understand what the archive wants from the oath (WIS · Insight, DC 12).
+
+
+### `vby_05_act2`
+
+> *Revised `hint`:* Take the Baltic route past Þuríðr's watchers (DEX · Stealth, DC 12).
+
+
+### `vby_05_act3`
+
+> *Revised `hint`:* Persuade the official to file his account separately (CHA · Persuasion, DC 13).
+
+
+### `vby_05_act4`
+
+> *Original `desc`:* West from Constantinople, three weeks to Weimar. The oath is in the wallet. Þorsteinn has already fulfilled it and returned north with Spes. The document is the record of the commitment, not the act. It is a completed instrument. Keep moving.
+
+> *Revised `desc`:* West from Constantinople, three weeks from Weimar, the oath is in your wallet. Þorsteinn has already fulfilled it and gone north with Spes. What you carry is the record of the commitment, not of the deed, an instrument already complete.
+
+> *Revised `hint`:* Keep your mind on the road and the wallet shut (WIS · Insight, DC 11).
+
+> *Original `failText`:* You think about the terms on the road west: 'wherever they go, for as long as it takes.' Iceland to Constantinople on a brother's behalf. The oath authorized it. The thinking is not part of the delivery.
+
+> *Revised `failText`:* You spend the road west on its terms, 'wherever they go, for as long as it takes', Iceland to Constantinople for a brother, and lose half a day to it.
+
+
+### `vby_05_act5`
+
+> *Revised `hint`:* Tell Sweelinck what the oath authorised (WIS · Insight, DC 10).
 
 
 ---
