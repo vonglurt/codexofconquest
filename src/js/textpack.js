@@ -53,8 +53,10 @@ function contextLine(W, id, inScope) {
   if (npc && W.birkaNpcs && W.birkaNpcs[npc] && W.birkaNpcs[npc].name) npc = `${npc} (${W.birkaNpcs[npc].name})`;
   const items = q.completion && Array.isArray(q.completion.items) && q.completion.items.length
     ? ` · reward: ${q.completion.items.join(', ')}` : '';
+  const rolls = q.schema === 'UQF-1.0' && Array.isArray(q.bits) && q.bits.some((x) => x && x.kind === 'skill_check');
+  const unshown = rolls ? '' : ' · failText unshown (no skill_check bit)';
   return `#ctx ${q.type || '?'} · ${where} · npc ${npc || '—'} · after: ${up.join(', ') || '—'}`
-    + ` · before: ${down.join(', ') || '—'}${items}`;
+    + ` · before: ${down.join(', ') || '—'}${items}${unshown}`;
 }
 
 function resolveIds(W, scope) {

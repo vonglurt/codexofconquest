@@ -52,6 +52,9 @@ of text
 - Fields: `title desc hint passText failText vignetteText rumor`. The first five are always
   listed; the last two only when the quest has them.
 - `@<8 hex>` is the rev: sha256 of id, field and value at pull time.
+- `#ctx … · failText unshown (no skill_check bit)` — the game shows `failText` only when a UQF
+  `skill_check` resolves; on any other quest it is never displayed, so do not spend words on it.
+  187 quests carried one on 2026-12-02.
 - `@new` — the field is absent; a body inserts it, an empty body is no change.
 - `@fn` — the field holds code; any text under it is refused.
 - A body identical to the pulled value is no change. Delete blocks you leave alone, or

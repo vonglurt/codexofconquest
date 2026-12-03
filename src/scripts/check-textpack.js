@@ -36,6 +36,7 @@ if (process.argv.includes('--selftest')) {
   ok(/--- desc @fn/.test(e.text), 'a code-valued field is marked @fn');
   ok(/--- failText @new/.test(e.text), 'an absent core field is offered as @new');
   ok(/#ctx side · arc_1|after: arc_1/.test(e.text), 'the context line names the upstream quest');
+  ok(/=== arc_1\n#ctx [^\n]*failText unshown/.test(e.text), 'a quest with no skill_check bit is marked: its failText is never shown');
   const p = TP.parsePack(e.text);
   ok(p.ok, `the emitted pack parses (${p.errors.join('; ')})`);
   const same = TP.planApply(W, p.blocks);
