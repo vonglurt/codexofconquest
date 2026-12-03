@@ -220,8 +220,8 @@ draft that added deltas by hand was wrong on four rows.
 
 | Measure | Start of day | Now |
 |---|---:|---:|
-| Arcs through the pass | 0 | 168 (+10 ADA titles) |
-| Fields written by textpack | 0 | 2,703 (sum of the apply receipts) |
+| Arcs through the pass | 0 | 173 (+10 ADA titles) |
+| Fields written by textpack | 0 | 2,733 (sum of the apply receipts) |
 | Quests | 2,853 | 2,723 (130 twins retired: §TEXT-03 65, §TEXT-05 65) |
 | Arcs (textpack rule) | 2,703 (old rule) | 644 |
 | Quests with DC in `desc` | 267 | **0** (162 by rewrite, 105 retired with the twins) |
@@ -1346,6 +1346,29 @@ $ npm run check:walk --prefix src -- --jobs 1                       ✓ 46/46 (b
 ```
 
 The fields in full are in Appendix AA.
+
+### IV-AI. Thirty-fourth pass — *The Knights of the Cross*, `arn_01` to `arn_05` (2026-12-03)
+
+Next by census: `arn` (Sienkiewicz's *Krzyżacy*: Jurand of Spychów, Danusia, Zbyszko's vow, the
+Order), 50 quests, none with a `hint`. 25 quests, **30 fields**: 25 hints, 3 `desc`,
+2 `failText`; no `passText` changed.
+
+The best-written book in the census so far: every scene stands at its node, the player is in each
+one, and no failure ends the arc. Three `desc`s lost a designer's closing instruction or a
+fragment opening; `arn_01_act5`'s `failText` ("a question above your pay") and `arn_04_act5`'s (a
+sentence that did not parse) were rewritten. **Kept as written:** `arn_05` names Grunwald (1410), past
+the game's 1367; the arcs follow the novel's own years, as `hft` follows the saga's.
+
+**§TEXT-11 (c), fourth book.** `arn`: 31 `alvise_grimani` + 2 `brother_konstantinos_ist` + 2
+`fra_bernardo_rom` → `archivus_sweelinck`. Grimani left: 224.
+
+```
+$ ./bin/api textpack apply build/textpack/arn-a.edit.txt            ✓ written 30 · autoSaved
+$ ./bin/api put quest <id> npc=archivus_sweelinck                   ×35
+$ npm run check:walk --prefix src -- --jobs 1                       ✓ 46/46 (badge 40,309 → 40,334 first)
+```
+
+The fields in full are in Appendix AB.
 
 ## V. Considerations
 
@@ -10734,6 +10757,154 @@ Every changed field, original then revised. A `hint` had no original.
 ### `rix_11_act5`
 
 > *Revised `hint`:* Give Sweelinck the poem as Egil's choice to live (CHA · Persuasion, DC 12).
+
+## Appendix AB — thirty-fourth pass, *The Knights of the Cross* `arn_01` to `arn_05`
+
+Every changed field, original then revised. A `hint` had no original.
+
+### `arn_01_act1`
+
+> *Revised `hint`:* Persuade the farmers to seal their account (CHA · Persuasion, DC 13).
+
+
+### `arn_01_act2`
+
+> *Revised `hint`:* Satisfy the officer about who authorised the seal (CHA · Persuasion, DC 14).
+
+
+### `arn_01_act3`
+
+> *Revised `hint`:* Shake off the factor's man (STR · Athletics, DC 12).
+
+
+### `arn_01_act4`
+
+> *Revised `hint`:* Get the counter-document into the session before it closes (CHA · Persuasion, DC 15).
+
+
+### `arn_01_act5`
+
+> *Revised `hint`:* Read the chancellor's pause (WIS · Insight, DC 12).
+
+> *Original `failText`:* You cannot read him at all. You have done what you were sent to do. The document is in the record. Whether the truth survives the process of records is a question above your pay.
+
+> *Revised `failText`:* You cannot read him at all. You have done what you were sent to do, and the document is in the record. Whether the truth survives the keeping of records is not yours to answer.
+
+
+### `arn_02_act1`
+
+> *Revised `hint`:* Show the brother you understand what he is asking of you (WIS · Insight, DC 12).
+
+
+### `arn_02_act2`
+
+> *Revised `hint`:* Slip past the patrol across the frozen marsh (DEX · Stealth, DC 12).
+
+
+### `arn_02_act3`
+
+> *Revised `hint`:* Cross the thin ice with the record dry (STR · Athletics, DC 13).
+
+
+### `arn_02_act4`
+
+> *Revised `hint`:* Persuade the sister to let you in to Jurand (CHA · Persuasion, DC 13).
+
+
+### `arn_02_act5`
+
+> *Revised `hint`:* Read Danusia's three sentences to Jurand without faltering (CON, DC 11).
+
+
+### `arn_03_act1`
+
+> *Revised `hint`:* Show the clerk you know the cloth is a legal instrument (WIS · Insight, DC 11).
+
+
+### `arn_03_act2`
+
+> *Revised `hint`:* Persuade Macko the cloth belongs in the archive (CHA · Persuasion, DC 12).
+
+
+### `arn_03_act3`
+
+> *Revised `hint`:* Get past the Order's hired man (STR · Athletics, DC 12).
+
+
+### `arn_03_act4`
+
+> *Revised `hint`:* Answer the traveller plainly and ride on (CON, DC 11).
+
+
+### `arn_03_act5`
+
+> *Revised `hint`:* Tell Sweelinck what the cloth records (WIS · Insight, DC 10).
+
+
+### `arn_04_act1`
+
+> *Original `desc`:* The royal herald who sealed Zbyszko's battle vow also made the completion notation when it was reported to the court. He did not know Danusia was dead when he added the date. He found out afterward. He cannot look at his own handwriting in the completion line. He wants the parchment to leave the chancery. The document is not a failure and not a tragedy — it is a completion with nowhere to arrive. Understand what the document is before the road.
+
+> *Revised `desc`:* The royal herald who sealed Zbyszko's battle vow also wrote its completion when it was reported to the court. He did not know Danusia was dead when he added the date. He found out afterward, and he cannot look at his own handwriting on that line. He wants the parchment out of the chancery. It is not a failure and not a tragedy. It is a vow fulfilled, with no one left to receive it.
+
+> *Revised `hint`:* Understand what kind of document the vow has become (WIS · Insight, DC 12).
+
+
+### `arn_04_act2`
+
+> *Revised `hint`:* Persuade the knight the archive keeps a vow, not an accusation (CHA · Persuasion, DC 12).
+
+
+### `arn_04_act3`
+
+> *Revised `hint`:* Decline the Venetian scholar's offer (CHA · Persuasion, DC 13).
+
+
+### `arn_04_act4`
+
+> *Original `desc`:* Alpine road north of Venice. Three days to Weimar. The parchment is in the sealed wallet. The completion notation is inside — the three names, the three dates, and the line in a different hand below them. Nothing requires looking at it between here and delivery. The road is cold and clear.
+
+> *Revised `desc`:* On the Alpine road north of Venice, three days from Weimar, the parchment is in its sealed wallet with the completion inside: three names, three dates, and below them a line in a different hand. Nothing requires you to look at it before you deliver it. The road is cold and clear.
+
+> *Revised `hint`:* Leave the wallet sealed all the way to Weimar (CON, DC 11).
+
+
+### `arn_04_act5`
+
+> *Revised `hint`:* Tell Sweelinck what the two dates mean together (WIS · Insight, DC 10).
+
+> *Original `failText`:* Sweelinck receives the parchment. He will examine it fully when he can examine it without the date differential requiring immediate categorization.
+
+> *Revised `failText`:* Sweelinck takes the parchment and sets it aside to examine later, the two dates still side by side, uncategorised for now.
+
+
+### `arn_05_act1`
+
+> *Revised `hint`:* Show the defector you know what the file records (WIS · Insight, DC 13).
+
+
+### `arn_05_act2`
+
+> *Revised `hint`:* Take the mountain route past the Order's watchers (DEX · Stealth, DC 13).
+
+
+### `arn_05_act3`
+
+> *Revised `hint`:* Get past the Order's agent in the harbour square (STR · Athletics, DC 12).
+
+
+### `arn_05_act4`
+
+> *Original `desc`:* Three days north to Weimar. The document is in German. You can read the word 'neutralization.' You understand what it describes. Deliver it without adding a gloss. The archive does not need your translation. The archive needs the document as the institution wrote it — the language the institution chose, intact and unedited, next to the language the witnesses chose.
+
+> *Revised `desc`:* On the road north from Constantinople, three days from Weimar, the file is in its wallet. It is written in German, and you can read the word 'neutralization' and understand what it stands for. The archive does not need your translation. It needs the document as the institution wrote it, the language the Order chose, intact, to set beside the language the witnesses chose.
+
+> *Revised `hint`:* Deliver the file without adding a word of your own (CON, DC 11).
+
+
+### `arn_05_act5`
+
+> *Revised `hint`:* Tell Sweelinck what the institution's word records (WIS · Insight, DC 10).
 
 
 ---
