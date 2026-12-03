@@ -220,8 +220,8 @@ draft that added deltas by hand was wrong on four rows.
 
 | Measure | Start of day | Now |
 |---|---:|---:|
-| Arcs through the pass | 0 | 118 (+10 ADA titles) |
-| Fields written by textpack | 0 | 2,194 (sum of the apply receipts) |
+| Arcs through the pass | 0 | 124 (+10 ADA titles) |
+| Fields written by textpack | 0 | 2,261 (sum of the apply receipts) |
 | Quests | 2,853 | 2,723 (130 twins retired: §TEXT-03 65, §TEXT-05 65) |
 | Arcs (textpack rule) | 2,703 (old rule) | 644 |
 | Quests with DC in `desc` | 267 | **0** (162 by rewrite, 105 retired with the twins) |
@@ -1087,6 +1087,41 @@ $ npm run check:walk --prefix src -- --jobs 1                       ✓ 46/46 (b
 ```
 
 The fields in full are in Appendix R.
+
+### IV-Z. Twenty-fifth pass — the Shah-Nameh complete, `kya_26` to `kya_30` and `kya_c7` (2026-12-03)
+
+30 quests, **67 fields**: 30 hints, 23 `desc`, 5 `passText`, 9 `failText`. With
+§IV-Y every `kya` quest (60) now has a `hint`.
+
+**Wrong city (D31).** `kya_26_act4`, `kya_28_act4` and `kya_29_act4` trigger at `TBZ` (Tabriz) but
+were written on "the Trebizond waterfront", "the Trebizond harbor market" and "the Trebizond
+harbor-side customs station" — a different city on the Black Sea. All three are now at Tabriz's
+caravanserai gate; `kya_26_act4`'s "Ottoman harbor official" became a Jalayirid market official
+and `kya_28_act4`'s boarding became riding out. `kya_c7a2` ("Isfahan road junction") stands on
+the road out of Yazd, `kya_c7a4` on the road north out of Constantinople.
+
+**Design labels out of player text (D27).** "the KYA cycle" (`kya_29_act3` ×2, `kya_30_act1`,
+`kya_30_act5` ×2, one of them "KYA Complete" in the receipt) and "the TOKEN's chain of custody/documentation"
+(`kya_27_act3`, `kya_28_act2`) are gone; the cycle is "the Shah-Nameh", the token is the object.
+
+**Promised journeys.** `kya_26_act1` ("You must return in two days") and `kya_29_act1` ("You must
+travel to Tabriz and return") sent the player on trips no quest runs. Both now state the delay or
+condition, and `kya_29_act1`'s condition is met by the route the arc already takes.
+
+**State-blind text.** `kya_c7a5`'s `desc` read "the sealed case — or the opened-and-resealed case,
+if the Constantinople debate was lost", a designer's branch the text cannot know. It now reads
+"the ivory case … whatever Katakalon wrote on it", true on either branch.
+
+**Hint skills (D26).** Persuasion on every CHA act including the Weimar acts at `NUE` (their bit is
+CHA); History where an INT act reads a record; Religion on `kya_c7a1` (the Símúrgh); Athletics on
+the three STR road fights.
+
+```
+$ ./bin/api textpack apply build/textpack/kya-rest.edit.txt         ✓ written 67 · autoSaved
+$ npm run check:walk --prefix src -- --jobs 1                       ✓ 46/46 (badge 40,009 → 40,069 first)
+```
+
+The fields in full are in Appendix S.
 
 ## V. Considerations
 
@@ -8162,6 +8197,307 @@ Every changed field, original then revised. A `hint` had no original.
 > *Original `failText`:* Filed under Persian guild records, Sassanian period, royal decorative arts. The repeated phrase noted as formulaic opening.
 
 > *Revised `failText`:* He files it under Persian guild records, Sassanian period, royal decorative arts. The repeated phrase is noted as a formula.
+
+## Appendix S — twenty-fifth pass, Shah-Nameh `kya_26` to `kya_30` and `kya_c7`
+
+Every changed field, original then revised. A `hint` had no original.
+
+### `kya_c7a1`
+
+> *Original `desc`:* Yazd, Azar Yazdan fire temple inventory room. Ardeshir, junior fire-keeper and inventory officer, has known about the sealed ivory case since his first audit twenty years ago and has never opened it. The inventory text is painted on the outside in small red script: 'one feather, origin: Alberz mountain, provenance: Zál son of Sám, given to the second keeper by the first keeper's son.' Not opened since the 11th century. 'Opening it would answer the question and end it. Whatever is inside, we would assign the wrong meaning. Take it to someone who can hold the question without answering it.'
+
+> *Revised `desc`:* In the inventory room of the Azar Yazdan fire temple at Yazd, Ardeshir, a junior fire-keeper and the temple's inventory officer, has known about the sealed ivory case since his first audit twenty years ago. He has never opened it. The inventory is painted on the outside in small red script: 'one feather, origin: Alberz mountain, provenance: Zál son of Sám, given to the second keeper by the first keeper's son.' Nobody has opened it since the 11th century. 'Opening it would answer the question and end it,' he says. 'Whatever is inside, we would give it the wrong meaning. Take it to someone who can hold the question without answering it.'
+
+> *Revised `hint`:* Show Ardeshir you understand why the case stays sealed (INT · Religion, DC 11).
+
+> *Original `passText`:* The Símúrgh feather in the Shah-Nameh tradition and the value of an intact chain of custody — regardless of whether the feather is supernatural — are understood. Ardeshir seals the bronze pin with fresh wax and writes a transfer note: 'Chain of custody: Yazd fire temple, 11th century to 1367. Transferred to bearer for permanent archive custody.'
+
+> *Revised `passText`:* You tell him what the Símúrgh's feather means in the Shah-Nameh, and why an unbroken chain of keepers is worth more than knowing what is inside. Ardeshir seals the bronze pin with fresh wax and writes a transfer note: 'Chain of custody: Yazd fire temple, 11th century to 1367. Transferred to bearer for permanent archive custody.'
+
+> *Original `failText`:* He hands the case without the transfer note. The case is received but without formal chain-of-custody documentation.
+
+> *Revised `failText`:* He hands over the case without a transfer note. It travels, but with no formal record of who kept it.
+
+
+### `kya_c7a2`
+
+> *Original `desc`:* Isfahan road junction, heading west. A Greek physician from Constantinople is on the same road heading south for medical work in Isfahan. He has heard about the case through the Yazd community — he is part of a natural history circle in Constantinople and genuinely believes scientific examination serves scholarship better than continued ignorance. He makes a polite request to examine what might be a rare bird specimen.
+
+> *Revised `desc`:* On the road out of Yazd, where it branches for Isfahan, a Greek physician from Constantinople falls in with you. He is heading south to work in Isfahan, and he has heard about the case from the Yazd community. He belongs to a natural history circle in Constantinople and sincerely believes that examining things serves scholarship better than not knowing. He asks politely to look at what might be a rare bird.
+
+> *Revised `hint`:* Persuade the physician to leave the case sealed (CHA · Persuasion, DC 12).
+
+> *Original `passText`:* The case's value to the archive is precisely its sealed, unexamined state; scientific examination would resolve one question by eliminating another. He is gracious and asks only whether you will allow him to report the case's existence to the Constantinople scholarly circle. Agreed.
+
+> *Revised `passText`:* You tell him the case is valuable to the archive because it is sealed: examining it would settle one question by destroying another. He takes it graciously, and asks only to tell his circle in Constantinople that the case exists. You agree.
+
+
+### `kya_c7a3`
+
+> *Original `desc`:* Constantinople, Nikephoros Katakalon's study. He has assembled three colleagues from the natural history circle. Two want to open the case. Katakalon does not — he has prepared a position: the scholarly value of an unopened case lies precisely in the question it contains; examining the contents resolves the inventory claim but destroys the archival interest. His two colleagues disagree, not unreasonably.
+
+> *Revised `desc`:* In Constantinople, Nikephoros Katakalon has gathered three colleagues from the natural history circle in his study. Two want to open the case. Katakalon does not, and he has his argument ready: the case's value to scholars is the question it holds, and examining the contents would settle the inventory's claim but destroy the reason to keep it. His two colleagues disagree, and not unreasonably.
+
+> *Revised `hint`:* Win the argument for keeping the case sealed (CHA · Persuasion, DC 13).
+
+> *Original `passText`:* The archive that receives a sealed case with a credible inventory record holds two things — the inventory claim and the unexamined reality; both are preserved; opening the case reduces the archive's holdings by one. Katakalon wins the debate. He adds a notation: 'Received sealed, 1367, inventory verified without opening. The sealed state is the primary archival condition. N. Katakalon, Constantinople.'
+
+> *Revised `passText`:* You put it plainly: an archive that receives a sealed case with a believable inventory holds two things, the claim and the unexamined contents, and opening it leaves one. Katakalon carries the room. He adds a note: 'Received sealed, 1367, inventory verified without opening. The sealed state is the primary archival condition. N. Katakalon, Constantinople.'
+
+
+### `kya_c7a4`
+
+> *Original `desc`:* Northern road junction. Word has traveled faster than you. A Venetian natural history collector has a representative at the junction with a substantial offer. The offer is polite. Behind the representative at a discreet distance are four hired riders who will help if polite fails. The secondary track south turns before reaching the junction — adding half a day but avoiding the interception point.
+
+> *Revised `desc`:* On the road north out of Constantinople, word has gone ahead of you. A Venetian collector of natural history has a representative waiting at the junction with a large offer. The offer is polite. At a discreet distance behind him wait four hired riders, for if politeness fails. A smaller track turns off before the junction. It costs half a day, but it goes round the place where they are waiting.
+
+> *Revised `hint`:* Take the side track before the riders close in (STR · Athletics, DC 11).
+
+
+### `kya_c7a5`
+
+> *Original `desc`:* Weimar Archive. Archivus Sweelinck receives the sealed case — or the opened-and-resealed case, if the Constantinople debate was lost. He reads the inventory text on the exterior, the transfer note inside the pin-hole, and Katakalon's notation. He does not open it.
+
+> *Revised `desc`:* In the Weimar archive, Archivus Sweelinck receives the ivory case. He reads the inventory painted on the outside, the transfer note at the pin, and whatever Katakalon wrote on it. He does not open it.
+
+> *Revised `hint`:* Tell Sweelinck why he should not open it either (INT · History, DC 10).
+
+
+### `kya_26_act1`
+
+> *Original `desc`:* A minor Timurid official, Mahmud ibn Yusuf al-Haravi, keeps the Zábulistán Gallery Portrait in a locked cabinet behind his writing desk. He acquired it from an estate dispersal in Herat and has not shown it to anyone. He is not certain what it is. He places it on the table without comment and watches your face. The painted face is a man in a blue robe, crown, the eyes direct and sad. On the verso, in a later hand: 'This is the face she compared.'
+
+> *Revised `desc`:* In Herat, a minor Timurid official, Mahmud ibn Yusuf al-Haravi, keeps the Zábulistán Gallery Portrait locked in a cabinet behind his writing desk. He bought it at an estate sale and has shown it to no one, and he is not sure what it is. He lays it on the table without a word and watches your face. It shows a man in a blue robe and a crown, his eyes direct and sad. On the back, in a later hand: 'This is the face she compared.'
+
+> *Revised `hint`:* Persuade Mahmud the portrait should travel (CHA · Persuasion, DC 12).
+
+> *Original `failText`:* He is uncertain. He wants a written appraisal of the Zábulistán provenance before releasing it. You must return in two days.
+
+> *Revised `failText`:* He is not sure. He wants a written appraisal of the Zábulistán provenance first, and the portrait stays in his cabinet two more days.
+
+
+### `kya_26_act2`
+
+> *Revised `hint`:* Talk the patrol commander out of confiscating the portrait (CHA · Persuasion, DC 12).
+
+
+### `kya_26_act3`
+
+> *Revised `hint`:* Tell al-Ansari where the notation came from (INT · History, DC 13).
+
+
+### `kya_26_act4`
+
+> *Original `desc`:* At the Trebizond waterfront a Genoese collector named Bartolomeo Spinola has been waiting for you. His agent traced the portrait from Herat through Nishapur. He wants it for a set of four legendary king portraits he is assembling for a Venetian patron. He has two armed porters with him. He is not interested in negotiation. The porters move to flank you.
+
+> *Revised `desc`:* In Tabriz, by the caravanserai gate, a Genoese collector named Bartolomeo Spinola has been waiting for you. His agent traced the portrait from Herat through Nishapur, and he wants it for a set of four legendary kings he is assembling for a Venetian patron. He has two armed porters with him and no interest in bargaining. The porters move to flank you.
+
+> *Revised `hint`:* Keep the portrait from Spinola's porters (STR · Athletics, DC 14).
+
+> *Original `failText`:* You lose the portrait for three days while Spinola holds it as leverage. He eventually releases it when an Ottoman harbor official intervenes — not on your behalf, but because Spinola has no bill of sale.
+
+> *Revised `failText`:* Spinola holds the portrait for three days as leverage. He gives it up when a Jalayirid market official steps in, not for your sake, but because Spinola has no bill of sale.
+
+
+### `kya_26_act5`
+
+> *Original `desc`:* Archivus Sweelinck unwraps the felt. He reads the Pahlavi border. He reads the verso notation. He holds the portrait at arm's length, then closer. He sets it down. 'The notation says: this is the face she compared. Not: this is a portrait of Jemshíd. Not: this is the king. She compared this face to the face at the garden gate, and the man at the gate denied being himself. The portrait is evidence of an identification act that produced no confession and ended in betrayal and flight and death by poison.' He writes in the master ledger: Identification Records — Images Used in Acts of Recognition That Did Not Resolve; the Zábulistán Gallery Portrait, face of Jemshíd, used in a comparison that the subject refused to confirm. First entry.
+
+> *Revised `desc`:* In the scholars' quarter at Weimar, Archivus Sweelinck unwraps the felt. He reads the Pahlavi border, then the note on the back. He holds the portrait at arm's length, then closer, and sets it down. 'The notation says: this is the face she compared. Not: this is a portrait of Jemshíd. She compared this face to the face at the garden gate, and the man at the gate denied being himself. This is evidence of a recognition that produced no confession, and ended in betrayal, flight and death by poison.' He writes in the master ledger: Identification Records — Images Used in Acts of Recognition That Did Not Resolve; the Zábulistán Gallery Portrait, face of Jemshíd, used in a comparison that the subject refused to confirm. First entry.
+
+> *Revised `hint`:* Tell Sweelinck what the comparison recorded (CHA · Persuasion, DC 12).
+
+
+### `kya_27_act1`
+
+> *Original `desc`:* The Sistan military archive occupies two rooms in a disused caravanserai. The archivist, Yaqub al-Sistani, a retired Khorasani cavalry officer, has kept the garrison records of the Barrier Fort for twenty years. The Lance Remnant sits in a corner, wrapped in oilcloth. He does not treat it as important. 'It is from the fort. From the time of the Sohráb invasion. That is all I know.' Outside, a dry October wind pushes grit under the door.
+
+> *Revised `desc`:* In Sistan the military archive fills two rooms of a disused caravanserai. Its keeper, Yaqub al-Sistani, a retired Khorasani cavalry officer, has kept the records of the Barrier Fort for twenty years. The Lance Remnant sits in a corner wrapped in oilcloth, and he does not treat it as important. 'It is from the fort, from the time of the Sohráb invasion. That is all I know.' Outside, a dry October wind pushes grit under the door.
+
+> *Revised `hint`:* Work out what the lance remnant is (INT · Investigation, DC 12).
+
+> *Original `failText`:* He shrugs. He will give it to you if you want it — it is just wood. But without the identification, the archive intake record will be incomplete.
+
+> *Revised `failText`:* He shrugs. You can have it if you want it, he says; it is just wood. Without knowing whose it was, though, the archive's record of it will be incomplete.
+
+
+### `kya_27_act2`
+
+> *Revised `hint`:* Answer the mother truthfully about the lance (CHA · Persuasion, DC 12).
+
+
+### `kya_27_act3`
+
+> *Original `desc`:* The Nishapur madrasa scholar Farid al-Din Khorasani has spent years arguing that Gúrd-afríd is a poetic invention — no historical Persian military record names a warrior-woman at the Barrier Fort. He sees the lance fragment and the garrison record and immediately identifies both as likely forgeries produced to support a mythological tradition. He is not hostile. He is rigorous. His argument is: the garrison record is too clean, the lance too whole.
+
+> *Revised `desc`:* At the Nishapur madrasa, Farid al-Din Khorasani has spent years arguing that Gúrd-afríd is a poet's invention, since no Persian military record names a warrior-woman at the Barrier Fort. He sees the lance and the garrison record and calls both likely forgeries, made to support a legend. He is not hostile, only rigorous. The garrison record is too clean, he says, and the lance too whole.
+
+> *Revised `hint`:* Answer Farid's charge of forgery (INT · History, DC 13).
+
+> *Original `failText`:* He annotates the garrison record with his objections. The annotation is added to the TOKEN's chain of custody file. Sweelinck will note it.
+
+> *Revised `failText`:* He writes his objections on the garrison record, and they go into its chain of custody. Sweelinck will note them.
+
+
+### `kya_27_act4`
+
+> *Revised `hint`:* Keep the lance from the three riders (STR · Athletics, DC 14).
+
+
+### `kya_27_act5`
+
+> *Original `desc`:* Archivus Sweelinck holds the lance remnant horizontally, reads the break. He reads the garrison record. He sets the lance across two brackets on the shelf. He reads the break again. 'She cut it free from her own body. In the middle of the combat, with Sohráb watching, she cut the spear that had gone through her belt and pulled the piece out of her own side and rode away.' He is quiet. 'The weapons we receive in this archive have mostly been instruments of documents. This is a weapon that ended a combat without killing anyone. She bargained her way free and laughed when she got inside.' He writes in the master ledger: Combat Records — Weapons Recovered After Inconclusive Engagements. The broken lance of Gúrd-afríd, cut free from her own body. The combat ended without a death. She laughed.
+
+> *Revised `desc`:* In the scholars' quarter at Weimar, Archivus Sweelinck holds the lance remnant level and reads the break. He reads the garrison record, sets the lance across two brackets on the shelf, and reads the break again. 'She cut it free from her own body. In the middle of the fight, with Sohráb watching, she cut the spear that had gone through her belt, pulled the piece out of her own side and rode away.' He is quiet. 'Most of the weapons this archive receives have been instruments of documents. This one ended a fight without killing anyone. She bargained her way free and laughed when she got inside.' He writes in the master ledger: Combat Records — Weapons Recovered After Inconclusive Engagements. The broken lance of Gúrd-afríd, cut free from her own body. The combat ended without a death. She laughed.
+
+> *Revised `hint`:* Give Sweelinck the detail from Yazd (CHA · Persuasion, DC 12).
+
+
+### `kya_28_act1`
+
+> *Original `desc`:* A Timurid cultural official named Khwaja Ahmad Samarqandi oversees the redistribution of objects from the Ilkhanid treasury dispersal records. He has a list. The collar appears as Item 47: 'gold torque, dragon terminals, inscription claims Rustem trophy, condition excellent.' He does not believe the inscription. He is about to assign it to a metalworker for remelting as raw bullion — the gold is valuable; the object is not, to him. The office smells of dust and old paper. He has forty items to process before evening.
+
+> *Revised `desc`:* In Samarkand, a Timurid cultural official, Khwaja Ahmad Samarqandi, is working through the lists of the old Ilkhanid treasury and deciding where each object goes. The collar is Item 47: 'gold torque, dragon terminals, inscription claims Rustem trophy, condition excellent.' He does not believe the inscription. He is about to send it to a metalworker to be melted down, since the gold is worth something and the object, to him, is not. The office smells of dust and old paper, and he has forty items to get through before evening.
+
+> *Revised `hint`:* Persuade Khwaja Ahmad to release Item 47 (CHA · Persuasion, DC 12).
+
+> *Original `failText`:* He is unpersuaded. He issues a three-day review stay while you document the provenance claim. The metalworker is already scheduled.
+
+> *Revised `failText`:* He is not persuaded. He grants a three-day stay while you document the inscription's claim, and the metalworker stays booked.
+
+
+### `kya_28_act2`
+
+> *Original `desc`:* The Merv checkpoint on the Khurasan road collects a gold-weight tax on all metal objects leaving the eastern provinces. The torque is heavy — the inspector places it on a scale. His assistant is writing numbers. The dragon terminals gleam in the afternoon sun. Outside, camels move in a slow column toward Nishapur. The torque bears a Mongolian inscription added in the 14th century: 'Taken from the treasury of the Khakán of Chín by the champion Rustem of Sistan — this is recorded in the Book of Kings.'
+
+> *Revised `desc`:* At Merv, the checkpoint on the Khorasan road taxes all metal leaving the eastern provinces by weight of gold. The torque is heavy, and the inspector puts it on a scale while his assistant writes down numbers. The dragon terminals catch the afternoon sun. Outside, camels move in a slow column toward Nishapur. A Mongol inscription added in the 14th century runs round the collar: 'Taken from the treasury of the Khakán of Chín by the champion Rustem of Sistan — this is recorded in the Book of Kings.'
+
+> *Revised `hint`:* Persuade the inspector the torque is history, not bullion (CHA · Persuasion, DC 12).
+
+> *Original `failText`:* He taxes it at four percent of gold weight. You pay. The receipt is now part of the TOKEN's documentation — evidence that even a famous trophy can be treated as commodity.
+
+> *Revised `failText`:* He taxes it at four parts in a hundred of its gold weight, and you pay. The receipt joins the collar's papers, as proof that even a famous trophy can be weighed as metal.
+
+
+### `kya_28_act3`
+
+> *Original `desc`:* At the Constantinople Byzantine court, a visiting scholar from the Mongol court at Dadu — Zhao Wenru, on a cultural exchange visit — examines the collar. He is a specialist in Sino-Mongolian goldwork. He identifies the alloy as consistent with Tang dynasty production, not Seleucid or Achaemenid. The dragon terminals are Chinese, not Persian. His conclusion: the inscription and the Ilkhanid attribution are secondary — someone attached the Rustem-story to a genuine Chinese collar, probably in the 11th century. 'This torque was never near Rustem,' he says.
+
+> *Revised `desc`:* At the Byzantine court in Constantinople, a visiting scholar from the Mongol court at Dadu, Zhao Wenru, examines the collar. He knows Chinese and Mongol goldwork. He says the alloy is consistent with Tang work, not Seleucid or Achaemenid, and the dragon terminals are Chinese, not Persian. His conclusion is that someone attached the Rustem story to a genuine Chinese collar, probably in the 11th century. 'This torque was never near Rustem,' he says.
+
+> *Revised `hint`:* Answer Zhao Wenru's objection (INT · History, DC 13).
+
+
+### `kya_28_act4`
+
+> *Original `desc`:* At the Trebizond harbor market a Genoese gold dealer has heard about the collar. He offers twice what the Samarkand official would have charged the metalworker. He is polite, well-dressed, and his offer is genuinely fair. He sits across from you at a harbor-side table with a glass of wine. 'I will have it melted and the inscription recorded before the melt. The record will be kept.' He slides the contract across the table.
+
+> *Revised `desc`:* In Tabriz's market by the caravanserai gate, a Genoese gold dealer has heard about the collar. He offers twice what the Samarkand official's metalworker would have paid. He is polite and well dressed, and his offer is genuinely fair. He sits across a table from you with a glass of wine. 'I will have it melted, and the inscription copied before the melt. The record will be kept.' He slides the contract across.
+
+> *Revised `hint`:* Turn down the gold dealer's contract (CHA · Persuasion, DC 13).
+
+> *Original `failText`:* He is frustrated but not hostile. He follows you to the harbor exit and makes one more offer. You decline again. He raises his glass as you board.
+
+> *Revised `failText`:* He is frustrated but not hostile. He follows you to the gate and makes one more offer, which you decline. He raises his glass as you ride out.
+
+
+### `kya_28_act5`
+
+> *Original `desc`:* Archivus Sweelinck lifts the collar with both hands. He reads the Mongolian inscription. He reads Zhao Wenru's note. He reads the Ilkhanid seal. He sets it down on the table and looks at it from a distance. 'A Chinese torque. Made in Chín. Then someone attached the Rustem story to it, and the Ilkhanid treasury sealed it as authentic in 1320. And now it is here.' He writes: Tribute Records and Their Displacements — Objects Claimed by Epic Tradition That Predate the Claim; the Khakán's Golden Collar, Tang dynasty Sino-Persian alloy, dragon terminals, inscription claiming it as the tribute-trophy taken by Rustem from the Khakán of Chín. The archive holds the collar, the claim, the doubt, and the documentation of the incorporation.
+
+> *Revised `desc`:* In the scholars' quarter at Weimar, Archivus Sweelinck lifts the collar with both hands. He reads the Mongol inscription, then Zhao Wenru's note, then the Ilkhanid seal. He sets it down and looks at it from across the table. 'A Chinese torque, made in Chín. Then someone attached the Rustem story to it, the Ilkhanid treasury sealed it as genuine in 1320, and now it is here.' He writes: Tribute Records and Their Displacements — Objects Claimed by Epic Tradition That Predate the Claim; the Khakán's Golden Collar, Tang dynasty Sino-Persian alloy, dragon terminals, inscription claiming it as the tribute-trophy taken by Rustem from the Khakán of Chín. The archive holds the collar, the claim, the doubt, and the record of how the claim was attached.
+
+> *Revised `hint`:* Tell Sweelinck what the poem demanded of the collar (CHA · Persuasion, DC 12).
+
+
+### `kya_29_act1`
+
+> *Original `desc`:* The Herat manuscript room holds the tablet in a cedar box with the notation on the lid. The current custodian, Ahmad ibn Jafar al-Haravi — knows what it is and is proud of it. He is not certain it should leave Herat. 'This is part of our history,' he says. 'The gate-keeper who kept this was from this region. His family kept it for two hundred years.' The afternoon light through the latticed window marks the wall in a grid of gold and shadow. The tablet: a small clay tablet impressed with a merchant's seal — scales and double-fish — and the name 'Kherád of Persia, trader in embroideries and gems.' The gate-seal of Arjásp's fortress compound is at the lower left.
+
+> *Revised `desc`:* In Herat's manuscript room the tablet lies in a cedar box with a note on the lid. Its keeper, Ahmad ibn Jafar al-Haravi, knows what it is and is proud of it, and he is not sure it should leave Herat. 'This is part of our history,' he says. 'The gate-keeper who kept it was from this region, and his family kept it for two hundred years.' Light through the lattice marks the wall in a grid of gold and shadow. The tablet is small clay, pressed with a merchant's seal, scales and a double fish, and the name 'Kherád of Persia, trader in embroideries and gems.' The gate-seal of Arjásp's fortress is at the lower left.
+
+> *Revised `hint`:* Persuade Ahmad ibn Jafar to let the tablet leave Herat (CHA · Persuasion, DC 13).
+
+> *Original `failText`:* He is unconvinced by the argument of completeness. He will release the tablet only if the scholar Ahmad al-Farghani in Tabriz writes a letter of authentication. You must travel to Tabriz and return.
+
+> *Revised `failText`:* He is not moved by the argument that the record should be complete. He will release the tablet only on condition that Ahmad al-Farghani in Tabriz authenticates it, which is where you are going anyway.
+
+
+### `kya_29_act2`
+
+> *Revised `hint`:* Judge what the scribe's rubbing would do to the record (WIS · Insight, DC 12).
+
+
+### `kya_29_act3`
+
+> *Original `desc`:* Ahmad al-Farghani appears for the last time in the KYA cycle. He reads the Pahlavi on the tablet with his loupe. He reads the gate-seal. He reads the gate-keeper's name on the slip. He sets the tablet down and is quiet for a long time. 'Kherád means wisdom in Persian,' he says. 'Isfendiyár chose the name. The seal device is a fabrication — plausible, but not in any Persian guild register I have seen. He made a plausible lie.' He pauses. 'The gate-keeper kept it. That is what I cannot stop thinking about. The man who was deceived kept the evidence of his deception.'
+
+> *Revised `desc`:* In Tabriz, Ahmad al-Farghani reads the Pahlavi on the tablet with his loupe, then the gate-seal, then the gate-keeper's name on the slip. He sets the tablet down and is quiet a long time. 'Kherád means wisdom,' he says. 'Isfendiyár chose the name. The seal device is invented, plausible but in no Persian guild register I have seen. He made a plausible lie.' He pauses. 'The gate-keeper kept it. That is what I cannot stop thinking about. The man who was deceived kept the evidence of his deception.'
+
+> *Revised `hint`:* Draw out what al-Farghani cannot stop thinking about (CHA · Persuasion, DC 11).
+
+> *Original `passText`:* He writes it: 'Barzin the gate-keeper preserved the evidence of his own deception. This is the most honest thing in the document.' He dates the authentication. It is his last act in the KYA cycle.
+
+> *Revised `passText`:* He writes it down: 'Barzin the gate-keeper preserved the evidence of his own deception. This is the most honest thing in the document.' He dates the authentication. It is the last thing he will write for the archive.
+
+
+### `kya_29_act4`
+
+> *Original `desc`:* At the Trebizond harbor-side customs station the official opens the cedar box and reads the notation. He knows enough Persian to recognize 'merchant' and 'fortress.' He wants to understand what it is. He is not trying to confiscate it — he is simply curious in the way of a man who spends his days looking at what passes through the world. 'A false merchant's permit,' you say. He looks at it again. 'And it worked?' 'Yes.' He holds it for another moment.
+
+> *Revised `desc`:* At the customs house by Tabriz's caravanserai gate, the official opens the cedar box and reads the note. He knows enough Persian to make out 'merchant' and 'fortress,' and he wants to know what it is. He is not trying to confiscate it. He is curious, the way a man is who spends his days watching what passes through the world. 'A false merchant's permit,' you say. He looks at it again. 'And it worked?' 'Yes.' He holds it a moment longer.
+
+> *Revised `hint`:* Explain the false permit to the official (INT · History, DC 11).
+
+
+### `kya_29_act5`
+
+> *Original `desc`:* Archivus Sweelinck reads the Pahlavi. He reads the gate-seal. He reads al-Farghani's authentication with its final note. He reads Barzin's name on the slip. He sets the tablet down and taps the scales-and-fish motif with one finger. 'Kherád means wisdom,' he says. 'He named himself the merchant who is wise, and then he killed his host.' He is quiet. 'The gate-keeper kept the permit. The man who was deceived kept the evidence. That is not recorded in any text — it is in the authentication.' He writes: False Documents That Enabled Entry — Forgeries Preserved by Their Victims; the Kherád Trade Permit, clay tablet, gate-seal of the Brazen Fortress, name of Barzin the gate-keeper who preserved it. The archive opens a new category for documents that worked by being false.
+
+> *Revised `desc`:* In the scholars' quarter at Weimar, Archivus Sweelinck reads the Pahlavi, the gate-seal, al-Farghani's authentication with its last note, and Barzin's name on the slip. He sets the tablet down and taps the scales-and-fish seal with one finger. 'Kherád means wisdom,' he says. 'He named himself the wise merchant, and then he killed his host.' He is quiet. 'The gate-keeper kept the permit. The man who was deceived kept the evidence. That is in no text. It is in the authentication.' He writes: False Documents That Enabled Entry — Forgeries Preserved by Their Victims; the Kherád Trade Permit, clay tablet, gate-seal of the Brazen Fortress, name of Barzin the gate-keeper who preserved it. The archive opens a new category for documents that worked by being false.
+
+> *Revised `hint`:* Tell Sweelinck who kept the permit, and why it matters (CHA · Persuasion, DC 12).
+
+
+### `kya_30_act1`
+
+> *Original `desc`:* Nasir al-Din Kashani is seventy years old and knows he is dying. He has been a scholar in the Tabriz Jalayirid court his entire life — compiler of anthologies, corrector of manuscripts. His study is warm. The folio is on his desk, face-up. He has been looking at it. 'I wrote this two months ago,' he says. 'I was reading the new KYA volume — the Shah-Nameh and the Hafiz together in one binding — and I saw the chain. I do not think anyone has written it down before.' The recto: the Hafiz ghazal verse about Sikander's mirror, with Kashani's annotation tracing it back to the Cup of Jemshíd and then to Sikander's four goblets. The verso: 'There are three cups in Persian literature that see everything... The man who pours the wine is the archivist. He does not drink; he shows.'
+
+> *Revised `desc`:* In Tabriz, Nasir al-Din Kashani is seventy and knows he is dying. He has spent his life at the Jalayirid court compiling anthologies and correcting manuscripts. His study is warm, and the folio lies face up on his desk. 'I wrote this two months ago,' he says. 'I was reading the new volume, the Shah-Nameh and Hafiz bound together, and I saw the chain. I do not think anyone has written it down before.' On the front is Hafiz's verse about Sikander's mirror, with Kashani's note tracing it back to the Cup of Jemshíd and then to Sikander's four goblets. On the back: 'There are three cups in Persian literature that see everything... The man who pours the wine is the archivist. He does not drink; he shows.'
+
+> *Revised `hint`:* Persuade Kashani to send the folio to Weimar (CHA · Persuasion, DC 11).
+
+
+### `kya_30_act2`
+
+> *Revised `hint`:* Show Yaqub the chain in his own manuscript (INT · Investigation, DC 12).
+
+
+### `kya_30_act3`
+
+> *Revised `hint`:* Persuade the sheikh to release the folio without a copy (CHA · Persuasion, DC 13).
+
+
+### `kya_30_act4`
+
+> *Original `desc`:* Constantinople. The last checkpoint before Weimar. You have carried the Three-Cup Folio from Tabriz through Nishapur and Baghdad. Nikephoros Katakalon's door is open when you pass; he sees you through the window and calls out. He is working on his Byzantine Alexander-cycle commentary. He wants one look at the folio — he has heard about it through the scholars' network. He reads Kashani's note standing up, folio in hand. He wants to add a note connecting the Byzantine Alexander tradition to the Persian cup-chain.
+
+> *Revised `desc`:* In Constantinople, the last city before Weimar, you have carried the Three-Cup Folio from Tabriz through Nishapur and Baghdad. Nikephoros Katakalon's door is open as you pass, and he sees you through the window and calls out. He is writing a commentary on the Byzantine Alexander romances, and he has heard about the folio from other scholars. He reads Kashani's note standing up, folio in hand, and wants to add a note linking the Byzantine Alexander to the Persian chain of cups.
+
+> *Revised `hint`:* Keep Katakalon's pen off the margins (CHA · Persuasion, DC 12).
+
+
+### `kya_30_act5`
+
+> *Original `desc`:* Archivus Sweelinck reads the Three-Cup Folio recto and verso. He reads Yaqub ibn Ibrahim's margin note. He sets it down and looks at it for a long time. The archive is quiet. Outside, snow has begun — the first of the season. He says: 'Kashani saw that all three cups in the Persian tradition are one cup. The Cup of Jemshíd sees the seven climes. Sikander's mirror sees Dárá's realm. Hafiz's wine-cup holds both. And the man who pours does not drink.' He is quiet. 'The Shah-Nameh cycle opened with Kavah the blacksmith raising his apron. It closes with a scholar in Tabriz who read the whole volume and saw the cup that runs through it.' He writes: Acts of Reading That Produced the Archive — Connections Made by a Single Reader Across Multiple Works; the Three-Cup Folio of Nasir al-Din Kashani, Tabriz, c. 1367. The Shah-Nameh cycle — thirty vignettes, from the first fire to the last cup — is complete.
+
+> *Revised `desc`:* In the scholars' quarter at Weimar, Archivus Sweelinck reads the Three-Cup Folio front and back, then Yaqub ibn Ibrahim's margin note. He sets it down and looks at it a long time. The archive is quiet, and outside the first snow of the season has begun. 'Kashani saw that the three cups of the Persian tradition are one cup. The Cup of Jemshíd sees the seven climes. Sikander's mirror sees Dárá's realm. Hafiz's wine-cup holds both. And the man who pours does not drink.' He is quiet. 'The Shah-Nameh opened in this archive with Kavah the blacksmith raising his apron. It closes with a scholar in Tabriz who read the whole volume and saw the cup that runs through it.' He writes: Acts of Reading That Produced the Archive — Connections Made by a Single Reader Across Multiple Works; the Three-Cup Folio of Nasir al-Din Kashani, Tabriz, c. 1367. The Shah-Nameh collection, from the first fire to the last cup, is complete.
+
+> *Revised `hint`:* Tell Sweelinck what Kashani saw (CHA · Persuasion, DC 12).
+
+> *Original `passText`:* Sweelinck places the Three-Cup Folio in the archive's west case, at the end of the Shah-Nameh sequence. He writes a final note: 'The KYA cycle: thirty documents. The fire and the anger, the first night and the last cup. The man who pours the wine does not drink. The archive is the man who pours.' He closes the ledger. You receive the Archive Receipt for the Three-Cup Folio — KYA Complete.
+
+> *Revised `passText`:* Sweelinck places the Three-Cup Folio in the west case, at the end of the Shah-Nameh shelf, and writes a last note: 'The Shah-Nameh: thirty documents. The fire and the anger, the first night and the last cup. The man who pours the wine does not drink. The archive is the man who pours.' He closes the ledger. You receive the Archive Receipt for the Three-Cup Folio.
 
 
 ---
