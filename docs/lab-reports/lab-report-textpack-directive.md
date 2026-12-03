@@ -220,8 +220,8 @@ draft that added deltas by hand was wrong on four rows.
 
 | Measure | Start of day | Now |
 |---|---:|---:|
-| Arcs through the pass | 0 | 94 (+10 ADA titles) |
-| Fields written by textpack | 0 | 1,756 (sum of the apply receipts) |
+| Arcs through the pass | 0 | 101 (+10 ADA titles) |
+| Fields written by textpack | 0 | 1,896 (sum of the apply receipts) |
 | Quests | 2,853 | 2,723 (130 twins retired: §TEXT-03 65, §TEXT-05 65) |
 | Arcs (textpack rule) | 2,703 (old rule) | 644 |
 | Quests with DC in `desc` | 267 | **0** (162 by rewrite, 105 retired with the twins) |
@@ -969,6 +969,39 @@ $ npm run check:walk --prefix src -- --jobs 1                       ✗ 45/46: c
 ```
 
 The texts in full are in Appendix O.
+
+### IV-W. Twenty-second pass — ADA-31 to 37 (2026-12-03)
+
+`ada31`–`ada37`, 35 quests, **140 fields**, same frame (D30); every arc's subtitles name a text.
+
+| Arc | Episode | Token | Plant → payoff |
+|---|---|---|---|
+| `ada31` | Vali shot from cover, and his dying questions | Masud's two speeches; Khalid's alliance opinion; the academy's dissent | "why from the trees" is never answered → *The Standing Question and the Record*, folder left open |
+| `ada32` | Sampati's wings, burned shielding his brother, regrown as he tells the truth | Vardan's account; Father Nikolaos's monk struck dumb for a lie | he testifies grieving his brother (`ada26`) → *The Cost Discharged*: "the debt was paid when he spoke" |
+| `ada33` | the golden palace under the mountain, left with eyes shut | Yusuf's three impossibilities; Hasan's engineer's note; the hunger theory | "the door nobody could build" → *The Impossible Record* |
+| `ada34` | Trijata dreams her own king's ruin | Mahmud's chapter; Baraka's dream standard, with a fourth test added | "against her interest" → *The Credible Enemy* |
+| `ada35` | Sita refuses Hanuman's offer to carry her home, and sends her hair-jewel | Mariam's pages; Theodoros on procedure; the objection about the dead | "come properly" → *The Token That Creates the War* |
+| `ada36` | Mandodari mistaken for Sita; her warning and her lament | Basilios's paper; Ibrahim's laments; a copy released by the new king | "released by the new king" → *The Record of the Warning*: "the winners kept it" |
+| `ada37` | Sarama tells the captive the severed head is a trick | Ahmad's paper; Rashid's four kinds of informant | "nothing" underlined → a fifth heading, *The Compassion Archive* |
+
+**D31, five more.** `ada31_act2` (the military caravan) arrives at Damascus's gate; `ada32_act2` at the
+foot of the Zigana road where it reaches Trebizond; `ada33_act2`'s seed post "near Mosul" becomes the
+Jalayirid post on Basra's Tigris quay, which takes the Mosul boats; `ada34_act2` at Cairo's eastern
+gate, where the Sinai road starts; `ada36_act2` at Aleppo's north road gate; `ada37_act2` at Cairo's
+river gate. `ada34_act3`/`act4` are written for Jerusalem's lower court, where §TEXT-07 put them.
+
+**Found on the path: §TEXT-08.** 18 ADA acts carry the node's resident NPC instead of
+`archivus_sweelinck` (`armida_dam` on `ada06`/`ada18`/`ada31`, `konstantinos_philanthropenos` on
+`ada08`/`ada16`/`ada30`/`ada39`, `hamid_al_sarakhsi` on `ada07`). `_getNPCDialogue` picks the
+`questActive` pool for an NPC with an active quest, so Armida would speak her own declaration line
+during a Ramayana act. No text in these arcs names her; filed as a row, not fixed inline.
+
+```
+$ ./bin/api textpack apply build/textpack/ada31-37.edit.txt         ✓ written 140 · autoSaved
+$ npm run check:walk --prefix src -- --jobs 1                       ✓ 46/46 (badge bumped 39,859 → 39,894 first)
+```
+
+The texts in full are in Appendix P.
 
 ## V. Considerations
 
@@ -6523,6 +6556,464 @@ Seeds as in Appendix L: a place in `desc`, the two generic sentences, no `hint`.
 > *Revised `passText`:* "He heard every word, and decided the challenge mattered more." Sweelinck files the treatise under The Decision Not to Hear.
 >
 > *Revised `failText`:* He files it under Ignored Counsel. The word ignored lets Vali off, and the card keeps it.
+
+## Appendix P — twenty-second pass, ADA-31 to 37 written from their seeds
+
+Seeds as in Appendix L: a place in `desc`, the two generic sentences, no `hint`.
+
+### `ada31_act1`
+
+> *Original `desc`:* Masud al-Halabi's study, Aleppo.
+
+> *Revised `desc`:* Masud al-Halabi in Aleppo is writing about a dying man's questions. In the Rama story the monkey-king Vali was fighting his brother when an arrow came out of the trees and dropped him. Before he died he asked the prince who shot it why he had done it from hiding, while Vali was fighting someone else, over a quarrel that wasn't his. The prince answered him at length. Masud has both speeches copied out, and he asks you to find the question the prince never answered.
+>
+> *Revised `hint`:* Find the question in Vali's speech that the prince's answer leaves out (INT · Investigation, DC 12).
+>
+> *Revised `passText`:* The prince answers why Vali deserved to die. He never answers why from the trees. "So the method stands unanswered," Masud says, and heads his copy The Dying Interrogation.
+>
+> *Revised `failText`:* You find the prince's answer complete. Masud sends the copy south without the note he would have written.
+
+
+### `ada31_act2`
+
+> *Original `desc`:* Mamluk military caravan, road south.
+
+> *Revised `desc`:* A Mamluk military caravan comes into Damascus with you in its dust, and at the gate its commander asks to see what a traveller from Aleppo is carrying to the city's lawyers. He reads the heading, then the dying king's complaint about an arrow from cover, and asks whether this is a book against ambush.
+>
+> *Revised `hint`:* Persuade the commander the book takes no side on ambush (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* "It asks the question. It doesn't answer it." The commander, who has laid a few ambushes, says that is the right way round, and sends you on to the lawyers' quarter.
+>
+> *Revised `failText`:* He keeps the copy for his officers to read, and they argue over it for two days. It comes back with a cavalry captain's notes in the margin.
+
+
+### `ada31_act3`
+
+> *Original `desc`:* Khalid ibn Umar's office, Damascus.
+
+> *Revised `desc`:* Khalid ibn Umar keeps an office in Damascus for questions of treaty law. He reads Masud's copy and says the prince had an alliance with Vali's brother, sworn before the fight. An ally's duty can justify a great deal. He asks you whether it justifies the trees.
+>
+> *Revised `hint`:* Persuade Khalid to keep the question open (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* "The alliance tells you why he shot. It doesn't tell you why he hid." Khalid writes his opinion on the alliance and adds a line saying the method is outside it.
+>
+> *Revised `failText`:* Khalid writes that the alliance covers it all. Masud's question goes on to the academy with an answer bolted to it.
+
+
+### `ada31_act4`
+
+> *Original `desc`:* Damascus, military academy dissent offer.
+
+> *Revised `desc`:* A teacher from the Damascus military academy has read Khalid's opinion and wants to add a dissent. Fair combat has rules, he says, and the prince broke them, whatever his reasons. He offers his dissent for the record and asks what you think of it.
+>
+> *Revised `hint`:* Judge whether the teacher's dissent belongs in the record (WIS · Insight, DC 11).
+>
+> *Revised `passText`:* It does. It's the question Vali asked, argued by someone who teaches soldiers. Khalid lets it go in after his own opinion.
+>
+> *Revised `failText`:* You turn it down as a soldier's grievance. The record reaches Weimar with one side argued.
+
+
+### `ada31_act5`
+
+> *Original `desc`:* Weimar archive intake.
+
+> *Revised `desc`:* Sweelinck reads Masud's copy, Khalid's opinion on the alliance and the academy's dissent. A king shot from cover while he fought someone else, a dying question about the method, and a long answer that doesn't cover it. He asks whether the archive should file it as answered.
+>
+> *Revised `hint`:* Tell Sweelinck whether Vali's question was answered (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "The answer's on record, and the question still stands. File both." Sweelinck files it under The Standing Question and the Record, and leaves the folder open.
+>
+> *Revised `failText`:* He files it under Justified Killings. The dissent goes in behind the opinion, where nobody will read it.
+
+
+### `ada32_act1`
+
+> *Original `desc`:* Vardan Grigoryan's study, Erzincan.
+
+> *Revised `desc`:* Vardan Grigoryan in Erzincan collects stories in which telling the truth heals the teller. In the Rama story the old vulture Sampati had no wings. They burned off when he flew between his younger brother and the sun. He was told they would grow back on the day he helped the prince's search. When the searchers came, he told them where the queen was held, and as he spoke, his feathers came back. He was also the brother of the vulture who had died fighting for her.
+>
+> *Revised `hint`:* Find what Vardan's account of the healing leaves unsaid (WIS · Insight, DC 11).
+>
+> *Revised `passText`:* The searchers told him first that his brother was dead. He gave his testimony grieving. Vardan adds the line, and says it is the better story for it.
+>
+> *Revised `failText`:* You find nothing missing. Vardan's account has the wings and not the grief.
+
+
+### `ada32_act2`
+
+> *Original `desc`:* Zigana pass checkpoint, eastern approach.
+
+> *Revised `desc`:* The checkpoint at the foot of the Zigana road, where it comes down to Trebizond's landward gate, belongs to the empire's customs. The officer reads the first page of Vardan's account and asks why an Armenian is sending stories about birds to a monastery.
+>
+> *Revised `hint`:* Persuade the officer the account is meant for the monks (CHA · Persuasion, DC 11).
+>
+> *Revised `passText`:* "Father Nikolaos collects miracles. This one's a vulture's." The officer crosses himself in case and lets you through.
+>
+> *Revised `failText`:* He holds it until a monk from the monastery comes down to vouch for you, which takes a day.
+
+
+### `ada32_act3`
+
+> *Original `desc`:* Father Nikolaos's study, Trebizond monastery.
+
+> *Revised `desc`:* Father Nikolaos keeps the saints' lives in the monastery's library in Trebizond. He reads Vardan's account and says he has its twin: a monk who was struck dumb for a lie, and whose voice came back on the day he told the truth. He asks whether you see the parallel or only the feathers.
+>
+> *Revised `hint`:* Show Father Nikolaos how the two stories match (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "In both of them the loss was a debt, and speaking paid it." Nikolaos copies his monk's life to go with the vulture's, and writes Parallel across the top.
+>
+> *Revised `failText`:* You see the feathers. Nikolaos sends the account on without his monk, saying the likeness would only confuse a Latin.
+
+
+### `ada32_act4`
+
+> *Original `desc`:* Trebizond monastery, deacon's verification.
+
+> *Revised `desc`:* Nothing leaves the monastery library without the bishop's deacon checking it. The deacon has read the two stories side by side and objects. One is a saint and the other is a bird out of a pagan book, and he will not let them leave Trebizond in the same parcel.
+>
+> *Revised `hint`:* Persuade the deacon to let the two stories go together (CHA · Persuasion, DC 11).
+>
+> *Revised `passText`:* "Father Nikolaos put them together, not me. The bird is the one being compared." The deacon allows a comparison, signs the parcel, and sends it to Weimar.
+>
+> *Revised `failText`:* The deacon separates them. The vulture goes to Weimar alone, and the saint stays in Trebizond.
+
+
+### `ada32_act5`
+
+> *Original `desc`:* Weimar archive intake.
+
+> *Revised `desc`:* Sweelinck reads Vardan's account of a vulture who lost his wings saving his brother and grew them back telling the truth, with Father Nikolaos's monk beside it. He asks what grew the wings back.
+>
+> *Revised `hint`:* Tell Sweelinck what paid for Sampati's wings (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "The telling. The debt was paid when he spoke." Sweelinck files both stories under The Cost Discharged.
+>
+> *Revised `failText`:* He files the vulture under Miracles and the monk under Saints, and the parallel between them is gone.
+
+
+### `ada33_act1`
+
+> *Original `desc`:* Yusuf ibn Ibrahim's study, Amid.
+
+> *Revised `desc`:* Yusuf ibn Ibrahim in Amid is writing about a building that cannot stand. In the Rama story the searchers went into a cave looking for water and found a palace under the mountain, made of gold, with light and no sun, and trees in fruit. An old woman who lived there fed them and told them a demon architect had built it. To leave, they had to shut their eyes, and when they opened them they were outside. Yusuf wants the impossibilities listed before his treatise goes to Basra.
+>
+> *Revised `hint`:* List what makes the cave impossible (INT · Investigation, DC 11).
+>
+> *Revised `passText`:* The light with no source, the fruit with no season, and the way out that needs no door. Yusuf numbers them and writes The Structural Impossibility at the top.
+>
+> *Revised `failText`:* You list the gold and the fruit and miss the way out. Yusuf's treatise has two impossibilities and should have three.
+
+
+### `ada33_act2`
+
+> *Original `desc`:* Jalayirid customs post, near Mosul.
+
+> *Revised `desc`:* The Jalayirid customs post on Basra's Tigris quay takes the boats that come down from Mosul. The clerk reads Yusuf's treatise and sees gold, palaces and a hidden mountain, and asks you where the mountain is.
+>
+> *Revised `hint`:* Persuade the clerk the gold in the treatise is not taxable (CHA · Persuasion, DC 11).
+>
+> *Revised `passText`:* "In a story. You can only leave it with your eyes shut." The clerk laughs, says that describes most of what comes down the river, and stamps your pass.
+>
+> *Revised `failText`:* He records the treatise as a report of mineral deposits, and sends a copy to the governor's mines office.
+
+
+### `ada33_act3`
+
+> *Original `desc`:* Hasan ibn Dawud's engineering office, Basra.
+
+> *Revised `desc`:* Hasan ibn Dawud runs an engineering office in Basra: dikes, canals and the roofs of the big warehouses. Yusuf wants him to say whether the cave could be built. Hasan says engineers don't read fables, but he hasn't yet told you to leave.
+>
+> *Revised `hint`:* Persuade Hasan to read the cave as an engineer (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* "Tell Yusuf which part is hardest, and he'll know which part is the miracle." Hasan reads it. He says the roof and the light he could fake with light-wells. The door, he says, nobody could build.
+>
+> *Revised `failText`:* Hasan won't read it. The treatise goes on without an engineer's opinion on it.
+
+
+### `ada33_act4`
+
+> *Original `desc`:* Basra, natural philosopher's competing framework.
+
+> *Revised `desc`:* A natural philosopher in Basra has heard Hasan's verdict and calls on him with a competing analysis. The cave was never a building, he says. The searchers were starving, and starving men see palaces. He wants his analysis to replace Hasan's.
+>
+> *Revised `hint`:* Weigh the philosopher's analysis against Hasan's (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "Both go. One says what's impossible, the other says why they might have seen it anyway." The philosopher accepts second place in the parcel.
+>
+> *Revised `failText`:* You let the hunger replace the engineering. The treatise reaches Weimar with the cave explained away.
+
+
+### `ada33_act5`
+
+> *Original `desc`:* Weimar archive intake.
+
+> *Revised `desc`:* Sweelinck reads Yusuf's three impossibilities, Hasan's note on the door and the philosopher's hunger. A golden palace under a mountain, which the searchers left with their eyes shut. He asks how the archive files a record of something that cannot exist.
+>
+> *Revised `hint`:* Tell Sweelinck how to file the cave (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "As a record. What they reported is a fact, and whether the cave was one is another drawer." Sweelinck files it under The Impossible Record.
+>
+> *Revised `failText`:* He files it under Fables. The engineer's opinion is filed with it and will not be found by engineers.
+
+
+### `ada34_act1`
+
+> *Original `desc`:* Mahmud ibn Rashid's madrasa study, Cairo.
+
+> *Revised `desc`:* Mahmud ibn Rashid teaches in a Cairo madrasa, and he is writing about prophets who have nothing to gain. In the Rama story the demon women guarding the captive queen were threatening her when the oldest of them, Trijata, woke from a dream. She had seen the demon king's ruin and the prince's victory, and she told the others to stop threatening the queen while they still could. Mahmud calls her the disinterested prophet, and asks you whether the name is right.
+>
+> *Revised `hint`:* Judge whether Trijata gains anything from her dream (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "She loses by it. Her king falls in it." Mahmud nods. "Then she's not disinterested," he says. "She's against her interest. That's better," and he renames the chapter.
+>
+> *Revised `failText`:* You agree the name is right. Mahmud sends it to Jerusalem as written, and a reader there will find what he missed.
+
+
+### `ada34_act2`
+
+> *Original `desc`:* Mamluk checkpoint, Sinai road.
+
+> *Revised `desc`:* At the checkpoint at Cairo's eastern gate, where the Sinai road starts, the Mamluk officer reads anything going to Jerusalem's scholars. Mahmud's chapter is about a prophecy of a king's fall.
+>
+> *Revised `hint`:* Persuade the officer the prophecy is about a demon king (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* "An island king with ten heads." The officer counts the heads in the text and decides none of them are the sultan's.
+>
+> *Revised `failText`:* He sends the chapter to the citadel to be read by someone with more authority, and you wait a day at the gate.
+
+
+### `ada34_act3`
+
+> *Original `desc`:* Baraka ibn Yusuf's study, Jerusalem.
+
+> *Revised `desc`:* Baraka ibn Yusuf in Jerusalem's lower court has written the standard for when a dream counts as evidence: the dreamer must be sound, the dream must be clear, and it must be confirmed by what happens. He reads Mahmud's chapter and asks you which of his three tests Trijata passes.
+>
+> *Revised `hint`:* Test Trijata's dream against Baraka's standard (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "All three, and a fourth you haven't written. She had every reason to dream otherwise." Baraka adds the fourth test to his standard in the margin.
+>
+> *Revised `failText`:* You give him the three. Baraka signs the chapter as meeting his standard, which it does, and no more.
+
+
+### `ada34_act4`
+
+> *Original `desc`:* Jerusalem, theologian's source objection.
+
+> *Revised `desc`:* A theologian in Jerusalem objects to the chapter before it leaves. A prophecy, he says, cannot come from a demon. If Trijata dreamed true, it was an accident, and an accident is not evidence. He wants the chapter withdrawn.
+>
+> *Revised `hint`:* Answer the theologian's objection about the dreamer (WIS · Insight, DC 11).
+>
+> *Revised `passText`:* "Then call it testimony, not prophecy. A guard who tells you her own side will lose is a witness worth hearing." The theologian allows testimony, and the chapter goes to Weimar.
+>
+> *Revised `failText`:* The theologian's objection is attached to the chapter. It reaches Weimar with a note calling its subject a demon's accident.
+
+
+### `ada34_act5`
+
+> *Original `desc`:* Weimar archive intake.
+
+> *Revised `desc`:* Sweelinck reads Mahmud's chapter, Baraka's fourth test and the theologian's word, testimony. A demon guard who dreamed her own king's ruin and warned the others to be kind to his prisoner. He asks why anyone should believe her.
+>
+> *Revised `hint`:* Tell Sweelinck why Trijata is credible (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "Because she's on the other side. She had every reason to dream otherwise." Sweelinck files it under The Credible Enemy.
+>
+> *Revised `failText`:* He files it under Dreams and Omens. The other side is not mentioned on the card.
+
+
+### `ada35_act1`
+
+> *Original `desc`:* Mariam bint Khaled's study, Beirut.
+
+> *Revised `desc`:* Mariam bint Khaled in Beirut is writing about a rescue that was refused. In the Rama story the envoy Hanuman found the captive queen in the demon king's grove and offered to carry her home on his back that night. She refused. She would not leave by stealth, she said, or in another's arms. The prince must come for her himself. Instead she gave Hanuman the jewel from her hair to take to him. Mariam asks you why she refused.
+>
+> *Revised `hint`:* Work out what the queen's refusal was about (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "It was about how she came back, not whether. A rescue by stealth would have been a theft." Mariam writes The Form of the Act at the head of her pages.
+>
+> *Revised `failText`:* You call it fear of the leap. Mariam writes that down and crosses it out after you have gone.
+
+
+### `ada35_act2`
+
+> *Original `desc`:* Mamluk coast road checkpoint, near Tripoli.
+
+> *Revised `desc`:* At Antioch's coast gate the Mamluk checkpoint reads what comes up from Tripoli. The officer finds that Mariam's pages are about a woman who refused to be rescued and wants to know what her family thought.
+>
+> *Revised `hint`:* Persuade the officer the pages raise no family question (CHA · Persuasion, DC 11).
+>
+> *Revised `passText`:* "Her husband came for her with an army. The family was satisfied." The officer thinks that is the right ending and waves you through.
+>
+> *Revised `failText`:* He sends for a clerk to read it, who spends the afternoon on it and approves it with a sigh.
+
+
+### `ada35_act3`
+
+> *Original `desc`:* Theodoros al-Antaki's study, Antioch.
+
+> *Revised `desc`:* Theodoros al-Antaki in Antioch argues that some things are done right only one way. A marriage made by fraud is no marriage, and a rescue made by stealth is no rescue. He has read Mariam's pages and wants to add his argument to them, but only if you can tell him why the queen sent the jewel.
+>
+> *Revised `hint`:* Persuade Theodoros the jewel belongs in his argument (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* "It's the summons. She couldn't go, so she sent the jewel to say come properly." Theodoros adds a page, The Intrinsic Procedure, and puts the jewel at the centre of it.
+>
+> *Revised `failText`:* Theodoros adds his argument and leaves the jewel out. His page explains the refusal and not what came after.
+
+
+### `ada35_act4`
+
+> *Original `desc`:* Antioch, second philosopher's pride objection.
+
+> *Revised `desc`:* A second philosopher in Antioch has read both papers and calls the refusal pride. Hanuman could have carried her home that night, he says, and instead there was a war, and thousands died for the form of the thing. He wants his objection filed with the rest.
+>
+> *Revised `hint`:* Judge the philosopher's objection about the war (WIS · Insight, DC 11).
+>
+> *Revised `passText`:* "Then file it. He's asking what the form was worth, and that's the right question." Mariam accepts his page into the parcel.
+>
+> *Revised `failText`:* You dismiss it as cynicism. The parcel goes to Weimar without the cost of the war in it.
+
+
+### `ada35_act5`
+
+> *Original `desc`:* Weimar archive intake.
+
+> *Revised `desc`:* Sweelinck reads Mariam's pages, Theodoros's argument and the objection about the dead. A queen who wouldn't be carried home by stealth, and a jewel sent in her place. He asks what the jewel did.
+>
+> *Revised `hint`:* Tell Sweelinck what the jewel did (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "It proved she was alive and would wait. That made it a war instead of a theft." Sweelinck files the parcel under The Token That Creates the War.
+>
+> *Revised `failText`:* He files it under Love Tokens. The war is not on the card.
+
+
+### `ada36_act1`
+
+> *Original `desc`:* Basilios al-Antaki's study, Antioch.
+
+> *Revised `desc`:* Basilios al-Antaki keeps what survived of the old principality's records in Antioch, a conquered city's archive in a conquered city. He is writing about the demon king's queen, Mandodari. In the Rama story the envoy, searching the palace at night, found her asleep in splendour and took her for the captive queen until he saw she slept content. Later she was the one who warned the king to give the captive back, and she mourned him when he fell. Basilios asks you to find where the story first misreads her.
+>
+> *Revised `hint`:* Find the first time the story mistakes Mandodari (INT · Investigation, DC 11).
+>
+> *Revised `passText`:* In the bedchamber, where she is taken for another woman. "So the story mistakes her before anyone else does," Basilios says, and heads his paper The Conquered Archive.
+>
+> *Revised `failText`:* You find the lament and miss the bedchamber. Basilios's paper starts where her story ends.
+
+
+### `ada36_act2`
+
+> *Original `desc`:* Mamluk road checkpoint, northern Syria.
+
+> *Revised `desc`:* At Aleppo's north road gate the Mamluk post reads anything that comes from Antioch's old records. The officer sees that Basilios's paper speaks well of a queen whose city fell.
+>
+> *Revised `hint`:* Persuade the officer the paper praises no fallen house he knows (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* "A demon queen, on an island, whose city fell to monkeys." The officer grants that he has no orders about monkeys, and lets you in.
+>
+> *Revised `failText`:* He holds the paper for the citadel's reader, who returns it with Antioch underlined wherever it appears.
+
+
+### `ada36_act3`
+
+> *Original `desc`:* Ibrahim ibn Suleiman's archive office, Aleppo.
+
+> *Revised `desc`:* Ibrahim ibn Suleiman runs an archive office in Aleppo with a collection of laments by the wives of defeated kings. He reads Basilios's paper and says he would take Mandodari's lament into the collection, but only the lament, without the warning that came before it.
+>
+> *Revised `hint`:* Persuade Ibrahim to take the warning with the lament (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* "She mourns him the way she does because she told him so first." Ibrahim takes both and files the warning in front.
+>
+> *Revised `failText`:* Ibrahim takes the lament only. The warning goes on to Weimar alone, without the grief that follows it.
+
+
+### `ada36_act4`
+
+> *Original `desc`:* Aleppo, Vibhishana-release angle.
+
+> *Revised `desc`:* A scholar in Aleppo offers a better copy of the lament, from a version in which the defector brother, who became king after the war, released the queen's words himself. The copy is fuller and handsomer. It also comes through the winner's hands.
+>
+> *Revised `hint`:* Judge whether to take the winner's copy (WIS · Insight, DC 11).
+>
+> *Revised `passText`:* Take it, and write down whose hands it passed through. Ibrahim notes on the copy: released by the new king.
+>
+> *Revised `failText`:* You take it without noting the release. The copy reaches Weimar looking like her own words.
+
+
+### `ada36_act5`
+
+> *Original `desc`:* Weimar archive intake.
+
+> *Revised `desc`:* Sweelinck reads Basilios's paper, Ibrahim's warning and lament, and the copy from the new king's hands. A queen mistaken for another woman, who warned her husband and mourned him, and whose words survive through the brother who won. He asks who keeps a loser's warning.
+>
+> *Revised `hint`:* Tell Sweelinck who kept Mandodari's warning (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "The winners did, and that's why you note it and keep it." Sweelinck files the papers under The Record of the Warning.
+>
+> *Revised `failText`:* He files it under Laments. The warning is in the folder and not in the index.
+
+
+### `ada37_act1`
+
+> *Original `desc`:* Ahmad al-Iskandarani's study, Alexandria.
+
+> *Revised `desc`:* Ahmad al-Iskandarani in Alexandria is writing about intelligence given out of pity. In the Rama story the demon king showed the captive queen a severed head made to look like her husband's. One of the demon women, Sarama, came to her afterward and told her the truth. It was a trick, her husband was alive, and Sarama would tell her what the king's council said. Ahmad asks you to find what Sarama got for it.
+>
+> *Revised `hint`:* Find what Sarama gained by telling the queen the truth (INT · Investigation, DC 12).
+>
+> *Revised `passText`:* Nothing. No pay, no promise, no revenge. Ahmad heads his paper The Compassion Intelligence and underlines nothing.
+>
+> *Revised `failText`:* You find a motive that isn't in the text. Ahmad writes it down as a possibility, and it weakens his paper.
+
+
+### `ada37_act2`
+
+> *Original `desc`:* Mamluk delta checkpoint, Nile road.
+
+> *Revised `desc`:* At Cairo's river gate, where the boats come up the Nile from the delta, the Mamluk post reads anything about informants. Ahmad's paper is about a woman who passed her king's council to his prisoner.
+>
+> *Revised `hint`:* Persuade the officer the paper teaches no one to inform (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* "She did it for nothing. Nobody in Cairo could copy that." The officer says that is true of Cairo and lets you through.
+>
+> *Revised `failText`:* He keeps a copy for the city's chief of police, who will read it closely.
+
+
+### `ada37_act3`
+
+> *Original `desc`:* Rashid ibn Ahmad's madrasa, Cairo.
+
+> *Revised `desc`:* Rashid ibn Ahmad teaches at a madrasa in Cairo and has a taxonomy of informants in four kinds: the paid, the forced, the believer and the vengeful. He reads Ahmad's paper and wants to put Sarama in one of the four.
+>
+> *Revised `hint`:* Persuade Rashid that Sarama fits none of his four (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* "She wasn't paid, forced, converted or wronged. She was sorry for the prisoner." Rashid reads his four headings again and leaves a space under them.
+>
+> *Revised `failText`:* Rashid files her as a believer. His taxonomy keeps four kinds.
+
+
+### `ada37_act4`
+
+> *Original `desc`:* Cairo madrasa, fifth-category dispute.
+
+> *Revised `desc`:* Rashid's students argue over the space under the four headings. One says pity is a weakness, not a motive. Another says it is the most dangerous kind, since no one can buy it back. Rashid asks you to settle it.
+>
+> *Revised `hint`:* Settle whether pity is a fifth kind of informant (WIS · Insight, DC 11).
+>
+> *Revised `passText`:* "It's a fifth kind, and the hardest to stop, since there's nothing to offer it instead." Rashid writes The Fifth Category in the space.
+>
+> *Revised `failText`:* You call it weakness. The students go on arguing, and the space stays empty.
+
+
+### `ada37_act5`
+
+> *Original `desc`:* Weimar archive intake.
+
+> *Revised `desc`:* Sweelinck reads Ahmad's paper and Rashid's taxonomy with the fifth heading written in. A demon woman who saw a prisoner shown her husband's false head and told her the truth for nothing. He asks where the archive keeps that.
+>
+> *Revised `hint`:* Tell Sweelinck where Sarama belongs (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "With the intelligence, under its own heading. She was the best source in the city." Sweelinck files it under The Compassion Archive.
+>
+> *Revised `failText`:* He files it under Kind Deeds. No one who reads intelligence will find it there.
 
 
 ---
