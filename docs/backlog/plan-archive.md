@@ -19,6 +19,12 @@
 
 ---
 
+## Archived 2026-12-03 — §TEXT-12 (Song of Roland scenes off the Birka shore)
+
+### §TEXT-12 — six Song of Roland scenes named in Aix, the Pyrenees and Roncevaux trigger on the Birka shore (NEW 2026-12-03 during §TEXT-01, 🟡 move what has a node, as the user chose for §TEXT-10)
+
+- [x] ✅ SHIPPED 2026-12-03 `f1e5cd4c` **§TEXT-12 — `ost_08`–`ost_11` all trigger at `BK`; six of their scenes name places the map has.** Moved through `./bin/api put`: `ost_08_act1`–`3` (a scribe in Aix, the Aix road) → `AIX`; `ost_10_act2`–`3` (the monastery in the Pyrenean foothills) → `PYR`; `ost_11_act1` (the marker at Roncevaux) → `RON`. Each id occurs once in `play.html`; none carries a gate or pass flag. Read back from disk: all six at their new nodes. Left at `BK`: `ost_09` (no place named), `ost_11_act2` (Lyons, no node), `ost_11_act3` (an unnamed road). `check:walk` 46/46. Record: lab report §IV-AF.
+
 ## Archived 2026-12-03 — §TEXT-10 (Ring's court moved to RNG)
 
 ### §TEXT-10 — Frithiof's Saga scenes trigger at nodes that cannot hold them: Ring's court at Balder's grove, at Constantinople and at Venice; Orkney at Balder's grove and at Lejre (NEW 2026-12-03 during §TEXT-01, 🟠 which nodes — Ring's court has `RNG`; Orkney has no node)

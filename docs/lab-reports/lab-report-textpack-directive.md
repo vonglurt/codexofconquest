@@ -220,8 +220,8 @@ draft that added deltas by hand was wrong on four rows.
 
 | Measure | Start of day | Now |
 |---|---:|---:|
-| Arcs through the pass | 0 | 152 (+10 ADA titles) |
-| Fields written by textpack | 0 | 2,563 (sum of the apply receipts) |
+| Arcs through the pass | 0 | 157 (+10 ADA titles) |
+| Fields written by textpack | 0 | 2,622 (sum of the apply receipts) |
 | Quests | 2,853 | 2,723 (130 twins retired: §TEXT-03 65, §TEXT-05 65) |
 | Arcs (textpack rule) | 2,703 (old rule) | 644 |
 | Quests with DC in `desc` | 267 | **0** (162 by rewrite, 105 retired with the twins) |
@@ -1257,6 +1257,43 @@ $ npm run check:walk --prefix src -- --jobs 1                       ✓ 46/46 (b
 ```
 
 The fields in full are in Appendix X.
+
+### IV-AF. Thirty-first pass — the Song of Roland complete, `ost_07` to `ost_11`; §TEXT-12 (2026-12-03)
+
+25 quests, **59 fields**: 25 hints, 17 `desc`, 6 `passText`, 11 `failText`. Every `ost` quest
+(55) now has a `hint`.
+
+**Failures that ended the story.** Eight `failText`s in `ost_08`–`ost_11` destroyed what the next act
+carries: "The courier takes the tablets", "The letter is destroyed", "The sealed letter dies with
+him", "The confession remains sealed", "The mason's confession is burned", and three Weimar acts
+where "the archivist refuses" before act 5 shelves the same document. No data runs those outcomes
+and every later act contradicts them. Each now costs something the arc can carry on from: a day,
+a scorched edge, a weaker filing, a confiscated copy with the original sewn into a coat. The rule
+is §V-2's: the text may not promise what the engine does not do, and a fail that ends an arc the
+next quest continues is such a promise.
+
+**Labels.** The act-4 Weimar scenes said "the archivist"; they now name Sweelinck, who is the
+archivist and whose desk act 5 is. `ost_11_act5`'s `desc` ended "OST COMPLETE." (D27). `ost_07_act2`'s
+`failText` promised "a second inquiry will meet you at the coast", which nothing runs.
+
+**§TEXT-12, filed and closed in this pass.** `ost_08`–`ost_11` trigger on the Birka shore (`BK`), but six
+of their scenes name places the map has: a scribe in Aix and the Aix road (`ost_08_act1`–`3`), a
+monastery in the Pyrenean foothills (`ost_10_act2`–`3`), the marker at Roncevaux (`ost_11_act1`).
+Moved to `AIX`, `PYR` and `RON` on the rule the user chose for §TEXT-10 (a): move what has a node,
+leave what does not. Left: the widow's house and Baldwin's road (`ost_09`, no place named), the mason
+in Lyons (`ost_11_act2`, no Lyons node), and the courtiers' road (`ost_11_act3`). Each moved id occurs
+once in `play.html`; none has a gate or a pass flag. One `put` hung with no response and was stopped
+(the harness had moved the command to the background after 600 s); it had written nothing, the
+server answered the next ping, and the six moves then went through one by one under a 30 s
+timeout each.
+
+```
+$ ./bin/api textpack apply build/textpack/ost-b.edit.txt            ✓ written 59 · autoSaved      (ccddda90)
+$ ./bin/api put quest ost_08_act1 activateNode=AIX                  (×6, AIX/PYR/RON)           (f1e5cd4c)
+$ npm run check:walk --prefix src -- --jobs 1                       ✓ 46/46 (badge 40,209 → 40,254 first)
+```
+
+The fields in full are in Appendix Y.
 
 ## V. Considerations
 
@@ -9996,6 +10033,270 @@ Every changed field, original then revised. A `hint` had no original.
 ### `ost_06_act5`
 
 > *Revised `hint`:* Tell Sweelinck what the inventory is, and is not (WIS · Insight, DC 10).
+
+## Appendix Y — thirty-first pass, the Song of Roland `ost_07` to `ost_11`
+
+Every changed field, original then revised. A `hint` had no original.
+
+### `ost_07_act1`
+
+> *Original `desc`:* The chaplain hands it over before the morning assembly. He has not opened it since sealing. Dictated before anyone else was in the room: the angel's appearance, the form of the command, the city named, the instruction to march. One line at the bottom in the emperor's own hand, added before the seal: Dieu, si penuse est ma vie. God, how hard is my life. Then the armor was buckled. The chaplain sealed it and brought it here.
+
+> *Revised `desc`:* Before the morning assembly at Aix, the chaplain hands you a sealed tablet he has not opened since he sealed it. It was dictated before anyone else was in the room: the angel's appearance, the form of the command, the city named, the order to march. At the bottom is one line in the emperor's own hand, added before the seal: Dieu, si penuse est ma vie. God, how hard is my life. Then the armour was buckled on, and the chaplain sealed the tablet and brought it here.
+
+> *Revised `hint`:* Understand why the archive wants the tablet whole (WIS · Insight, DC 12).
+
+
+### `ost_07_act2`
+
+> *Original `desc`:* An English emissary on the road west. He wants to read the tablet to understand if Charlemagne's next campaign will require permission for military passage through English border territories. His concern is legitimate. His authority to receive that information from this document is not.
+
+> *Revised `desc`:* On the road west, an English emissary wants to read the tablet to learn whether Charlemagne's next campaign will need passage through English border lands. His concern is fair. His right to learn it from this document is not.
+
+> *Revised `hint`:* Turn the emissary toward the proper office (CHA · Persuasion, DC 12).
+
+> *Original `failText`:* He requests a brief inspection before continuing west. The seal holds him. He notes your route and continues. A second inquiry will meet you at the coast.
+
+> *Revised `failText`:* He asks for a brief look before he goes on west. The seal holds him off, and he notes your route as he leaves.
+
+
+### `ost_07_act3`
+
+> *Original `desc`:* An English cleric collecting accounts of prophetic dreams wants to copy the Gabriel narrative for a manuscript on divine command. His collection is genuine scholarship. He has three other dream-command accounts already. This one is the most recent.
+
+> *Revised `desc`:* In London an English cleric who collects accounts of prophetic dreams wants to copy the Gabriel narrative for a manuscript on divine command. His collection is real scholarship. He has three other such accounts, and this is the most recent.
+
+> *Revised `hint`:* Persuade the cleric to wait for the archive's copy (CHA · Persuasion, DC 13).
+
+
+### `ost_07_act4`
+
+> *Original `desc`:* A toll official on the eastern road who has been told to inspect all sealed documents from Frankish court origins. He has seen the seal. He knows what it is. He is giving you time to think of a reason to deny him.
+
+> *Revised `desc`:* On the eastern road out of London, a toll official has orders to inspect every sealed document of Frankish court origin. He has seen the seal and knows what it is. He is giving you time to find a reason to refuse him.
+
+> *Revised `hint`:* Hold to the archive's exemption (CON, DC 11).
+
+
+### `ost_07_act5`
+
+> *Original `desc`:* Sweelinck takes the tablet. He breaks the outer seal. He reads the dictation text — the angel's appearance, the form of the command, the city named, the instruction to march. He reads the shakier line. He closes it and marks the category. He sets it in the archive space.
+
+> *Revised `desc`:* In the Weimar archive, Archivus Sweelinck breaks the outer seal and reads the dictation: the angel's appearance, the form of the command, the city named, the order to march. Then he reads the shakier line at the bottom. He closes the tablet and marks its category.
+
+> *Revised `hint`:* Tell Sweelinck what the last line adds (WIS · Insight, DC 10).
+
+
+### `ost_08_act1`
+
+> *Revised `hint`:* Recognise what it means that these tablets came first (WIS · Insight, DC 13).
+
+
+### `ost_08_act2`
+
+> *Revised `hint`:* Read what the wax says against the songs (INT · Investigation, DC 14).
+
+> *Original `failText`:* You see contradictions and conclude the tablets are wrong. You do not trust the simpler truth.
+
+> *Revised `failText`:* You find the contradictions and decide the tablets must be wrong. Only on the road do you start to doubt the simpler version.
+
+
+### `ost_08_act3`
+
+> *Original `desc`:* The tablets are wanted. Someone at court has learned they exist. A man on horseback passes you on the Aix road — rides back toward the scribe's house. You do not know if you are being pursued or if the pursuit is behind you. All you know: tablets inscribed with what one man saw, and the official story cannot survive that witness.
+
+> *Revised `desc`:* Someone at court has learned the tablets exist. On the Aix road a rider passes you going back toward the scribe's house. You cannot tell whether you are being followed or whether the pursuit is still behind you. You know only that you carry what one man saw, and that the official story cannot survive his witness.
+
+> *Revised `hint`:* Get clear of the Aix road unseen (DEX · Stealth, DC 12).
+
+> *Original `failText`:* You are caught. The courier takes the tablets. The official story remains.
+
+> *Revised `failText`:* The rider turns and comes after you. You lose him in the end, but it costs you a day, and court knows the tablets have left Aix.
+
+
+### `ost_08_act4`
+
+> *Original `desc`:* You reach Weimar with the wax tablets and the scribe's letter. The archivist must decide: file this as a historical document (which unmakes the current legend) or file it as a personal record (which makes it opinion, not history). The question is: whose account counts as truth?
+
+> *Revised `desc`:* In the Weimar archive you lay the wax tablets and the scribe's letter in front of Archivus Sweelinck. Filed as history, they unmake the legend. Filed as a private record, they become one man's opinion. He asks you which they are.
+
+> *Revised `hint`:* Persuade Sweelinck to file the tablets as a witness account (CHA · Persuasion, DC 13).
+
+> *Original `passText`:* The archivist files it as contemporary witness account — primary source for Roncesvaux event, contradicts subsequent canonical versions, dated to within months of the battle.
+
+> *Revised `passText`:* Sweelinck files them as a contemporary witness account: a primary source for Roncevaux, dated within months of the battle, contradicting every later version.
+
+> *Original `failText`:* The archivist files it as personal memoir — dated, local, unreliable. The legend is safe.
+
+> *Revised `failText`:* He files them as a personal memoir, local and dated. The tablets are kept, but the legend is safe for now.
+
+
+### `ost_08_act5`
+
+> *Original `desc`:* Sweelinck takes the tablets and the letter. 'This is what destroys monuments,' he says. 'One person who was there. One person who saw what happened before the poets got to it. Not a contradiction of truth — a precursor to truth. The archive holds both: what was seen, and what was sung about it.' The tablets are shelved. Battle Records — Original Witnesses opens.
+
+> *Revised `desc`:* In the Weimar archive, Archivus Sweelinck takes the tablets and the letter. 'This is what destroys monuments,' he says. 'One man who was there and saw it before the poets got to it. Not a contradiction of the truth, a forerunner of it. The archive holds both, what was seen and what was sung about it.' He shelves the tablets and opens a new category: Battle Records — Original Witnesses.
+
+> *Revised `hint`:* Give Sweelinck what the scribe saw (CHA · Persuasion, DC 12).
+
+
+### `ost_09_act1`
+
+> *Revised `hint`:* Follow the argument Ganelon makes (INT · Investigation, DC 14).
+
+
+### `ost_09_act2`
+
+> *Revised `hint`:* Understand why the widow gives up the letter now (WIS · Insight, DC 13).
+
+
+### `ost_09_act3`
+
+> *Revised `hint`:* Stop Baldwin before he reaches the letter (STR · Athletics, DC 15).
+
+> *Original `failText`:* Baldwin catches you. The letter is destroyed. Ganelon remains a simple villain.
+
+> *Revised `failText`:* Baldwin gets the letter into the fire before you pull it out. It is scorched along one edge and still legible.
+
+
+### `ost_09_act4`
+
+> *Original `desc`:* You arrive at Weimar with Ganelon's letter and the widow's testimony. The archivist must decide: this letter complicates the simple story of betrayal. It does not excuse what Ganelon did — it explains it. Is explanation the same as excuse?
+
+> *Revised `desc`:* In the Weimar archive you put Ganelon's letter and the widow's testimony before Archivus Sweelinck. The letter does not excuse what Ganelon did. It explains it. He asks you whether an explanation is the same as an excuse.
+
+> *Revised `hint`:* Persuade Sweelinck that explaining is not excusing (CHA · Persuasion, DC 14).
+
+> *Original `passText`:* The archivist files it: correspondence of accused conspirator, written post-betrayal, arguing for his own reasoning. Preserved as witness to his own logic.
+
+> *Revised `passText`:* Sweelinck files it as the correspondence of an accused conspirator, written after the betrayal, arguing his own reasons, kept as witness to his own logic.
+
+> *Original `failText`:* The archivist refuses to file it. Simple stories do not survive complications.
+
+> *Revised `failText`:* He hesitates over it a long while before he files it, and his note says it is kept as evidence against Ganelon, not as his account.
+
+
+### `ost_09_act5`
+
+> *Original `desc`:* Sweelinck shelves the letter between Charlemagne's victory reports and the martyrology of the fallen. 'This is what the archive requires,' he says. 'Not simplicity. Ganelon was a traitor. Ganelon was also a man with a reason. The archive holds both of these truths without reconciling them. That is its job.' Conspiracy Correspondence Records opens.
+
+> *Revised `desc`:* In the Weimar archive, Archivus Sweelinck shelves the letter between Charlemagne's victory reports and the list of the fallen. 'This is what the archive requires,' he says. 'Not simplicity. Ganelon was a traitor. Ganelon was also a man with a reason. The archive holds both without reconciling them. That is its job.' He opens a new category: Conspiracy Correspondence Records.
+
+> *Revised `hint`:* Give Sweelinck both of Ganelon's truths (CHA · Persuasion, DC 12).
+
+
+### `ost_10_act1`
+
+> *Revised `hint`:* Read the changes in Marsil's terms (INT · Investigation, DC 13).
+
+
+### `ost_10_act2`
+
+> *Original `desc`:* The scribe who wrote and rewrote Marsil's terms is still alive — ancient, in a monastery in the Spanish foothills. He has confessed the forgery in the same breath he kept it secret: written it down in a sealed letter to be opened after his death. You must convince him to break his seal early. He is afraid that showing the forgery will dishonor Marsil's heirs.
+
+> *Revised `desc`:* The scribe who wrote and rewrote Marsil's terms is still alive, very old, in a monastery in the Pyrenean foothills. He has confessed the forgery and kept it secret in the same act, in a sealed letter to be opened after his death. He is afraid that showing it now will dishonour Marsil's heirs.
+
+> *Revised `hint`:* Persuade the old scribe to break his own seal (CHA · Persuasion, DC 14).
+
+> *Original `failText`:* He refuses. The sealed letter dies with him. The terms remain ambiguous.
+
+> *Revised `failText`:* He will not break the seal himself. He gives you the sealed letter instead and tells you to let the archive decide when it is opened.
+
+
+### `ost_10_act3`
+
+> *Original `desc`:* The monastery will not release the old scribe's confession. The abbot claims it is a sacred secret — the scribe sought absolution, not exposure. You must fight through the monastery guards (or convince them to stand aside) to bring the confession to the archive. The abbot's objection is not protection of treachery — it is protection of the seal of confession.
+
+> *Revised `desc`:* The abbot will not release the scribe's confession. The scribe sought absolution, not exposure, the abbot says, and what is told under the seal of confession stays there. He is not protecting a treachery but the seal itself, and his guards stand at the cloister door.
+
+> *Revised `hint`:* Get past the abbot's guards with the confession (STR · Athletics, DC 14).
+
+> *Original `passText`:* You reach the confession. The abbot's objection is noted in the archive record, but the document stands.
+
+> *Revised `passText`:* You get the confession out. The abbot's objection goes into the archive's record beside it, and the document stands.
+
+> *Original `failText`:* The guards hold the monastery. The confession remains sealed.
+
+> *Revised `failText`:* The guards turn you back at the cloister door. You leave by the lay brothers' gate that night, with the confession and with the abbot's protest following you.
+
+
+### `ost_10_act4`
+
+> *Original `desc`:* You bring the broken offer and the counterfeiter's confession to Weimar. The archivist must now file a document that says: Marsil's peace offer was fabricated by his own scribe. This unmakes the entire narrative of the negotiation. Ganelon's betrayal becomes something else: not a choice to break a genuine offer, but entrapment in a false one.
+
+> *Revised `desc`:* In the Weimar archive you set the broken offer and the scribe's confession before Archivus Sweelinck. If he files them, the record will say that Marsil's peace offer was forged by his own scribe, and Ganelon's betrayal becomes something else: not breaking a real offer, but walking into a false one.
+
+> *Revised `hint`:* Persuade Sweelinck to file what the documents prove (CHA · Persuasion, DC 15).
+
+> *Original `passText`:* The archivist files it: negotiation terms, contradictory versions, scribal confession of counterfeiting, Marsil's deceit documented in his own court's records.
+
+> *Revised `passText`:* Sweelinck files them: the terms in their contradictory versions, the scribe's confession, and Marsil's deceit documented in his own court's papers.
+
+> *Original `failText`:* The archivist refuses. The fabrication would rewrite too much history.
+
+> *Revised `failText`:* He will not file the forgery as proven. He shelves both documents as disputed, which keeps them but says less than they do.
+
+
+### `ost_10_act5`
+
+> *Original `desc`:* Sweelinck shelves the broken offer and the counterfeiter's confession facing each other across the page. 'This is treason committed by both sides,' he says. 'Marsil's fabrication made Ganelon's betrayal possible. Ganelon's acceptance of fabrication enabled Marsil's trap. The archive does not say which betrayal came first. It preserves the moment when both sides agreed to lie to each other.' Negotiation Corruption Records opens.
+
+> *Revised `desc`:* In the Weimar archive, Archivus Sweelinck shelves the broken offer and the confession side by side. 'Treason on both sides,' he says. 'Marsil's forgery made Ganelon's betrayal possible, and Ganelon's belief in it sprang Marsil's trap. The archive does not say which came first. It keeps the moment both sides agreed to lie to each other.' He opens a new category: Negotiation Corruption Records.
+
+> *Revised `hint`:* Give Sweelinck the shape of the trap (CHA · Persuasion, DC 12).
+
+
+### `ost_11_act1`
+
+> *Original `desc`:* A stone marker at Roncesvaux was raised twenty years after the battle. The inscription lists the dead — 4,000 names. But historians have counted the dead from the accounts: there were perhaps 400. Someone carved false numbers into stone. You must determine: was this a mistake, or an intentional inflation to make the loss seem greater?
+
+> *Revised `desc`:* A stone marker at Roncevaux was raised twenty years after the battle. Its inscription gives four thousand dead. The accounts that count the dead give perhaps four hundred. Someone cut a false number into stone, by mistake or on purpose.
+
+> *Revised `hint`:* Work out whether the number is a mistake (INT · Investigation, DC 12).
+
+
+### `ost_11_act2`
+
+> *Revised `hint`:* Understand why the mason did it (WIS · Insight, DC 13).
+
+
+### `ost_11_act3`
+
+> *Revised `hint`:* Carry the mason's statement past the court's men (DEX · Stealth, DC 12).
+
+> *Original `failText`:* The suppression order catches you. The mason's confession is burned.
+
+> *Revised `failText`:* The suppression order catches up with you, and the courtiers take your copy of the statement. The mason's sworn original, sewn into your coat, gets through.
+
+
+### `ost_11_act4`
+
+> *Original `desc`:* You reach Weimar with the inflated count and the mason's confession. The archivist must decide: the monument at Roncesvaux is false. Should the archive say so, or preserve the monument's meaning as a document of what Charlemagne wanted to believe?
+
+> *Revised `desc`:* In the Weimar archive you bring Archivus Sweelinck the inflated count and the mason's confession. The monument at Roncevaux is false. He asks whether the archive should say so, or keep the monument as a record of what Charlemagne needed to believe.
+
+> *Revised `hint`:* Persuade Sweelinck to keep both numbers (CHA · Persuasion, DC 13).
+
+> *Original `passText`:* The archivist files both: the actual death count (400) and the stone count (4,000), side by side, with the mason's testimony explaining the choice. The monument becomes a document of grief, not of history.
+
+> *Revised `passText`:* Sweelinck files both, four hundred and four thousand side by side, with the mason's testimony explaining the choice. The monument becomes a record of grief, not of history.
+
+> *Original `failText`:* The archivist says the monument's beauty should be preserved untouched. The false count remains stone.
+
+> *Revised `failText`:* He keeps the confession but leaves the monument's count unchallenged in the index. The stone number still stands first.
+
+
+### `ost_11_act5`
+
+> *Original `desc`:* Sweelinck shelves the correction beside the first record of the monument. 'This is what monuments are made of,' he says. 'The true number and the remembered number, the body count and the grief count. Roncesvaux killed 400. Roncesvaux killed 4,000 in the story. Both numbers are true. The archive holds them both without choosing.' OST COMPLETE.
+
+> *Revised `desc`:* In the Weimar archive, Archivus Sweelinck shelves the correction beside the first record of the monument. 'This is what monuments are made of,' he says. 'The true number and the remembered number, the count of bodies and the count of grief. Roncevaux killed four hundred. In the story it killed four thousand. Both numbers are true, and the archive keeps both without choosing.'
+
+> *Revised `hint`:* Give Sweelinck both counts (CHA · Persuasion, DC 12).
+
+> *Original `passText`:* The records are shelved. The monument's inflation is documented. The full history is now visible.
+
+> *Revised `passText`:* The records are shelved. The monument's inflation is documented, and the Song of Roland's shelf is complete.
 
 
 ---
