@@ -220,8 +220,8 @@ draft that added deltas by hand was wrong on four rows.
 
 | Measure | Start of day | Now |
 |---|---:|---:|
-| Arcs through the pass | 0 | 66 (+10 ADA titles) |
-| Fields written by textpack | 0 | 1,195 (sum of the apply receipts) |
+| Arcs through the pass | 0 | 73 (+10 ADA titles) |
+| Fields written by textpack | 0 | 1,335 (sum of the apply receipts) |
 | Quests | 2,853 | 2,723 (130 twins retired: §TEXT-03 65, §TEXT-05 65) |
 | Arcs (textpack rule) | 2,703 (old rule) | 644 |
 | Quests with DC in `desc` | 267 | **0** (162 by rewrite, 105 retired with the twins) |
@@ -799,6 +799,73 @@ $ ./bin/api textpack apply build/textpack/quest_wm.edit.txt      ✓ written 5
 $ npm run check:walk --prefix src -- --jobs 1                    ✓ 46/46
 ```
 
+### IV-S. Eighteenth pass — the Ramayana from its seeds, ADA-03 to 09 (2026-12-02)
+
+`ada03`–`ada09`, 35 quests, **140 fields** (`desc`, `hint`, `passText`, `failText` on every
+quest; titles kept). This is writing, not rewording: the pipeline left each act a place name,
+two generic sentences and no hint.
+
+```
+=== ada03_act1
+--- desc @e8db9c0b
+Grigor Bagratouni's workshop, Erzincan.
+--- hint @new
+--- passText @c90991e2
+The document reaches its destination.
+```
+
+The story comes from three things the seed does hold, read as the arc's intent (D5, D6): the
+title's episode, the five act subtitles (the beats), and each act's node, place and NPC. The
+`skill_check` bit gives the stat and DC; the hint's skill is the ability's default unless the
+beat names another skill of the same ability (D26), as `ada06_act1`'s cover story names
+Deception and `ada07_act1`'s theology names Religion.
+
+**The frame (D30).** The subtitles say two different things. Where they name a chapter, a
+citation, an archive or a report (`ada03` *What the Engineer Wants*, `ada06` *Lanka's Geometry*,
+`ada07` *The Theologian's Caution*), the token is a 1367 scholar's writing **about** the episode,
+whose argument bites on a live case, so the story is named as the Rama story inside the text.
+Where they name people and acts with no text (`ada05` *The Scribe's Decision*, `ada09` *The
+Patron's Deadline*), the episode is **restaged** in 1367, as `ada02` restaged the earth's
+judgment as a second judicial review, and the episode is never named: the regent's empty chair
+with the absent lord's slippers on it; a patron given a constellation of invented southern
+stars, hanging head-down in it.
+
+| Arc | Episode | Token | Plant → payoff |
+|---|---|---|---|
+| `ada03` | Janaka's bow, broken by the prince | Grigor's treatise on the bow's arithmetic | three signatures on the last page → Sweelinck's *Attested by Interested Parties* |
+| `ada04` | Kaikeyi's two boons | a page torn from a jurist's ledger | "before the ruling it's evidence" → filed under *Instruments*, between a letter of credit and a ransom note |
+| `ada05` | Bharata's regency under the sandals | fourteen years of nightly reports to an empty chair | the slippers on the cushion → *Speech to Someone Who Could Not Answer* |
+| `ada06` | Hanuman's report of Lanka | a city plan drawn from the report | the scale → "the length of a monkey's leap"; "he counted the gates while the city burned" |
+| `ada07` | Sita's fire ordeal | Umar's treatise, with a red caution on the flyleaf | the caution → *Proofs Made for an Audience* |
+| `ada08` | Ahalya and the god in her husband's face | a first-person statement signed with her name | "neither version" → a third drawer, empty |
+| `ada09` | Trishanku's heaven | a star chart with a field of new southern stars | the head-down figure → *Regions Created by Commission* |
+
+Every act follows the directive's shape: the act-5 `desc` is Sweelinck at the intake desk, the
+`hint` is his question, the `passText` gives the category the act's subtitle names, and the
+`failText` files the token in the wrong drawer, a loss the player can reverse by returning.
+The four middle acts each give the other side a round on a fail (P6): the Genoese factor keeps
+a page of arithmetic, the steward spreads word on the western road, the official cuts out the
+flyleaf.
+
+**Seed place against node (D31).** `ada05_act4`'s seed puts the dealer on "the road west of
+Maragha", but the act activates at `WM`. The text was written to keep both: the dealer has
+followed you west from Maragha and catches you at Weimar's gate. Six later acts cannot be
+saved by wording: `ada18`, `ada23` and `ada34` acts 3 and 4 are set in Jerusalem and activate
+at `WM`, where each arc's act 5 already sits. `JRS` exists, so the node is the defect, not the
+seed; filed as **§TEXT-07**, to be settled before the pass reaches `ada18`.
+
+**Historical fixes kept.** The seeds' polities are kept as written: the Jalayirids on the
+Tigris roads, the Mamluk post at Homs, the Ottoman checkpoint above the Bosphorus, a Golden
+Horde patrol at the Don crossing, and the Muzaffarid post on the Khorasan road.
+
+```
+$ ./bin/api textpack apply build/textpack/ada03-09.edit.txt --dry   ✓ would write 140 · 0 unchanged
+$ ./bin/api textpack apply build/textpack/ada03-09.edit.txt         ✓ written 140 · autoSaved
+$ npm run check:walk --prefix src -- --jobs 1                       ✗ 45/46: check:badge 39,719 → 39,754 (35 hints)
+```
+
+The texts in full are in Appendix L.
+
 ## V. Considerations
 
 1. **Text is interface.** The field table is written per moment of play, not per quest. A
@@ -830,6 +897,7 @@ $ npm run check:walk --prefix src -- --jobs 1                    ✓ 46/46
 | §TEXT-04 | 4 skill names repeat their stat; closed `aa7b339f` | P3 |
 | §TEXT-05 | 13 reworded twin arcs (`ath01`–`07`, `lis08`–`13`); closed by the user's deletion, `b7a73de9` | P3 |
 | §TEXT-06 | design-note text in player view: 59 stat-block fights, 11 "Act N", arc ids; closed `57d4c287` | P3 |
+| §TEXT-07 | six Ramayana acts set in Jerusalem activate at `WM`; `JRS` exists | P3 |
 
 ## VI-B. Decision log
 
@@ -867,6 +935,8 @@ agent under the directive, or the data (when the game's own fields settled it).
 | D27 | Body text names places, people and documents, not acts or arc ids; titles' series labels and Sweelinck's filing cross-references keep theirs | agent | the player sees quests, not acts; a shelf mark is in-world only in the archivist's mouth | 11 act references and 6 arc-id citations rewritten; ~150 titles and the filing lines untouched |
 | D28 | An arc whose completion is narrated by its own panel gets prose descriptions but no new `passText` | agent | `quest_wm` completes on flags the Weimar archive panel sets, and the panel narrates each document | five `desc`s rewritten, zero `passText`s added |
 | D29 | `failText` on a quest with no UQF `skill_check` bit is not edited, and the textpack marks it | agent + data | `_resolveQuestUQF` is the only place `failText` is displayed | 187 quests; `#ctx … · failText unshown` |
+| D30 | An ADA seed whose subtitles name a text gets a scholar's writing about the episode, named; one whose subtitles name only people and acts is restaged in 1367, unnamed | agent | the subtitles are the only beats the seed holds, and they divide this way; `ada02` set the restaged form | `ada03`/`04`/`06`/`07`/`08` written about the Rama story; `ada05`/`09` restaged |
+| D31 | Where a seed's place and the act's node disagree, the text is written to stand at the node; where no wording can, the node is filed | agent | the player reads the text where the node is | `ada05_act4` lands at Weimar's gate; the six Jerusalem acts at `WM` filed as §TEXT-07 |
 
 ## VII. Conclusion
 
@@ -4508,6 +4578,467 @@ Every field the `lis01`–`lis07` pack wrote, in pack order. Fields not listed w
 > *Original:* *(absent)*
 >
 > *Revised:* Read the re-pressing: when, and where (WIS · Perception, DC 11).
+
+
+## Appendix L — eighteenth pass, ADA-03 to 09 written from their seeds
+
+Each seed carried a place in `desc`, the generic *"The document reaches its destination."* /
+*"The document continues with complications."* in `passText` and `failText`, and no `hint`. The
+originals are given once per quest; the four revised fields follow.
+
+### `ada03_act1`
+
+> *Original `desc`:* Grigor Bagratouni's workshop, Erzincan.
+
+> *Revised `desc`:* Grigor Bagratouni's workshop in Erzincan smells of horn glue and sawn yew. Pinned over his bench is a drawing of the bow from the Rama story, the one that gods and a hall full of kings could not string, and that a young prince strung and snapped in front of the whole court. Grigor has spent a winter on its arithmetic. The treatise is bound for the archive at Weimar, by way of a librarian in Trebizond whose reading he wants on record. Before he hands it over, he wants to know whether you see what he is claiming.
+>
+> *Revised `hint`:* Work out what Grigor's figures prove about the bow (INT · Investigation, DC 12).
+>
+> *Revised `passText`:* "It was built never to be strung," you say. "The real test was who would break it." Grigor laughs once, signs the last page as its first witness, and wraps the treatise in oilcloth.
+>
+> *Revised `failText`:* He gives you the treatise without the explanation. "The librarian will understand it," he says, in the voice of a man who doubts that you will. He signs the last page anyway.
+
+
+### `ada03_act2`
+
+> *Original `desc`:* Zigana pass, Pontine Alps.
+
+> *Revised `desc`:* The road from Erzincan to the sea climbs through the Zigana pass, and today the pass is inside a cloud. Your muleteer stops where the track forks. Someone has kicked over the cairn that marks the way down, and one of the two branches ends at a drop he will not name.
+>
+> *Revised `hint`:* Read the ground and choose the true branch down to Trebizond (WIS · Survival, DC 12).
+>
+> *Revised `passText`:* The true path is the one a century of mules has worn into a groove. By dusk you can smell the sea, and the treatise is dry under its oilcloth.
+>
+> *Revised `failText`:* You take the wrong branch and lose half a day climbing back to the fork. When you reach Trebizond the gates are closing, and a Genoese factor has already heard that a document is coming down from the pass.
+
+
+### `ada03_act3`
+
+> *Original `desc`:* Harbor caravanserai, Trebizond.
+
+> *Revised `desc`:* At the harbor caravanserai a Genoese factor examines everything that comes down from the pass, and he has been waiting for you. He has read enough of the first page to find the word 'draw-weight'. In Genoa, a man who knows how to build a stronger bow is worth a ship, and the factor would like to know why this treatise is going to an archive and not to the arsenal.
+>
+> *Revised `hint`:* Convince the factor the treatise is about a story, not an arsenal (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* He reads two more pages, finds a god where he expected a crossbow, and loses interest. Out of habit he writes his examination on the back of the last page, and so becomes the second witness.
+>
+> *Revised `failText`:* He copies the figures out before he hands it back, slowly, while you watch. The treatise goes on whole, and a page of Grigor's arithmetic is on a ship to Genoa.
+
+
+### `ada03_act4`
+
+> *Original `desc`:* Scholar quarter, Trebizond.
+
+> *Revised `desc`:* The librarian in Trebizond's scholar quarter reads the treatise in one sitting and then asks to keep it. His library holds the Persian rendering of the Rama story that Grigor worked from, and the two belong together, he says. He is not wrong. But the treatise has Weimar written on its wrapping.
+>
+> *Revised `hint`:* Persuade the librarian to sign the treatise and let it go on (CHA · Persuasion, DC 11).
+>
+> *Revised `passText`:* He has a copy made overnight, signs the last page under the factor's note, and walks you to the harbor himself. Three names now stand on the last page.
+>
+> *Revised `failText`:* He keeps it a week to have it copied. When it comes back his signature is on the last page, and the margins are full of his corrections to Grigor's arithmetic, not all of them right.
+
+
+### `ada03_act5`
+
+> *Original `desc`:* Weimar archive intake.
+
+> *Revised `desc`:* The Weimar intake desk. Sweelinck turns the treatise over and reads the last page first: an engineer's signature, a factor's note of examination, a librarian's name. In the story, the prince broke the bow in front of a hall full of kings, because nobody would have believed it otherwise. Sweelinck wants to know what each of these three was willing to swear to.
+>
+> *Revised `hint`:* Tell Sweelinck what each witness wanted from the treatise (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "The engineer wanted to be right. The factor wanted a weapon. The librarian wanted it for his shelf." Sweelinck files the treatise under a new heading, Attested by Interested Parties, and says it is the most honest heading he owns.
+>
+> *Revised `failText`:* He files it under Engineering and closes the drawer. The three names on the last page go unremarked.
+
+
+### `ada04_act1`
+
+> *Original `desc`:* Abd al-Karim's study, Baghdad.
+
+> *Revised `desc`:* Abd al-Karim keeps his legal opinions in a ledger, and the page he has just signed is about the Rama story: the queen who saved a king's life in battle, was promised two wishes, and held them for years until the night before the prince's coronation. In Mosul, a qadi is about to hear a case with the same shape, an old promise called due at the worst possible moment. The opinion must reach the court before the hearing, and Abd al-Karim will not say why the timing matters.
+>
+> *Revised `hint`:* Work out why the opinion must arrive before the hearing and not after (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "After the ruling it's commentary. Before, it's evidence." He tears the page cleanly out of the ledger and seals it. "The queen understood that too."
+>
+> *Revised `failText`:* He hands you the page with nothing written on the outside but the date of the hearing. You will learn on the road why the date matters.
+
+
+### `ada04_act2`
+
+> *Original `desc`:* Tigris checkpoint, north of Baghdad.
+
+> *Revised `desc`:* The Jalayirid post on the Tigris road north of Baghdad holds anything sealed and bound for a court until the court sends for it. The officer would be glad to keep the opinion safe for a week. The hearing is in four days.
+>
+> *Revised `hint`:* Get the opinion through before the hearing is lost (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* He decides that a jurist's private letter to a colleague is not court business, and stamps it so. You reach Mosul with three days in hand.
+>
+> *Revised `failText`:* He keeps it two days, reads none of it, and returns it with an apology. You reach Mosul the night before the hearing, and the seal is stamped HELD in red for every clerk in the court district to see.
+
+
+### `ada04_act3`
+
+> *Original `desc`:* Qadi's court district, Mosul.
+
+> *Revised `desc`:* In the qadi's court district in Mosul, the advocate for the other side finds you before you find the court. He is courteous, he knows whose seal that is, and he would like the opinion to arrive after the hearing. His reason sounds like ethics: an opinion delivered on the eve of judgment is an ambush.
+>
+> *Revised `hint`:* Answer the advocate's charge that a timed opinion is an ambush (CHA · Persuasion, DC 13).
+>
+> *Revised `passText`:* "The queen timed her claim too," you tell him, "and nobody said the promise was void." He has read the story. He bows and lets you pass, and you see him write something down.
+>
+> *Revised `failText`:* He lodges a complaint with the court clerk that the opinion was timed to ambush. It still goes in, but now it goes in with a question attached.
+
+
+### `ada04_act4`
+
+> *Original `desc`:* Court district, Mosul.
+
+> *Revised `desc`:* The hearing is over. The qadi upheld the old promise, copied Abd al-Karim's opinion into his record, and returned the original to you for Weimar, as the jurist asked. On the steps outside, the losing merchant's steward offers you a second commission: carry the opinion back to Baghdad, so the jurist can 'reconsider his wording', for a generous fee.
+>
+> *Revised `hint`:* Turn the steward down without making him the archive's enemy (CHA · Persuasion, DC 11).
+>
+> *Revised `passText`:* He takes the refusal the way a merchant takes a bad price: a shrug and a note in his book. The opinion goes west, as Abd al-Karim intended.
+>
+> *Revised `failText`:* You refuse him badly. He lets you go, but by the time you leave Mosul every caravan master on the western road has heard that you carry something his household would pay for.
+
+
+### `ada04_act5`
+
+> *Original `desc`:* Weimar archive intake.
+
+> *Revised `desc`:* Sweelinck holds the page up to the lamp and studies the torn edge where it left Abd al-Karim's ledger. Then he asks a question of his own: is a promise a gift or an instrument? A gift is spent when it is given. An instrument can be held, and presented whenever its holder chooses.
+>
+> *Revised `hint`:* Tell Sweelinck what kind of thing the queen's two wishes were (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "An instrument. She held it for years and presented it on the night it was worth the most." Sweelinck files the page under Instruments, between a letter of credit and a ransom note.
+>
+> *Revised `failText`:* He files it under Promises, Broken, which is wrong. The queen's two wishes were both kept.
+
+
+### `ada05_act1`
+
+> *Original `desc`:* Habib ibn Yusuf's study, Tabriz.
+
+> *Revised `desc`:* Habib ibn Yusuf was secretary to a regent in Tabriz who governed for fourteen years in the name of an absent lord. Every evening the regent dictated a report of the day's business to the lord's empty chair, where a pair of the lord's slippers sat on the cushion, and Habib wrote it down. The regent is dead. The lord never came back. Habib has every report in a chest at his feet, and he has not decided whether to send them to Weimar or to the fire.
+>
+> *Revised `hint`:* Understand what Habib is afraid the reports will show (WIS · Insight, DC 11).
+>
+> *Revised `passText`:* "That he could have taken the chair any night, and didn't." Habib closes the chest. "People will call it foolishness." He hands you the key.
+>
+> *Revised `failText`:* He gives you the chest without a word. When you look back from the street, he is standing at the window, looking at his fireplace.
+
+
+### `ada05_act2`
+
+> *Original `desc`:* Jalayirid excise post, Tabriz–Maragha road.
+
+> *Revised `desc`:* The Jalayirid excise post on the road from Tabriz to Maragha weighs everything that moves on wheels. Fourteen years of reports weigh as much as a bale of silk, and the clerk would like to tax them as paper for sale.
+>
+> *Revised `hint`:* Persuade the clerk the reports are letters, not stock (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* He reads one at random: a dispute over a mill race, reported to someone who was not there. He decides that letters nobody answered are not trade, and waves the cart on.
+>
+> *Revised `failText`:* He charges the full rate for paper, by weight, and writes you a receipt that will follow the chest all the way to Weimar.
+
+
+### `ada05_act3`
+
+> *Original `desc`:* Observatory inn, Maragha.
+
+> *Revised `desc`:* At the inn below the old observatory at Maragha, an astronomer asks to see the chest. The regent opened every report with the night sky, the moon's phase and what had risen, so the absent lord could know each one was written on the night it claims. The observatory still has its tables.
+>
+> *Revised `hint`:* Check the reports' skies against the observatory's tables (INT · Investigation, DC 12).
+>
+> *Revised `passText`:* Every sky matches its date, down to an eclipse of the moon in the ninth year, written up the night it happened. Nobody wrote these reports afterwards to look loyal.
+>
+> *Revised `failText`:* The tables have gaps, and the astronomer can vouch for only a few of the years. The rest go on to Weimar on the regent's word alone.
+
+
+### `ada05_act4`
+
+> *Original `desc`:* Road west of Maragha.
+
+> *Revised `desc`:* A manuscript dealer has followed you west all the way from Maragha, and he catches up with you at Weimar's gate. Fourteen years of a court's private business, written down every night, is the kind of thing he sells by the page. He names a price for the chest, and then a higher one.
+>
+> *Revised `hint`:* Turn the dealer away before you reach the intake desk (CHA · Persuasion, DC 11).
+>
+> *Revised `passText`:* You tell him there is no scandal in the chest, only fourteen years of a man not sitting in a chair. He decides there is no profit in a regent who never misbehaved, and leaves.
+>
+> *Revised `failText`:* He follows you to the intake desk and leaves his card with Sweelinck, who files it.
+
+
+### `ada05_act5`
+
+> *Original `desc`:* Weimar archive intake.
+
+> *Revised `desc`:* Sweelinck reads one report from the first year and one from the last. The hand is Habib's; the voice is the regent's, the same every night: here is what I did in your name, and here is your chair, with your slippers on it, which I did not sit in. Sweelinck asks who the reports were for.
+>
+> *Revised `hint`:* Tell Sweelinck who the regent was really reporting to (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "Himself. Saying it aloud every night is how he kept from taking the chair." Sweelinck files the chest whole, under Speech to Someone Who Could Not Answer, and leaves the lid unlocked.
+>
+> *Revised `failText`:* He files the chest under Administration and locks it. The reports will be kept as records of a mill race and a tax dispute.
+
+
+### `ada06_act1`
+
+> *Original `desc`:* Merchants' guild conference hall, Aleppo.
+
+> *Revised `desc`:* The merchants' guild of Aleppo holds its winter conference in a hall that smells of cedar and arguments about pepper. Between sessions, the geometer Nasir al-Halabi presses a folio into your hands: a plan of Lanka, the demon king's island city, drawn from nothing but the report of the monkey who leapt the sea to find the captive queen. Walls, gates, the grove where she was held, and a scale. On paper it is a fortress map, and the guild's officers are watching the door.
+>
+> *Revised `hint`:* Carry the folio out as guild business in front of the officers (CHA · Deception, DC 12).
+>
+> *Revised `passText`:* You complain loudly about the price of Indian pepper and leave with the folio under a sheaf of tariff schedules. Nasir does not look up.
+>
+> *Revised `failText`:* A guild officer asks to see your trade paper. You show him the tariffs; he sees the corner of a city plan beneath them, says nothing, and writes something in his own book.
+
+
+### `ada06_act2`
+
+> *Original `desc`:* Homs checkpoint, Aleppo–Damascus road.
+
+> *Revised `desc`:* At Homs, on the road from Aleppo to Damascus, the Mamluk checkpoint searches every traveler for maps. The officer unrolls the folio and finds walls, gates and a scale of distances.
+>
+> *Revised `hint`:* Convince the officer the city on the plan does not exist (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* "Lanka," he reads, and laughs. "My grandmother told me about the monkey." He rolls the folio up himself and waves you on.
+>
+> *Revised `failText`:* He sends a rider ahead to the citadel at Damascus with a description of the plan. The folio stays with you. The description gets there first.
+
+
+### `ada06_act3`
+
+> *Original `desc`:* Khalid al-Yafi'i's study, Damascus madrasa.
+
+> *Revised `desc`:* Khalid al-Yafi'i reads the folio in his madrasa study and goes pale in the right places. He is the reader Nasir addressed it to, and he is the wrong one: Khalid does not see a story's city. He sees a fortress plan with a working scale, and he thinks the amir in the citadel ought to have it before the Franks do.
+>
+> *Revised `hint`:* Persuade Khalid the plan belongs in an archive, not the citadel (CHA · Persuasion, DC 13).
+>
+> *Revised `passText`:* "Ask where the scale came from," you say, and he finds it: the length of a monkey's leap. He laughs until he has to sit down, then wraps the folio again for Weimar.
+>
+> *Revised `failText`:* He sends a student to the citadel with a message. By the time he understands what the scale measures, the student is gone.
+
+
+### `ada06_act4`
+
+> *Original `desc`:* Damascus madrasa gate.
+
+> *Revised `desc`:* Two of the citadel's men are waiting at the madrasa gate. They carry an order for 'the fortress plan', and they are not interested in what the scale measures.
+>
+> *Revised `hint`:* Get the folio out through the gate past the citadel's men (STR · Athletics, DC 13).
+>
+> *Revised `passText`:* You are through the gate and into the crowd of the spice market before either man has a hand on you. The folio has not left your arm.
+>
+> *Revised `failText`:* They tear away the outer sheet and take it to the citadel: Nasir's covering letter, with his name on it. The plan is still yours. Nasir will have questions to answer in Aleppo.
+
+
+### `ada06_act5`
+
+> *Original `desc`:* Weimar archive intake.
+
+> *Revised `desc`:* Sweelinck unrolls the plan on the intake desk and weighs its corners with an inkwell and two seals. A city drawn from one report, made by a monkey running for his life across its rooftops, and still accurate enough to frighten a citadel. He asks what made the report so good.
+>
+> *Revised `hint`:* Tell Sweelinck why the monkey's report could be drawn (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "He counted the gates while the city burned behind him." Sweelinck files the plan under Reconnaissance, a heading that has been empty since he made it.
+>
+> *Revised `failText`:* He files it under Maps and closes the drawer. The leap that set the scale goes unrecorded.
+
+
+### `ada07_act1`
+
+> *Original `desc`:* Umar al-Nishapuri's study, Nishapur.
+
+> *Revised `desc`:* Umar al-Nishapuri has written forty pages on one scene of the Rama story: the queen, rescued at last, walks into a fire to prove she was faithful, and the fire will not burn her. Everyone remembers the fire. Umar's argument is that it proved nothing the prince did not already know. He will release the treatise only to a carrier who sees why that sentence makes him nervous.
+>
+> *Revised `hint`:* Find what in the treatise Umar fears will be misused (INT · Religion, DC 12).
+>
+> *Revised `passText`:* "Someone will read it backwards, as proof that ordeals work." Umar nods and writes a caution on the flyleaf in red ink: Not a precedent for trial by fire.
+>
+> *Revised `failText`:* He gives you the treatise as it is. The flyleaf, where he meant to write something, stays blank.
+
+
+### `ada07_act2`
+
+> *Original `desc`:* Muzaffarid checkpoint, Khorasan road.
+
+> *Revised `desc`:* On the Khorasan road, a Muzaffarid checkpoint is gathering written opinions on law for the court at Merv. The officer has a list of subjects, and 'proof' is on it.
+>
+> *Revised `hint`:* Convince the officer the treatise comments on a poem, not on law (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* He reads the first paragraph, finds a demon king in it, and stamps the cover Poetry.
+>
+> *Revised `failText`:* He copies the title and your destination into his list. Someone at court in Merv will know the treatise is coming.
+
+
+### `ada07_act3`
+
+> *Original `desc`:* Mahmud al-Marvazi's study, Merv.
+
+> *Revised `desc`:* Mahmud al-Marvazi was once Umar's student, and he reads the treatise in his study in Merv with the face of a man finding his own arguments in someone else's hand. When he finishes, he calls the caution on the flyleaf cowardice. A fire that does not burn is a sign, he says, and a sign is a proof.
+>
+> *Revised `hint`:* Hear what is really behind Mahmud's objection (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* It is not theology. The court has asked him for an opinion on a public oath, and Umar's treatise makes that opinion harder to write. He admits it, and signs the treatise as read.
+>
+> *Revised `failText`:* He keeps the argument going until the lamp gutters. You leave with the treatise and no idea why he cares so much.
+
+
+### `ada07_act4`
+
+> *Original `desc`:* Merv gate, Muzaffarid court official.
+
+> *Revised `desc`:* At the Merv gate, a Muzaffarid court official asks for the treatise by name. A noblewoman of the court is to swear her innocence in public next week, and the court would welcome a learned opinion that the public test is the proof. Umar's treatise says it is not. The official would gladly accept it without the flyleaf.
+>
+> *Revised `hint`:* Keep the treatise whole, caution and all (CHA · Persuasion, DC 13).
+>
+> *Revised `passText`:* You tell him the caution is the treatise: without it, it argues nothing. He reads the red line, understands he is holding a document against his own case, and hands it back as if it were hot.
+>
+> *Revised `failText`:* He cuts the flyleaf out with a penknife, politely, and keeps it. The treatise goes on to Weimar. The caution stays in Merv, where the court will not read it.
+
+
+### `ada07_act5`
+
+> *Original `desc`:* Weimar archive intake.
+
+> *Revised `desc`:* Sweelinck reads the flyleaf before the first page. He has a drawer for ordeals, and the treatise has been arguing all the way from Nishapur that it does not belong there. He asks what precedent it sets, if not trial by fire.
+>
+> *Revised `hint`:* Tell Sweelinck what the fire actually proved (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "That the crowd needed to see it. The prince didn't." Sweelinck files the treatise under Proofs Made for an Audience, and after a moment moves two old trial records into the same drawer.
+>
+> *Revised `failText`:* He files it under Ordeals, exactly where Umar did not want it. It can be moved, he says, by someone who can say why.
+
+
+### `ada08_act1`
+
+> *Original `desc`:* Fatima al-Bursawi's study, Bursa.
+
+> *Revised `desc`:* Fatima al-Bursawi has written about the sage's wife in the Rama story: the woman a god seduced by wearing her husband's face, and whom the husband then cursed into stillness for years. The tellers have never agreed whether she was deceived or knew. Fatima has not written a commentary. She has written a statement, in the first person, signed with the woman's own name.
+>
+> *Revised `hint`:* Understand why Fatima wrote it as testimony (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "Commentary gets argued with. Testimony gets heard." Fatima seals the statement and writes on the outside the name of the school near the Blachernae walls where it will be read aloud.
+>
+> *Revised `failText`:* "Read it on the way, then," she says, and gives it to you. The school's name is on the outside. Her reason is not.
+
+
+### `ada08_act2`
+
+> *Original `desc`:* Ottoman checkpoint near Bosphorus crossing.
+
+> *Revised `desc`:* At the Ottoman checkpoint above the Bosphorus crossing, the officer wants to know whose statement this is. The signature is a woman's name he cannot place, and a statement without a witness is not a statement.
+>
+> *Revised `hint`:* Give the officer an account of the signature he will accept (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* "A woman from an old story," you tell him. "She has waited a long time to give it." He decides it is a poem, and poems need no witness.
+>
+> *Revised `failText`:* He holds it overnight while someone looks for the woman. Nobody can find her. In the morning he gives it back, and the seal has been lifted and pressed down again.
+
+
+### `ada08_act3`
+
+> *Original `desc`:* Blachernae school, Constantinople.
+
+> *Revised `desc`:* The school near the Blachernae walls has agreed to hear the statement read, but the master, a Greek with an ink-stained beard, wants to know first which version of the story it answers. In one, she knew. In another, she was deceived. His students will ask.
+>
+> *Revised `hint`:* Tell the master which version the statement answers (WIS · Insight, DC 11).
+>
+> *Revised `passText`:* "Neither. It doesn't accept the question." The master considers this for a long moment, then has the benches carried in.
+>
+> *Revised `failText`:* You choose one, and the master's face tells you it was the wrong choice to make for her. He will hear the statement anyway, but now he expects a debate.
+
+
+### `ada08_act4`
+
+> *Original `desc`:* Constantinople scholar quarter.
+
+> *Revised `desc`:* The statement is read aloud to a room of students and two visiting priests. When it ends, one of the priests stands and says that her guilt is the point of the story: there is no curse without a sin. The room waits to see whether the statement has a defender.
+>
+> *Revised `hint`:* Defend the statement without arguing her guilt or her innocence (CHA · Persuasion, DC 11).
+>
+> *Revised `passText`:* "She waited years in stillness, and when the prince came, she stood up. The story doesn't ask what she deserved. It asks who would come." The priest sits down. The master asks for a copy.
+>
+> *Revised `failText`:* The priest wins the room. The statement is still yours, but the master writes 'disputed' on the outside, in a hand that will follow it to Weimar.
+
+
+### `ada08_act5`
+
+> *Original `desc`:* Weimar archive intake.
+
+> *Revised `desc`:* Sweelinck reads the statement once, then the outside, where it has gathered a school's name and the remarks of a hostile room. He keeps two drawers for statements of this kind, Victims and Accused, and he asks you which one this belongs in.
+>
+> *Revised `hint`:* Give Sweelinck the category the statement asks for (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "Neither. She is a witness in her own case." Sweelinck opens a third drawer, empty, and files the statement there by itself.
+>
+> *Revised `failText`:* He files it under Accused, the drawer the priest would have chosen. Nothing inside the statement says so.
+
+
+### `ada09_act1`
+
+> *Original `desc`:* Grigor Ardzruni's observatory, Caffa.
+
+> *Revised `desc`:* In his observatory above the harbor at Caffa, Grigor Ardzruni has a deadline and a problem. A patron has paid for a star chart with a constellation in his own name, and the sky had no room left. So Grigor made him one: a field of new stars in the far southern sky, below any horizon a Caffa man will ever see, with the patron's figure in it hanging head-down. The chart must reach the engraver at Tana before the patron's feast day.
+>
+> *Revised `hint`:* See what Grigor's southern stars really are (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "You made them up." "I made them," he corrects you. "The difference is the fee." He rolls the chart and seals it with the patron's own wax.
+>
+> *Revised `failText`:* You admire the chart, which is very fine. Grigor looks relieved, and that should have worried you.
+
+
+### `ada09_act2`
+
+> *Original `desc`:* Crimean steppe, near Don crossing.
+
+> *Revised `desc`:* Near the Don crossing the steppe is flat to every horizon, and a Golden Horde patrol has stopped the Tana road. The officer wants to know what is in the tube. A rolled map, on this road, is a map of this road.
+>
+> *Revised `hint`:* Convince the officer the chart maps only the sky (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* You unroll it under the open sky and point upward. He compares the two, finds more stars on the chart than there are overhead, and lets you go, sure it is a foreign joke.
+>
+> *Revised `failText`:* He keeps it a night in the patrol's tent. In the morning it comes back rolled the wrong way, with a thumbprint in the middle of the southern sky.
+
+
+### `ada09_act3`
+
+> *Original `desc`:* Rafaello di Pesaro's workshop, Tana.
+
+> *Revised `desc`:* Rafaello di Pesaro, the engraver at Tana, has cut plates for every captain on the Black Sea. He studies the southern field for a long time, and then asks you one question, quietly: has anyone ever seen these stars?
+>
+> *Revised `hint`:* Find the answer Rafaello can engrave in good conscience (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "Nobody ever will. That's why the patron can have them." Rafaello laughs and engraves the field faithfully, every new star, and beneath it, very small: Here is the patron's heaven.
+>
+> *Revised `failText`:* You tell him what you think he wants to hear. He engraves the plate in silence and adds no mark of his own.
+
+
+### `ada09_act4`
+
+> *Original `desc`:* Workshop, patron's factor arrives.
+
+> *Revised `desc`:* The patron's factor reaches the workshop before the ink is dry, with the feast day two days off and a question of his own. The steppe patrol has been talking: the chart, they say, shows more stars than the sky. If the patron's heaven is invented, the patron's money will want to come back.
+>
+> *Revised `hint`:* Persuade the factor the patron got exactly what he paid for (CHA · Persuasion, DC 13).
+>
+> *Revised `passText`:* "He wanted a sky with room for him. Nobody else's sky had any." The factor thinks about his master's vanity, which he knows well, and takes the first print. The proof goes to Weimar.
+>
+> *Revised `failText`:* He takes the print and leaves a written protest. Grigor will hear about it from the patron himself, at the feast.
+
+
+### `ada09_act5`
+
+> *Original `desc`:* Weimar archive intake.
+
+> *Revised `desc`:* Sweelinck lays the proof under the lamp and looks at the southern field: every star in it made on a deadline, to give a vain man a heaven of his own, with the man hanging head-down in the middle of it. He asks whether the region exists.
+>
+> *Revised `hint`:* Tell Sweelinck where the patron's stars are (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "On paper, and in the patron's house. Nowhere in between." Sweelinck files the proof under Regions Created by Commission, and then, after a moment, under Astronomy as well.
+>
+> *Revised `failText`:* He files it under Astronomy and closes the drawer. A sky that exists because someone paid for it goes in with the real ones.
 
 
 ---
