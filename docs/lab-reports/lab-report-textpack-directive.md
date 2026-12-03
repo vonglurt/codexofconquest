@@ -1000,7 +1000,7 @@ during a Ramayana act. No text in these arcs names her; filed as a row, not fixe
 at `CAI` (`ada13_act2`–`4`, `ada23_act1`–`2`, `ada34_act1`–`2`, `ada37_act2`–`4`) are all written for Cairo.
 Same shape as §TEXT-07 (D31: move the node, not the story); filed as a row.
 
-**Correction, 2026-12-03 (§TEXT-08 closed, `e5394cec`).** The symptom above is wrong. `_hasActiveQuestFor`
+**Correction, 2026-12-03 (§TEXT-08 closed, `72d9550d`).** The symptom above is wrong. `_hasActiveQuestFor`
 reads a hard-coded table of six NPCs, so Armida's `questActive` pool never fires for any quest
 of hers or anyone's. A quest's `npc` reaches only `_checkDearFriendUpgrade` on completion and the
 giver named in API context lines. The 18 were set to `archivus_sweelinck` on D30's ground, not

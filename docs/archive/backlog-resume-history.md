@@ -195,8 +195,8 @@
 
 | # | Date | Increment | Ship | Headline |
 |---:|---|---|---|---|
-| 1 | 2026-12-03 | §TEXT-09 | `e5394cec` | ten ADA acts set in Cairo moved from `CAI` (the Pharaoh's Vault dungeon) to `KHR` (Cairo); ids and flags read nowhere else |
-| 2 | 2026-12-03 | §TEXT-08 | `e5394cec` | 18 ADA acts' `npc` set to `archivus_sweelinck` (D30); the row's feared `questActive` leak disproven — `_hasActiveQuestFor` covers six hard-coded NPCs |
+| 1 | 2026-12-03 | §TEXT-09 | `72d9550d` | ten ADA acts set in Cairo moved from `CAI` (the Pharaoh's Vault dungeon) to `KHR` (Cairo); ids and flags read nowhere else |
+| 2 | 2026-12-03 | §TEXT-08 | `72d9550d` | 18 ADA acts' `npc` set to `archivus_sweelinck` (D30); the row's feared `questActive` leak disproven — `_hasActiveQuestFor` covers six hard-coded NPCs |
 | 3 | 2026-12-02 | §TEXT-07 | `aa21c987` | six ADA acts with a Jerusalem seed moved from `WM` to `JRS` through the API; nothing else read their node or flags |
 | 4 | 2026-12-02 | §TEXT-06 | `57d4c287` | 59 stat-block fight promises (35 hints, 24 other fields; every `onFail` empty) rewritten under D19; 11 'Act N' references and 6 arc-id citations replaced by places and document names (D27) |
 | 5 | 2026-12-02 | §TEXT-02 | `57d4c287` | the last 4 unbacked-fight descs (STR checks) keep their opponents, lose the stat line; unbacked-fight descs 16 → 0 |
