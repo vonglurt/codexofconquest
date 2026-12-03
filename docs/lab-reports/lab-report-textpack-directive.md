@@ -220,8 +220,8 @@ draft that added deltas by hand was wrong on four rows.
 
 | Measure | Start of day | Now |
 |---|---:|---:|
-| Arcs through the pass | 0 | 183 (+10 ADA titles) |
-| Fields written by textpack | 0 | 2,801 (sum of the apply receipts) |
+| Arcs through the pass | 0 | 188 (+10 ADA titles) |
+| Fields written by textpack | 0 | 2,838 (sum of the apply receipts) |
 | Quests | 2,853 | 2,723 (130 twins retired: §TEXT-03 65, §TEXT-05 65) |
 | Arcs (textpack rule) | 2,703 (old rule) | 644 |
 | Quests with DC in `desc` | 267 | **0** (162 by rewrite, 105 retired with the twins) |
@@ -1430,6 +1430,25 @@ $ npm run check:walk --prefix src -- --jobs 1                       ✓ 46/46, b
 ```
 
 The fields in full are in Appendix AD.
+
+### IV-AL. Thirty-seventh pass — Grettir's Saga complete, `vby_06` to `vby_10` (2026-12-03)
+
+25 quests, **37 fields**: 25 hints, 4 `desc`, 8 `failText`; no `passText` changed. Every `vby` quest
+(50) now has a `hint`; every `vby` `npc` was already the frame (§IV-AK).
+
+Two road acts and the waterfall lost their closing instructions ("Keep moving.", "Take a long
+breath.") and the road-thinking failures (§IV-AG). Five failures ended an arc that the next act
+continues — "You must try again or turn back", "must turn back", "It will wait for the next strong
+one", "Someone else will be strong enough", "Thurid walks into the dark alone" — and now set it
+back instead (§IV-AF's rule). `vby_10_act2` (WIS 14, a wound that will not close) takes Medicine, the
+WIS skill its beat names; `vby_10_act4` (INT, rune-marks on a fragment) takes Arcana.
+
+```
+$ ./bin/api textpack apply build/textpack/vby-b.edit.txt            ✓ written 37 · autoSaved
+$ npm run check:walk --prefix src -- --jobs 1                       ✓ 46/46 (badge 40,384 → 40,409 first)
+```
+
+The fields in full are in Appendix AE.
 
 ## V. Considerations
 
@@ -11294,6 +11313,182 @@ Every changed field, original then revised. A `hint` had no original.
 ### `vby_05_act5`
 
 > *Revised `hint`:* Tell Sweelinck what the oath authorised (WIS · Insight, DC 10).
+
+## Appendix AE — thirty-seventh pass, Grettir's Saga `vby_06` to `vby_10`
+
+Every changed field, original then revised. A `hint` had no original.
+
+### `vby_06_act1`
+
+> *Revised `hint`:* Understand what the archive wants from the runes (WIS · Insight, DC 13).
+
+
+### `vby_06_act2`
+
+> *Revised `hint`:* Take the long route past Þuríðr's watchers (DEX · Stealth, DC 12).
+
+
+### `vby_06_act3`
+
+> *Revised `hint`:* Find the ground between the official's authority and the archive's exemption (WIS · Insight, DC 13).
+
+
+### `vby_06_act4`
+
+> *Original `desc`:* North from Rome, five days to Weimar. The transcription is in the sealed wallet. The church official's letter of exemption is attached to the outside. The runes are on the vellum inside. They describe what was carved on a log in Iceland to kill a man on an island. Keep moving.
+
+> *Revised `desc`:* North from Rome, five days from Weimar, the transcription is in your sealed wallet with the church official's letter of exemption tied to the outside. The runes on the vellum record what was carved on a log in Iceland to kill a man on an island.
+
+> *Revised `hint`:* Keep your mind on the road and the wallet shut (WIS · Insight, DC 11).
+
+> *Original `failText`:* You think about the rune sequence on the road north — the specific marks that turned an axe into a man's own thigh. The thinking is not part of the delivery. The transcription is evidence, not instruction.
+
+> *Revised `failText`:* You spend the road north on the rune sequence, the marks that turned an axe into a man's own thigh, and lose half a day to it. The transcription is evidence, not instruction, and it stays sealed.
+
+
+### `vby_06_act5`
+
+> *Revised `hint`:* Tell Sweelinck what the runes are evidence of (WIS · Insight, DC 10).
+
+
+### `vby_07_act1`
+
+> *Revised `hint`:* Understand what makes this account different from a saga (WIS · Insight, DC 12).
+
+
+### `vby_07_act2`
+
+> *Revised `hint`:* Persuade the merchant the circulation is the archive's to decide (CHA · Persuasion, DC 12).
+
+
+### `vby_07_act3`
+
+> *Revised `hint`:* Persuade the chronicler to apply after deposit (CHA · Persuasion, DC 12).
+
+
+### `vby_07_act4`
+
+> *Original `desc`:* Three days east to Weimar. The sealed account is in the wallet. Þorsteinn is somewhere on the northern road with Spes, heading back toward Norway and eventually Rome. He has written down what happened to his brother. Keep moving. The account has a destination.
+
+> *Revised `desc`:* Three days east of London, on the road to Weimar, the sealed account is in your wallet. Þorsteinn is somewhere on the northern road with Spes, going back toward Norway and in the end to Rome. He has written down what happened to his brother.
+
+> *Revised `hint`:* Keep your mind on the road and the seal whole (WIS · Insight, DC 11).
+
+> *Original `failText`:* You think about what is in the account for most of the road east — the scope of it, Iceland to Constantinople, what a brother was willing to become to complete the obligation. The thinking is not part of the delivery.
+
+> *Revised `failText`:* You spend most of the road east thinking about what the account holds, Iceland to Constantinople and what a brother would become to finish an obligation, and lose half a day to it.
+
+
+### `vby_07_act5`
+
+> *Revised `hint`:* Tell Sweelinck where the account ends, and why (WIS · Insight, DC 10).
+
+
+### `vby_08_act1`
+
+> *Revised `hint`:* Hear what the farmer is really asking (WIS · Insight, DC 13).
+
+> *Original `failText`:* You hesitate. The farmer's face closes. He leaves the sack on the bench. Someone else will be strong enough.
+
+> *Revised `failText`:* You hesitate, and the farmer's face closes. He leaves the sack on the bench and waits. When at last you pick it up, he lets out a breath he has been holding for three winters.
+
+
+### `vby_08_act2`
+
+> *Original `desc`:* The waterfall is not a passage; it is a wall of stone and roaring water. The cave mouth is beneath the pool. You stand on the ledge in winter spray, breath steaming, rope coiled at your back. The rope was old when Grettir tied it. You are not the first. The water is black and moving fast. Take a long breath.
+
+> *Revised `desc`:* The waterfall is no passage but a wall of stone and roaring water, and the cave mouth lies under the pool. You stand on the ledge in winter spray, breath steaming, rope coiled at your back. The rope was old when Grettir tied it; you are not the first. The water is black and moving fast.
+
+> *Revised `hint`:* Go down through the falls on the rope (STR · Athletics, DC 14).
+
+> *Original `failText`:* The cold stops you. You surface, gasping. The rope swings. You must try again or turn back.
+
+> *Revised `failText`:* The cold stops you, and you come up gasping with the rope swinging. You fill your lungs and go under again.
+
+
+### `vby_08_act3`
+
+> *Revised `hint`:* Fight the cave-things in the dark water (STR · Athletics, DC 15).
+
+
+### `vby_08_act4`
+
+> *Revised `hint`:* Understand what the farm has been given back (WIS · Insight, DC 12).
+
+
+### `vby_08_act5`
+
+> *Revised `hint`:* Give Sweelinck what the descent cost and bought (CHA · Persuasion, DC 12).
+
+
+### `vby_09_act1`
+
+> *Revised `hint`:* Understand what the farmer is handing you (WIS · Insight, DC 13).
+
+> *Original `failText`:* You hesitate. The farmer's eyes dim. She wraps the pot again. It will wait for the next strong one.
+
+> *Revised `failText`:* You hesitate, and the farmer's eyes dim. She starts to wrap the pot again, and stops when you reach for it.
+
+
+### `vby_09_act2`
+
+> *Original `desc`:* The sea between the islands. The cold is a living thing. Your arm, raised, begins to burn. The pot is heavy. The water is darker than black. Something moves beneath — nothing you can see, only the knowledge that depth has intelligence. Keep the fire above. Keep moving.
+
+> *Revised `desc`:* The sea between the islands is cold as a living thing. Your raised arm begins to burn and the pot is heavy. The water is darker than black, and something moves beneath it, nothing you can see, only the sense that the deep is paying attention.
+
+> *Revised `hint`:* Keep the fire above the sea all the way across (CON, DC 14).
+
+> *Original `failText`:* The cold reaches up. The pot dips. The fire sputters. You surface, gasping, must turn back.
+
+> *Revised `failText`:* The cold reaches up and the pot dips. The fire sputters, and you go under once and come up with the pot still raised and the fire barely alive.
+
+
+### `vby_09_act3`
+
+> *Revised `hint`:* Climb out onto the rocks with the pot still sealed (STR · Athletics, DC 12).
+
+
+### `vby_09_act4`
+
+> *Revised `hint`:* Understand what the empty pot records (WIS · Insight, DC 12).
+
+
+### `vby_09_act5`
+
+> *Revised `hint`:* Give Sweelinck what the crossing was (CHA · Persuasion, DC 12).
+
+
+### `vby_10_act1`
+
+> *Revised `hint`:* Hear what Thurid is confessing (WIS · Insight, DC 13).
+
+> *Original `failText`:* You turn away. Thurid walks into the dark alone.
+
+> *Revised `failText`:* You hesitate, and she has to hold the fragment out a long time before you take it.
+
+
+### `vby_10_act2`
+
+> *Revised `hint`:* Read the wound for what it is (WIS · Medicine, DC 14).
+
+
+### `vby_10_act3`
+
+> *Revised `hint`:* Hold Grettir down through the worst of the fever (STR · Athletics, DC 14).
+
+
+### `vby_10_act4`
+
+> *Revised `hint`:* Read what the marks on the fragment did (INT · Arcana, DC 13).
+
+> *Original `failText`:* The fragment slips from your hands. You do not understand it yet.
+
+> *Revised `failText`:* The fragment slips from your hands. You pick it up and seal it, and do not yet understand it.
+
+
+### `vby_10_act5`
+
+> *Revised `hint`:* Give Sweelinck the question Thurid sent (CHA · Persuasion, DC 12).
 
 
 ---
