@@ -221,7 +221,7 @@ draft that added deltas by hand was wrong on four rows.
 | Measure | Start of day | Now |
 |---|---:|---:|
 | Arcs through the pass | 0 | 66 (+10 ADA titles) |
-| Fields written by textpack | 0 | 871 (sum of the apply receipts) |
+| Fields written by textpack | 0 | 1,067 (sum of the apply receipts) |
 | Quests | 2,853 | 2,723 (130 twins retired: §TEXT-03 65, §TEXT-05 65) |
 | Arcs (textpack rule) | 2,703 (old rule) | 644 |
 | Quests with DC in `desc` | 267 | **0** (162 by rewrite, 105 retired with the twins) |
@@ -230,7 +230,8 @@ draft that added deltas by hand was wrong on four rows.
 | Twin arc pairs sharing text | 13 | 0 |
 | Reworded twin arc pairs (§TEXT-05) | 13 | 0 (user deleted the 65 plain quests, `b7a73de9`) |
 | Hints in the old form `STAT Skill DC n.` | 48 | 17, all in the dead `blq_05`–`blq_10` stubs |
-| Hints leading with the check (`Skill DC n — …`) | — | 191 |
+| Hints leading with the check (`Skill DC n — …`) | 195 | 0 |
+| Hints promising a stat-block fight (§TEXT-06a) | — | 35 |
 | Prefixed skill names | 4 | 0 |
 | `check:walk` gates | 45 | 46 (`check:textpack`) |
 
@@ -651,6 +652,56 @@ $ npm run check:walk --prefix src -- --jobs 1
 `Perception DC 11 — Ser Matteo is moving toward …`. Same repair as §IV-N, checked against
 each bit; it is the next pass.
 
+### IV-P. Fifteenth pass — hints that led with the check (2026-12-02)
+
+The third old form: **195 hints** opened with the check and a dash, `Persuasion DC 12 — Argue …`.
+The pass moves the check to the end in the house form and keeps every word of the hint.
+
+| Original | Shipped |
+|---|---|
+| `Perception DC 11 — Ser Matteo is moving toward the Day 4 entries. … Read it first.` | `Ser Matteo is moving toward the Day 4 entries. … Read it first (WIS · Perception, DC 11).` |
+
+**Census against the bits (D26).** Stat and DC come from the bit, never from the hint. The skill
+is the bit's, if it names one; else the hint's own skill if it belongs to the bit's ability; else
+the ability's plain default (WIS Insight, CHA Persuasion, INT Investigation, STR Athletics, DEX
+Stealth).
+
+| Disagreement | Quests | Shipped |
+|---|---|---|
+| DC differs from the bit | `clj01_act1` (12 → 11), `clj01_act5` (12 → 11), `clj09_act5` (13 → 12) | the bit's DC |
+| Religion named on a WIS roll | 6 (`hty06_act5`, `clj06_act1`/`3`/`5`, `waw06_act1`/`5`) | Insight |
+| Persuasion named on WIS / INT rolls | `clj01_act1`, `clj01_act5` | Insight, Investigation |
+| "Dialogue", not a skill | 6 (`clj02_act1`, `waw002_act1`/`2`, `nwi002_act1`, `mla002_act1`/`2`) | Insight (WIS), Persuasion (CHA) |
+
+193 hints matched the dash form and went through by script, every draft read start and end;
+two did not match (`Pass Insight DC 12 to …`, `Animal Handling DC 12 to …; or Athletics DC 12 to …`)
+and were written by hand. `clj01_act2` offered an Athletics route the WIS bit never rolls, so the
+route left the hint (D24):
+
+> *Revised:* Calm the lead horse so the coachman finds his nerve and drives on (WIS · Animal
+> Handling, DC 12). If the wolf holds the road, you lose eight hours and reach Klausenburg after
+> Fra Bonaventura has filed his report.
+
+**The gate saw a code.** `check:prosecodes` failed on `clj09_act3`: the new bracket put "INT"
+beside "the full CLJ case", and the gate flagged the pair. The bracket was fine; the node code in
+a hint was the defect. The hint now says "the whole case".
+
+**Found on the way: §TEXT-06.** The form pass changed no words, so three classes of design-note
+text are still in player view: 35 hints that promise a stat-block fight on failure, 11 quests that
+name an act number, and 16 that cite arc ids like "NWI-07". Filed with every id; the 35 are
+§TEXT-02's defect in a field §TEXT-02's census never read.
+
+```
+$ ./bin/api textpack apply build/textpack/skf.edit.txt
+✓ written 193 field(s) · 0 unchanged · autoSaved
+$ ./bin/api textpack apply build/textpack/skf2.edit.txt
+✓ written 2 field(s) · 0 unchanged · autoSaved
+check-first hints left: 0
+$ npm run check:walk --prefix src -- --jobs 1
+✗ 45/46 · red: check:prosecodes (clj09_act3 "CLJ case")
+✓ check:prosecodes 1/1 after the fix
+```
+
 ## V. Considerations
 
 1. **Text is interface.** The field table is written per moment of play, not per quest. A
@@ -681,6 +732,7 @@ each bit; it is the next pass.
 | §TEXT-03 | 13 arcs told twice (`ath`, `flr`, `zth` 08–12 vs `_08`–`_12`); closed by deletion | P3 |
 | §TEXT-04 | 4 skill names repeat their stat; closed `aa7b339f` | P3 |
 | §TEXT-05 | 13 reworded twin arcs (`ath01`–`07`, `lis08`–`13`); closed by the user's deletion, `b7a73de9` | P3 |
+| §TEXT-06 | design-note text in player view: 35 hints with stat-block fights, 11 "Act N", 16 arc ids | P3 |
 
 ## VI-B. Decision log
 
@@ -714,6 +766,7 @@ agent under the directive, or the data (when the game's own fields settled it).
 | D23 | `lis02_act1` and `lis06_act1`'s shared opening is kept as one recurring antagonist, not removed | user asked for a decision; agent | the beat is identical in both; one agent who follows every scholar's document out of Melinde is a villain with a record (P6) | `lis06_act1` names him as known by sight, order-independent; `lis02_act1` unchanged |
 | D24 | A hint that offers two stats names only the one the bit rolls; a narrative option tied to the other stat goes with it | agent | the engine rolls `sc.stat` alone; an option rolled on the wrong ability is a promise the game breaks | 5 `blq` hints; `blq_02_act2` loses its bluff |
 | D25 | A repair that is uniform across many arcs is drafted by rule and shipped only after every changed sentence and every changed token is read | agent | 123 one-arc packs for one substitution would cost more and read less carefully; the rule alone made 20 errors in draft | 293 fields; draft errors listed in §IV-O, all fixed before apply |
+| D26 | A hint's skill: the bit's if named; else the hint's own if it belongs to the bit's ability; else the ability's default | agent | the roll prints the bit; a skill of another ability teaches the player a roll that never happens; "Dialogue" is not among the corpus's skills | 14 re-chosen skills, 3 DCs corrected, in §IV-P |
 
 ## VII. Conclusion
 
