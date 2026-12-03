@@ -220,8 +220,8 @@ draft that added deltas by hand was wrong on four rows.
 
 | Measure | Start of day | Now |
 |---|---:|---:|
-| Arcs through the pass | 0 | 80 (+10 ADA titles) |
-| Fields written by textpack | 0 | 1,476 (sum of the apply receipts) |
+| Arcs through the pass | 0 | 87 (+10 ADA titles) |
+| Fields written by textpack | 0 | 1,616 (sum of the apply receipts) |
 | Quests | 2,853 | 2,723 (130 twins retired: §TEXT-03 65, §TEXT-05 65) |
 | Arcs (textpack rule) | 2,703 (old rule) | 644 |
 | Quests with DC in `desc` | 267 | **0** (162 by rewrite, 105 retired with the twins) |
@@ -901,6 +901,42 @@ $ npm run check:walk --prefix src -- --jobs 1                       ✗ 45/46: c
 
 The texts in full are in Appendix M.
 
+### IV-U. Twentieth pass — ADA-17 to 23, and §TEXT-07 (2026-12-02)
+
+**§TEXT-07 first.** Six acts whose seeds are set in Jerusalem activated at Weimar (D31). Nothing
+else reads them: each id and each pass flag occurs once in `play.html`, at its definition. Each
+was moved through the API and read back from disk:
+
+```
+$ ./bin/api put quest ada18_act3 activateNode=JRS      (and ada18_act4, ada23_act3/4, ada34_act3/4)
+ada18_act3 JRS · ada18_act4 JRS · ada23_act3 JRS · ada23_act4 JRS · ada34_act3 JRS · ada34_act4 JRS
+```
+
+`ada18`'s and `ada23`'s Jerusalem acts were then written for the lower court there; `ada34`'s are
+placed and wait for their increment.
+
+**The arcs.** `ada17`–`ada23`, 35 quests, **140 fields**, same frame (D30); every arc's subtitles
+name a text, so all seven are scholars' writings about the Rama story.
+
+| Arc | Episode | Token | Plant → payoff |
+|---|---|---|---|
+| `ada17` | the crow and the blade of grass | Yusuf's essay on proportion, Georgios's note in its margin | "it couldn't be called back" → "only where it landed" |
+| `ada18` | Javalin's argument and retraction | a copy with the retraction page cut out | the knife-cut at the gutter → "the retraction was tactics" |
+| `ada19` | the sage who waited, then entered the fire | a scorched leaf, filed on glass | "I waited for this, and now I am finished" → *The Voluntary Expenditure* |
+| `ada20` | the hermit lent a sword to keep | an opinion for a court scribe in Fez who will not wear one | "carrying it changes the man" → Sweelinck moves his letter-knife away |
+| `ada21` | the demon fed to guests as a ram, and the sage who digested him | Chrysoberges's treatise, with Mehmed's Arabic margin | "he finished first" → *The Sovereign Interior* |
+| `ada22` | the golden deer | Ali's two pages on a single observation | "she did see a golden deer" → a cross-reference card: *see deer* |
+| `ada23` | the demon king's sister's lecture on kingship | the speech copied out alone, unsigned | "nobody listens to a wounded woman" → filed without her, her name on the card |
+
+`ada18`'s *Javalin* is the arc's own spelling of the priest's name and is kept.
+
+```
+$ ./bin/api textpack apply build/textpack/ada17-23.edit.txt         ✓ written 140 · autoSaved
+$ npm run check:walk --prefix src -- --jobs 1                       ✗ 45/46: check:badge 39,789 → 39,824 (35 hints)
+```
+
+The texts in full are in Appendix N.
+
 ## V. Considerations
 
 1. **Text is interface.** The field table is written per moment of play, not per quest. A
@@ -932,7 +968,7 @@ The texts in full are in Appendix M.
 | §TEXT-04 | 4 skill names repeat their stat; closed `aa7b339f` | P3 |
 | §TEXT-05 | 13 reworded twin arcs (`ath01`–`07`, `lis08`–`13`); closed by the user's deletion, `b7a73de9` | P3 |
 | §TEXT-06 | design-note text in player view: 59 stat-block fights, 11 "Act N", arc ids; closed `57d4c287` | P3 |
-| §TEXT-07 | six Ramayana acts set in Jerusalem activate at `WM`; `JRS` exists | P3 |
+| §TEXT-07 | six Ramayana acts set in Jerusalem activate at `WM`; `JRS` exists; closed `aa21c987` | P3 |
 
 ## VI-B. Decision log
 
@@ -5537,6 +5573,465 @@ Seeds as in Appendix L: a place in `desc`, the two generic sentences, no `hint`.
 > *Revised `passText`:* "The supply. It fed them, and then it fought them." Sweelinck files the chapter under The Supply That Stopped the Army, and says the drawer is mostly wars.
 >
 > *Revised `failText`:* He files it under Military History, with the real campaigns. The cow is filed with the cavalry.
+
+
+## Appendix N — twentieth pass, ADA-17 to 23 written from their seeds
+
+Seeds as in Appendix L: a place in `desc`, the two generic sentences, no `hint`.
+
+### `ada17_act1`
+
+> *Original `desc`:* Yusuf al-Bursawi's study, Bursa.
+
+> *Revised `desc`:* Yusuf al-Bursawi has a problem with proportion, and he has written it down. In the Rama story a crow, a god's son in a crow's shape, tore at the queen while the prince slept. The prince woke, charged a blade of grass with a weapon's power, and threw it. The crow fled through every world and no one would shelter it. Yusuf's essay asks how a story that admires restraint can admire that throw. He wants it read in Nicaea, and he wants to know first if you see what troubles him.
+>
+> *Revised `hint`:* Find what really troubles Yusuf about the throw (WIS · Insight, DC 11).
+>
+> *Revised `passText`:* "Not the anger. That it couldn't be called back once it left his hand." Yusuf sits back. "Then the essay is about the second half," he says, and adds a page before he seals it.
+>
+> *Revised `failText`:* He seals the essay as it is, without the page he might have added. "Georgios will argue with it either way," he says.
+
+
+### `ada17_act2`
+
+> *Original `desc`:* Bithynian plain road, Ottoman checkpoint.
+
+> *Revised `desc`:* The Ottoman checkpoint on the Bithynian plain road wants to know what scholars in Bursa are sending to the Greeks in Nicaea. The officer has been told to look for anything about weapons, and the essay's first page mentions one.
+>
+> *Revised `hint`:* Persuade the officer the weapon in the essay is a blade of grass (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* He reads the line himself, twice, and laughs at the second reading. "A blade of grass," he says to his sergeant, and waves you on.
+>
+> *Revised `failText`:* He keeps the essay overnight for a scholar at the garrison to read. It comes back with a pencil mark under the word 'weapon'.
+
+
+### `ada17_act3`
+
+> *Original `desc`:* Georgios Palaiologos's study, Nicaea.
+
+> *Revised `desc`:* Georgios Palaiologos reads Yusuf's essay in his study in Nicaea with the Greek version of the story open beside it. He says Yusuf has missed the best part: the crow came back. It had nowhere else to go, and it bargained with the prince for its life. Georgios challenges you to find the bargain in the Greek.
+>
+> *Revised `hint`:* Find the crow's bargain in Georgios's Greek text (INT · Investigation, DC 12).
+>
+> *Revised `passText`:* The weapon could not be recalled, only aimed. The crow offered an eye, and the grass took the eye and spared the rest. "There's your proportion," Georgios says. "It was negotiated afterwards." He writes it in Yusuf's margin.
+>
+> *Revised `failText`:* You find the flight and the throw, but not the bargain. Georgios finds it for you and writes a note in Yusuf's margin about couriers who do not read Greek.
+
+
+### `ada17_act4`
+
+> *Original `desc`:* Nicaea, Ottoman academic registry.
+
+> *Revised `desc`:* The Ottoman academic registry in Nicaea records every manuscript that passes through the city's schools. The registrar wants the essay entered under Military Matters because of the weapon, which would keep it in Nicaea for review.
+>
+> *Revised `hint`:* Persuade the registrar to enter the essay under Ethics (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* You show him Georgios's note: the weapon was aimed at an eye by agreement. He decides that is an ethical question and enters it so. The essay leaves for Weimar the same day.
+>
+> *Revised `failText`:* He enters it under Military Matters, and it waits two weeks for review. It goes to Weimar with the registry's seal on it, which no one at Weimar has ever seen before.
+
+
+### `ada17_act5`
+
+> *Original `desc`:* Weimar archive intake.
+
+> *Revised `desc`:* Sweelinck reads Yusuf's essay and then Georgios's note in its margin. A blade of grass thrown in anger, a weapon that could not be recalled, a crow with nowhere to go, and a bargain made in the time between the throw and the landing. He asks what the prince controlled, once the grass had left his hand.
+>
+> *Revised `hint`:* Tell Sweelinck what the prince still controlled (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "Only where it landed." Sweelinck files the essay under The Arrow That Could Not Be Recalled, and Georgios's note with it, because the note is the answer.
+>
+> *Revised `failText`:* He files it under Retaliation. The bargain in the margin goes in with it, unindexed.
+
+
+### `ada18_act1`
+
+> *Original `desc`:* Ibrahim al-Dimashqi's study, Damascus.
+
+> *Revised `desc`:* Ibrahim al-Dimashqi's copy of the Rama story has a gap. In it, the priest Javalin argues to the exiled prince that there is no world after this one, no debt to a dead father, and no reason not to take back the throne. In every other copy the prince rebukes him and Javalin retracts: he only said it, he explains, to turn the prince home. In Ibrahim's copy the retraction page is missing, and Ibrahim wants to know how it went missing before he sends the copy to Jerusalem.
+>
+> *Revised `hint`:* Find out how the retraction page left the binding (INT · Investigation, DC 12).
+>
+> *Revised `passText`:* A clean cut at the gutter, a knife's work, years old. "Someone wanted the argument without the apology," Ibrahim says, and seals the copy with a note saying exactly that.
+>
+> *Revised `failText`:* You decide the page simply fell out. Ibrahim seals the copy, and his note says the page was lost.
+
+
+### `ada18_act2`
+
+> *Original `desc`:* Mamluk checkpoint, Damascus–Jerusalem road.
+
+> *Revised `desc`:* At the Mamluk checkpoint on the road from Damascus to Jerusalem, the officer reads the first page of anything going to the holy city. The first page of Ibrahim's copy is Javalin's argument that there is no world but this one.
+>
+> *Revised `hint`:* Persuade the officer the copy is going to Jerusalem to be answered (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* "It's going to the scholars there so they can refute it," you say, which is close enough to true. The officer approves of refutation and lets you pass.
+>
+> *Revised `failText`:* He sends the copy ahead under seal to a teacher at the al-Aqsa school, with a note of his own. It will be waiting for you, and so will the teacher.
+
+
+### `ada18_act3`
+
+> *Original `desc`:* Salim al-Qudsawi's study, Jerusalem.
+
+> *Revised `desc`:* Salim al-Qudsawi, a rationalist with a small study in Jerusalem's lower court, reads Javalin's argument without the retraction and smiles like a man meeting an old friend. He has made the same argument himself, he says, and he never retracted it. He would like to know whether you think Javalin meant his retraction.
+>
+> *Revised `hint`:* Judge whether Javalin's retraction was sincere (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "He retracted it the way you'd withdraw a move in chess, when the other player has already seen it." Salim laughs out loud. "Then the argument stands," he says, and signs the copy as read.
+>
+> *Revised `failText`:* You say Javalin meant it. Salim looks disappointed in you, signs the copy, and does not offer you tea.
+
+
+### `ada18_act4`
+
+> *Original `desc`:* Jerusalem, al-Aqsa school teacher.
+
+> *Revised `desc`:* A teacher from the al-Aqsa school is waiting outside Salim's study. He has heard what the copy contains and what it lacks, and he objects: an argument against the next world, circulating without its retraction, is not a story any more. It is a tract. He wants it kept in Jerusalem until the page is replaced.
+>
+> *Revised `hint`:* Answer the teacher's objection without losing the copy (CHA · Persuasion, DC 13).
+>
+> *Revised `passText`:* "The page was cut out on purpose. Replacing it would hide that." The teacher considers the knife-cut, and agrees that a falsified book is worse than a dangerous one. The copy goes to Weimar.
+>
+> *Revised `failText`:* He keeps it a month and has a replacement page written in a different hand. The copy reaches Weimar complete, and less honest.
+
+
+### `ada18_act5`
+
+> *Original `desc`:* Weimar archive intake.
+
+> *Revised `desc`:* Sweelinck reads Javalin's argument through to the cut edge where the retraction should be, then Ibrahim's note and Salim's signature. An argument made to bring a prince home, and withdrawn when it failed. He asks which of the two is the document: the argument, or the retraction.
+>
+> *Revised `hint`:* Tell Sweelinck which part the archive should keep (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "The argument. The retraction was tactics." Sweelinck files the copy under The Argument Without the Retraction, and notes the knife-cut as part of the record.
+>
+> *Revised `failText`:* He files it under Heresies, Retracted, a drawer it does not belong in, since this copy retracts nothing.
+
+
+### `ada19_act1`
+
+> *Original `desc`:* Farid al-Sultanawi's collection, Sultaniya.
+
+> *Revised `desc`:* Farid al-Sultanawi's collection in Sultaniya holds a leaf that was pulled out of a fire. It is a Persian rendering of a scene from the Rama story: an old sage in the forest who had waited years to see the prince, saw him at last, and then built his own pyre and walked into it. The leaf is scorched at every edge, and the words that matter run right to the burn.
+>
+> *Revised `hint`:* Read what survives at the scorched edge (WIS · Perception, DC 12).
+>
+> *Revised `passText`:* The last surviving line is the sage's: I waited for this, and now I am finished. Farid nods. "Ahmad al-Amidi asked for it. He has a question about that line." He slips the leaf between two boards.
+>
+> *Revised `failText`:* The edge crumbles under your thumb before you can read it. Farid saves what is left, and you will carry the leaf to Amid one line shorter.
+
+
+### `ada19_act2`
+
+> *Original `desc`:* Jalayirid customs post, Azerbaijani highlands.
+
+> *Revised `desc`:* At the Jalayirid customs post in the Azerbaijani highlands, on the road to the Jazira, the officer is suspicious of anything that has been in a fire. Burned papers, in his experience, are papers somebody wanted gone.
+>
+> *Revised `hint`:* Persuade the officer the leaf was saved, not hidden (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* You tell him who pulled it out of the fire and why. He looks at the scorched edge with something like respect and waves you on.
+>
+> *Revised `failText`:* He keeps it overnight in a box with other suspect papers. In the morning it smells of other people's smoke.
+
+
+### `ada19_act3`
+
+> *Original `desc`:* Ahmad al-Amidi's study, Amid.
+
+> *Revised `desc`:* Ahmad al-Amidi is a mystic in Amid with a question he has been asking for twenty years: whether a man may choose the hour of his death once he has seen what he waited for. He reads the scorched leaf and asks you what you think the sage was doing in the fire.
+>
+> *Revised `hint`:* Answer Ahmad's question about the sage (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "Spending what he'd saved. He kept his life until it had bought what he wanted." Ahmad closes his eyes. "That is the first answer in twenty years I can use," he says, and writes it beneath the leaf.
+>
+> *Revised `failText`:* You say the sage despaired. Ahmad thanks you politely and writes nothing down.
+
+
+### `ada19_act4`
+
+> *Original `desc`:* Amid, Ibrahim al-Amidi's challenge.
+
+> *Revised `desc`:* Ibrahim al-Amidi, a second mystic and Ahmad's rival of many years, arrives before the ink is dry. He calls the sage's fire a sin dressed as a fulfilment, and he wants the leaf burned properly this time, so no one in Amid reads it as an example.
+>
+> *Revised `hint`:* Answer Ibrahim's challenge without inviting him to finish the burning (WIS · Insight, DC 11).
+>
+> *Revised `passText`:* You ask him what he is waiting for. He hesitates long enough that Ahmad has to look away, and then he leaves. The leaf goes to Weimar.
+>
+> *Revised `failText`:* He does not burn it, but he takes Ahmad's note from beneath it and keeps it. The leaf goes to Weimar without its answer.
+
+
+### `ada19_act5`
+
+> *Original `desc`:* Weimar archive intake.
+
+> *Revised `desc`:* Sweelinck sets the scorched leaf on a sheet of glass so that nothing more crumbles. A sage who kept his life for one meeting, then spent it, and a leaf that survived the fire meant to finish it. He asks how to file the sage's death.
+>
+> *Revised `hint`:* Tell Sweelinck what kind of act the sage's death was (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "An expenditure. He chose what to buy with it." Sweelinck files the leaf under The Voluntary Expenditure, glass and all.
+>
+> *Revised `failText`:* He files it under Deaths, Self-Inflicted. The leaf's burnt edge says otherwise, but nobody asks it.
+
+
+### `ada20_act1`
+
+> *Original `desc`:* Yusuf al-Tunisi's study, Tunis.
+
+> *Revised `desc`:* Yusuf al-Tunisi's study in Tunis has a current case on the desk. In Fez, a court scribe has been ordered to wear a ceremonial sword when he attends the sultan's council, and he has refused. Yusuf's opinion cites a story the queen tells the prince in the Rama tale: a hermit who was lent a sword to keep, carried it everywhere so as not to lose it, and over the years became a man who used it.
+>
+> *Revised `hint`:* Work out what Yusuf's opinion argues (INT · Investigation, DC 12).
+>
+> *Revised `passText`:* "Not that the sword is evil. That carrying it changes the man." Yusuf nods and seals the opinion for Abdullah al-Fasi's court in Fez.
+>
+> *Revised `failText`:* You read it as an argument against swords. Yusuf corrects you shortly and seals it anyway.
+
+
+### `ada20_act2`
+
+> *Original `desc`:* Hafsid–Marinid border, Tlemcen region.
+
+> *Revised `desc`:* On the border between the Hafsid and Marinid lands, near Tlemcen, every courier is a possible spy. The Marinid officer reads that the opinion concerns the sultan's council and a sword, and he would like to know who sent it.
+>
+> *Revised `hint`:* Persuade the Marinid officer the opinion is about a scribe, not the council (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* "A scribe who doesn't want to carry a sword," you tell him. The officer, who carries one, finds this very funny, and stamps you through.
+>
+> *Revised `failText`:* He sends word ahead to Fez that a Hafsid opinion on the sultan's council is coming. The court will read it with that in mind.
+
+
+### `ada20_act3`
+
+> *Original `desc`:* Abdullah al-Fasi's court, Fez.
+
+> *Revised `desc`:* In Abdullah al-Fasi's court in Fez, the council's advocate argues that a ceremonial sword is not a weapon at all. It has never been sharpened and never will be. Abdullah turns to the opinion from Tunis to see what it says to that.
+>
+> *Revised `hint`:* Find the answer to the ceremonial-sword argument in Yusuf's opinion (INT · Investigation, DC 11).
+>
+> *Revised `passText`:* The hermit's sword was not sharpened either, when he received it. It was the keeping that sharpened it. Abdullah reads the passage aloud and rules for the scribe.
+>
+> *Revised `failText`:* You cannot find the passage in time. Abdullah finds it himself after the court adjourns, and rules a week later than he would have.
+
+
+### `ada20_act4`
+
+> *Original `desc`:* Fez, second soldier's objection.
+
+> *Revised `desc`:* A soldier of the sultan's guard objects in open court that the opinion insults every man who carries a sword: if a sword corrupts by being near, then every soldier in Fez is corrupted. Abdullah lets the objection stand, and looks to see who will answer it.
+>
+> *Revised `hint`:* Answer the soldier without insulting the guard (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* "A soldier chose the sword. The hermit was only asked to look after one." The soldier thinks about it and sits down. Abdullah sends the opinion on to Weimar with the ruling attached.
+>
+> *Revised `failText`:* The soldier's objection is entered in the record next to the ruling. The opinion goes to Weimar with both.
+
+
+### `ada20_act5`
+
+> *Original `desc`:* Weimar archive intake.
+
+> *Revised `desc`:* Sweelinck reads Yusuf's opinion and Abdullah's ruling. A hermit lent a sword in trust, who carried it so faithfully that it made him into someone else; a scribe in Fez who would not carry one at all. Sweelinck asks where the corruption was: in the sword or in the hermit.
+>
+> *Revised `hint`:* Tell Sweelinck where the corruption lay (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "In the nearness. Neither one alone." Sweelinck files the opinion under The Corrupting Object, and moves his own letter-knife to the far side of the desk.
+>
+> *Revised `failText`:* He files it under Weapons. The scribe's refusal is filed with the swords he would not carry.
+
+
+### `ada21_act1`
+
+> *Original `desc`:* Chrysoberges study, Sinop harbor district.
+
+> *Revised `desc`:* Chrysoberges keeps a study above the harbor at Sinop, and in it a treatise on a trick from the Rama story. A demon turned his brother into a ram, cooked him, and fed him to holy men as guests, then called his brother's name, and the brother tore his way out of them. It worked every time until a sage ate the ram, digested it, and the call came too late. Chrysoberges has written about how the trick worked, and he wants to know if you see why the sage won.
+>
+> *Revised `hint`:* See how the sage defeated the trick (WIS · Insight, DC 11).
+>
+> *Revised `passText`:* "He finished first. Once the brother was digested, there was nothing left to call." Chrysoberges smiles and seals the treatise for a medrese in Ankara.
+>
+> *Revised `failText`:* You guess the sage was simply stronger. Chrysoberges seals the treatise with a sigh, and you understand you have missed the point of forty pages.
+
+
+### `ada21_act2`
+
+> *Original `desc`:* Ottoman checkpoint, Kastamonu garrison.
+
+> *Revised `desc`:* At the Kastamonu garrison checkpoint, an officer of the local beylik asks to see your papers. A Greek treatise from Sinop going to an Ankara medrese is unusual, and its first page has the word 'mechanism' on it.
+>
+> *Revised `hint`:* Get the treatise past the garrison's check (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* You explain that the mechanism is a demon's dinner party. He reads a paragraph, decides it is a Greek joke, and lets you go.
+>
+> *Revised `failText`:* He keeps it a day for the garrison's imam, who reads it and returns it with a note that it is unsuitable for students.
+
+
+### `ada21_act3`
+
+> *Original `desc`:* Mehmed ibn Yusuf's medrese, Ankara.
+
+> *Revised `desc`:* Mehmed ibn Yusuf's medrese in Ankara is having its own argument: whether something taken into a household, a servant or a hostage or a planted man, still belongs to whoever sent it. Mehmed reads the Greek treatise and finds his parallel in it, and he asks you whether it holds.
+>
+> *Revised `hint`:* Judge whether the parallel holds (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "Only if the household finishes taking him in. Half-digested, he can still be called." Mehmed writes that in the margin in Arabic, under Chrysoberges's Greek.
+>
+> *Revised `failText`:* You say it holds without condition. Mehmed's students take you apart for twenty minutes, and the margin stays empty.
+
+
+### `ada21_act4`
+
+> *Original `desc`:* Ankara medrese courtyard.
+
+> *Revised `desc`:* A manuscript dealer is waiting in the medrese courtyard. A Greek treatise with an Arabic commentary in its margin, on a trick involving demons, will sell to two different kinds of collector, and he would like to buy it before it leaves Ankara.
+>
+> *Revised `hint`:* Turn the dealer away (CHA · Persuasion, DC 11).
+>
+> *Revised `passText`:* "It belongs to the house it was sent into," you tell him. He sees that you mean the treatise and the argument both, and gives up. It goes to Weimar.
+>
+> *Revised `failText`:* He follows you to the caravanserai with better and better offers, and at the end tells the whole yard what you are carrying.
+
+
+### `ada21_act5`
+
+> *Original `desc`:* Weimar archive intake.
+
+> *Revised `desc`:* Sweelinck reads the Greek and the Arabic in its margin. A brother sent into a stranger's stomach, called home, and too late because the stranger had finished him. Sweelinck asks whose the ram was, once the sage had eaten it.
+>
+> *Revised `hint`:* Tell Sweelinck whose the ram was (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "The sage's. What you've finished taking in is yours." Sweelinck files the treatise under The Sovereign Interior, and Mehmed's margin with it.
+>
+> *Revised `failText`:* He files it under Demonology. The question of whose the ram was stays open.
+
+
+### `ada22_act1`
+
+> *Original `desc`:* Ali ibn Mahmud's study, Sultaniyya court district.
+
+> *Revised `desc`:* Ali ibn Mahmud, a court scholar in Sultaniyya, has written two pages on a single observation. In the Rama story, the queen saw a golden deer with silver spots at the edge of the forest. The prince's brother warned that no such deer exists; the prince went after it anyway, and the deer was a demon. Ali's pages ask what, exactly, the queen got wrong.
+>
+> *Revised `hint`:* Find Ali's answer about the queen's mistake (INT · Investigation, DC 11).
+>
+> *Revised `passText`:* "Nothing she saw. She did see a golden deer. The mistake was in what came next." Ali seals the two pages for a colleague in Hamadan.
+>
+> *Revised `failText`:* You say she was deceived by her eyes. Ali seals the pages and says that is precisely the reading he wrote them to refute.
+
+
+### `ada22_act2`
+
+> *Original `desc`:* Merchant caravan, Persian highland road.
+
+> *Revised `desc`:* You travel to Hamadan with a merchant caravan on the Persian highland road. The caravan master reads anything his passengers carry, as a matter of policy, and he has heard there is a deer in yours.
+>
+> *Revised `hint`:* Keep the caravan master's good will without letting him keep the pages (CHA · Persuasion, DC 11).
+>
+> *Revised `passText`:* You tell him the story of the deer by the evening fire. By the end he has forgotten to ask for the pages, and the camel men want it told again.
+>
+> *Revised `failText`:* He reads the pages himself and tells the whole caravan that the scholar thinks golden deer are real. You are teased for the rest of the road.
+
+
+### `ada22_act3`
+
+> *Original `desc`:* Ibrahim al-Hamadani's study, Hamadan.
+
+> *Revised `desc`:* Ibrahim al-Hamadani writes on the theory of knowledge, and he reads Ali's pages in his study with the impatience of a man who has made the same argument better. He asks you to say, in one sentence, where an observation ends and a mistake begins.
+>
+> *Revised `hint`:* Give Ibrahim the line between the seeing and the mistake (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "She saw it. She didn't ask why nothing like it had ever been seen before." Ibrahim is quiet for a moment, then writes your sentence under Ali's, and signs.
+>
+> *Revised `failText`:* Your sentence takes three sentences. Ibrahim writes his own instead and signs the pages with visible satisfaction.
+
+
+### `ada22_act4`
+
+> *Original `desc`:* Hamadan bazaar approach, manuscript dealer.
+
+> *Revised `desc`:* On the approach to Hamadan's bazaar, a manuscript dealer has heard about the pages. A treatise on a golden deer would sell, he says, to anyone who collects the marvellous. He offers a fair price and then a foolish one.
+>
+> *Revised `hint`:* Turn the dealer down (CHA · Persuasion, DC 11).
+>
+> *Revised `passText`:* "It's about how not to chase golden deer," you tell him. He hears himself, laughs, and lets you pass. The pages go to Weimar.
+>
+> *Revised `failText`:* He follows you halfway across the bazaar, raising his price, and you lose an afternoon losing him.
+
+
+### `ada22_act5`
+
+> *Original `desc`:* Weimar archive intake.
+
+> *Revised `desc`:* Sweelinck reads Ali's pages and Ibrahim's signature under them. A golden deer that was really seen and was really a demon. He has two drawers, Valid Observations and Errors, and he asks you which this goes in.
+>
+> *Revised `hint`:* Tell Sweelinck which drawer the deer belongs in (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "Valid Observations. The seeing was sound. The chase was the error." Sweelinck files it there, and writes a cross-reference card for Errors that says only: see deer.
+>
+> *Revised `failText`:* He files it under Errors. Ali's whole argument was that it doesn't belong there.
+
+
+### `ada23_act1`
+
+> *Original `desc`:* Ahmad al-Iskandarani's study, Cairo.
+
+> *Revised `desc`:* In his study in Cairo, Ahmad al-Iskandarani has done something to the Rama story that its tellers never did. He has cut out one speech, the one the demon king's sister gives him after she is wounded and humiliated in the forest, a hard, clear lecture on how a negligent king loses his kingdom, and he has copied it out alone. Without its speaker it reads like any learned mirror for princes. Ahmad wants it read in Jerusalem.
+>
+> *Revised `hint`:* See why Ahmad separated the speech from its speaker (INT · Investigation, DC 11).
+>
+> *Revised `passText`:* "So it gets judged on its merits. Nobody listens to a wounded woman with a grievance." Ahmad nods and seals it, unsigned.
+>
+> *Revised `failText`:* Ahmad seals the speech without explaining himself. You will have to work out on the road why it has no speaker.
+
+
+### `ada23_act2`
+
+> *Original `desc`:* Mamluk road checkpoint, Sinai crossing.
+
+> *Revised `desc`:* At the Mamluk checkpoint on the Sinai crossing, criticism of kings is a sensitive category. The officer reads the first lines of the lecture, about a king who neglects his spies and his treasury, and wants to know which king.
+>
+> *Revised `hint`:* Persuade the officer the king in the lecture is not his (CHA · Persuasion, DC 11).
+>
+> *Revised `passText`:* "A demon king, on an island, a long way away." He reads more, decides the description fits no sultan he would admit to knowing, and waves you on.
+>
+> *Revised `failText`:* He keeps a copy for his commander, who will read it as a description of somebody. You go on with the original.
+
+
+### `ada23_act3`
+
+> *Original `desc`:* Yusuf al-Quds's study, Jerusalem.
+
+> *Revised `desc`:* Yusuf al-Quds is writing a book of advice for princes in his study in Jerusalem's lower court, and he wants to cite the lecture as a precedent. He has already copied two paragraphs into his draft. He asks you who wrote it.
+>
+> *Revised `hint`:* Decide how much to tell Yusuf about the speaker (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* You tell him all of it: the sister, the wound, the grievance. He sits back. "Then it's better than I thought," he says. "She was right, and he still didn't listen." He cites it, speaker and all.
+>
+> *Revised `failText`:* You tell him it is anonymous. He cites it as a learned tract, which is exactly the respectable disguise Ahmad gave it.
+
+
+### `ada23_act4`
+
+> *Original `desc`:* Jerusalem chancery official's office.
+
+> *Revised `desc`:* A chancery official in Jerusalem has seen Yusuf's draft and wants a footnote: the lecture's speaker should be named, with what she was and why she was angry, so that readers know how much to discount her. Yusuf does not want the footnote. The official is waiting in his office for the original.
+>
+> *Revised `hint`:* Persuade the official the argument does not need his footnote (CHA · Persuasion, DC 11).
+>
+> *Revised `passText`:* "Name her if you like. The treasury figures will still be right." The official, who keeps a treasury himself, lets the original go to Weimar without his note.
+>
+> *Revised `failText`:* He keeps the original long enough to write the footnote on it in his own hand. It goes to Weimar annotated.
+
+
+### `ada23_act5`
+
+> *Original `desc`:* Weimar archive intake.
+
+> *Revised `desc`:* Sweelinck reads the lecture on a negligent king, unsigned, the way Ahmad cut it out, then Yusuf's draft, which cites it. A sound analysis from a speaker nobody would have listened to. He asks whether the archive should file it with her name or without.
+>
+> *Revised `hint`:* Tell Sweelinck how to file the speech (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "Without, so it's judged. With a card that says who, so it's honest." Sweelinck files it under The Analysis Without the Speaker, and writes her name on the card in his own hand.
+>
+> *Revised `failText`:* He files it under Mirrors for Princes, anonymous. Her name is not on any card.
 
 
 ---

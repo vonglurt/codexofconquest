@@ -19,6 +19,12 @@
 
 ---
 
+## Archived 2026-12-02 — §TEXT-07 (six Jerusalem acts moved from Weimar)
+
+### §TEXT-07 — six Ramayana acts set in Jerusalem activate at Weimar (NEW 2026-12-02 during §TEXT-01, 🟡 move them to `JRS` through the API, or write them for Weimar)
+
+- [x] ✅ SHIPPED 2026-12-02 `aa21c987` **§TEXT-07 — `ada18_act3`/`act4`, `ada23_act3`/`act4` and `ada34_act3`/`act4` have `activateNode: 'WM'`, and their seeds put the scene in Jerusalem** ("Salim al-Qudsawi's study, Jerusalem", "Jerusalem chancery official's office", "Baraka ibn Yusuf's study, Jerusalem"). `JRS` is a live node (`NODE_MAP.JRS`, Jerusalem). A player standing in Weimar would read a scene in Jerusalem, and act 5 of each arc is already the Weimar intake desk, so the arc would visit Weimar three times running. Found while writing `ada03`–`ada09` (lab report §IV-S, D31); `ada05_act4` has the same mismatch on a road, and its text was written to land at the Weimar gate instead. **Plan:** `./bin/api put quest <id> activateNode=JRS` for the six, then write their text for Jerusalem in the §TEXT-01 increment that reaches them; check that no gate or `onActivate` reads their node first. **Measure:** six ADA acts with a Jerusalem seed at `WM` → 0. **Closed 2026-12-02 `aa21c987`:** no gate, `onActivate` or other quest reads the six quests or their flags (`grep` finds each id once, at its definition); `./bin/api put quest <id> activateNode=JRS` for all six, read back from disk. Six ADA acts with a Jerusalem seed at `WM` **6 → 0**. `ada18`'s and `ada23`'s were written for Jerusalem in the same commit; `ada34`'s wait for its increment. Lab report §IV-U.
+
 ## Archived 2026-12-02 — §TEXT-06 (design-note text out of player view: stat-block fights, act numbers, arc ids)
 
 ### §TEXT-06 — player text that still talks like a design note: 35 hints promise fights no data runs, 11 quests say "Act II", 16 cite arc ids like "NWI-07" (NEW 2026-12-02 during §TEXT-01, 🟡 per class)
