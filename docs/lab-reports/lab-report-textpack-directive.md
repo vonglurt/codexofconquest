@@ -221,17 +221,17 @@ draft that added deltas by hand was wrong on four rows.
 | Measure | Start of day | Now |
 |---|---:|---:|
 | Arcs through the pass | 0 | 66 (+10 ADA titles) |
-| Fields written by textpack | 0 | 1,067 (sum of the apply receipts) |
+| Fields written by textpack | 0 | 1,148 (sum of the apply receipts) |
 | Quests | 2,853 | 2,723 (130 twins retired: §TEXT-03 65, §TEXT-05 65) |
 | Arcs (textpack rule) | 2,703 (old rule) | 644 |
 | Quests with DC in `desc` | 267 | **0** (162 by rewrite, 105 retired with the twins) |
 | Quests calling the player "the Fighter" | 221 (case-sensitive; 270+ with lowercase forms) | **0** |
-| `desc`s promising a fight no data runs | 16 | 4 (8 rewritten, 4 retired with the twins) |
+| `desc`s promising a fight no data runs | 16 | **0** (12 rewritten, 4 retired with the twins) |
 | Twin arc pairs sharing text | 13 | 0 |
 | Reworded twin arc pairs (§TEXT-05) | 13 | 0 (user deleted the 65 plain quests, `b7a73de9`) |
 | Hints in the old form `STAT Skill DC n.` | 48 | 17, all in the dead `blq_05`–`blq_10` stubs |
 | Hints leading with the check (`Skill DC n — …`) | 195 | 0 |
-| Hints promising a stat-block fight (§TEXT-06a) | — | 35 |
+| Player text with a stat-block fight (§TEXT-06a) | 59 | 0 |
 | Prefixed skill names | 4 | 0 |
 | `check:walk` gates | 45 | 46 (`check:textpack`) |
 
@@ -702,6 +702,44 @@ $ npm run check:walk --prefix src -- --jobs 1
 ✓ check:prosecodes 1/1 after the fix
 ```
 
+### IV-Q. Sixteenth pass — §TEXT-06 and §TEXT-02 closed (2026-12-02)
+
+**(a) Stat-block fights.** §IV-P counted 35 hints that promised a fight with numbers on failure.
+Widening the census to every player-facing field and to the wording "18 hit points" found 24
+more (`failText`s, four `desc`s, five STR hints). **Every one of the 59 quests has an empty
+`onFail`**: the game runs no battle in any of them. D19 decided each:
+
+| Check | Rule | Example (original → shipped) |
+|---|---|---|
+| STR (the check is the fight) | keep the opponents and their temper; drop the numbers; add the house-form check | `cai_c7a4` "Two merchant sailors, AC 11 HP 18 each; not fighters by trade; stop at the first serious injury; …" → "Two merchant sailors, not fighters by trade, who will stop at the first real hurt; … (STR · Athletics, DC 11)." |
+| any other | remove the fight; say what failing really costs | `hty07_act2` "On fail: 2 guards (AC 12, HP 20 each) hold you for a religious adjudicator" → "On fail: the guards hold you for a religious adjudicator" |
+| fight wrapped round a different roll | describe the roll the data makes | `nwi001_act3` (a WIS 10 bit) "Four brigands, AC 12, 14 hit points each … After combat, Perception DC 10 to read the terrain" → "Brigands hold the ridge road …; once they scatter, read the terrain from the ridge … (WIS · Perception, DC 10)." |
+
+The four §TEXT-02 descriptions (`nwi04_act4`, `nwi07_act4`, `mla002_act4`, `ath_c2a4`) were all
+STR checks; they keep their men and lose the stat line, so **§TEXT-02 closes** (16 → 0).
+
+**(b) Act numbers (D27).** Eleven quests told the player what would matter "in Act III". The
+player sees quests, not acts, so each reference names the place or the person instead:
+`hty07_act1` "less prepared for Act III" → "less prepared for Baghdad"; `clj04_act1` "this will
+matter at Act III when Jacub Szabo examines the letter" → "this will matter when Jacub Szabo
+examines the letter". Two first drafts named the wrong place (Buda for a deed recorded in
+Klausenburg; a road the `clj08` bandits never held); both were made place-neutral before commit.
+
+**(c) Arc ids (D27).** "CLJ-03", "NWI-07", "IST-02" are internal arc ids. Where Sweelinck writes a
+filing line ("Cross-reference: WAW-01, WAW-04") they read as his shelf marks and stay; titles
+that carry a series label ("SEN-01: The Oilcloth Chart (I)", "— Act III") are consistent across
+whole families and stay. Everywhere else the text names the document: `nwi08_act5` "Connect this
+to NWI-07 (the Scillus Deed)" → "Connect this to the Scillus Deed".
+
+```
+$ ./bin/api textpack apply build/textpack/t6a.edit.txt     ✓ written 35
+$ ./bin/api textpack apply build/textpack/t6b.edit.txt     ✓ written 24
+$ ./bin/api textpack apply build/textpack/t6c.edit.txt     ✓ written 20
+$ ./bin/api textpack apply build/textpack/t6d.edit.txt     ✓ written 2
+statblocks 0 · act-in-body 0
+$ npm run check:walk --prefix src -- --jobs 1              ✓ 46/46
+```
+
 ## V. Considerations
 
 1. **Text is interface.** The field table is written per moment of play, not per quest. A
@@ -728,11 +766,11 @@ $ npm run check:walk --prefix src -- --jobs 1
 | §DX-02ms | `_questArcs` strips only `_\d+$`: 2,703 one-act groups. `context --arc ada02` is 404 while `textpack ada02` pulls 5 | P5 |
 | §DX-02mr | every `./bin/api` command prints the 60-line synopsis to a TTY before its one-line receipt | P5 |
 | §TEXT-01 | the pass itself, one arc per increment; census: 267 quests in 70 arcs with DC in `desc`, 221 "the Fighter", ADA-03…48 seed stubs | P3 |
-| §TEXT-02 | 16 `desc`s promise a fight on failure that no data runs | P3 |
+| §TEXT-02 | 16 `desc`s promise a fight on failure that no data runs; closed `57d4c287` | P3 |
 | §TEXT-03 | 13 arcs told twice (`ath`, `flr`, `zth` 08–12 vs `_08`–`_12`); closed by deletion | P3 |
 | §TEXT-04 | 4 skill names repeat their stat; closed `aa7b339f` | P3 |
 | §TEXT-05 | 13 reworded twin arcs (`ath01`–`07`, `lis08`–`13`); closed by the user's deletion, `b7a73de9` | P3 |
-| §TEXT-06 | design-note text in player view: 35 hints with stat-block fights, 11 "Act N", 16 arc ids | P3 |
+| §TEXT-06 | design-note text in player view: 59 stat-block fights, 11 "Act N", arc ids; closed `57d4c287` | P3 |
 
 ## VI-B. Decision log
 
@@ -767,6 +805,7 @@ agent under the directive, or the data (when the game's own fields settled it).
 | D24 | A hint that offers two stats names only the one the bit rolls; a narrative option tied to the other stat goes with it | agent | the engine rolls `sc.stat` alone; an option rolled on the wrong ability is a promise the game breaks | 5 `blq` hints; `blq_02_act2` loses its bluff |
 | D25 | A repair that is uniform across many arcs is drafted by rule and shipped only after every changed sentence and every changed token is read | agent | 123 one-arc packs for one substitution would cost more and read less carefully; the rule alone made 20 errors in draft | 293 fields; draft errors listed in §IV-O, all fixed before apply |
 | D26 | A hint's skill: the bit's if named; else the hint's own if it belongs to the bit's ability; else the ability's default | agent | the roll prints the bit; a skill of another ability teaches the player a roll that never happens; "Dialogue" is not among the corpus's skills | 14 re-chosen skills, 3 DCs corrected, in §IV-P |
+| D27 | Body text names places, people and documents, not acts or arc ids; titles' series labels and Sweelinck's filing cross-references keep theirs | agent | the player sees quests, not acts; a shelf mark is in-world only in the archivist's mouth | 11 act references and 6 arc-id citations rewritten; ~150 titles and the filing lines untouched |
 
 ## VII. Conclusion
 

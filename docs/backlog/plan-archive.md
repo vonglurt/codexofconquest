@@ -19,6 +19,22 @@
 
 ---
 
+## Archived 2026-12-02 — §TEXT-06 (design-note text out of player view: stat-block fights, act numbers, arc ids)
+
+### §TEXT-06 — player text that still talks like a design note: 35 hints promise fights no data runs, 11 quests say "Act II", 16 cite arc ids like "NWI-07" (NEW 2026-12-02 during §TEXT-01, 🟡 per class)
+
+- [x] ✅ SHIPPED 2026-12-02 `57d4c287` **§TEXT-06 — found while moving 195 check-first hints to the house form (lab report §IV-P); the form pass changed none of these words.** Measured 2026-12-02 from `play.html`. **(a) 35 hints in 30 arcs carry a fail branch with a stat block** ("On fail: combat (Tigran, AC 12, HP 22)", "2 merchants draw weapons (AC 13, HP 24 each)"): `hty02_act4` `hty03_act2` `hty03_act4` `hty04_act2` `hty04_act4` `hty05_act2` `hty05_act4` `hty06_act2` `hty06_act4` `hty07_act2` `hty07_act4` `clj02_act4` `clj03_act2` `clj04_act2` `clj05_act2` `clj06_act2` `clj07_act2` `waw06_act4` `nwi001_act3` `nwi02_act4` `nwi04_act4` `nwi07_act4` `nwi08_act2` `mla001_act3` `mla002_act4` `mla03_act4` `mla05_act4` `crl001_act3` `crl003_act3` `bgw_c1a3` `bgw_c7a4` `cai_c1a3` `cai_c6a4` `cai_c7a4` `cai_c8a4`. Same rule as §TEXT-02 and D19: unless the bit's `onFail` runs a battle, the text may not promise one. **(b) 11 quests name an act number** ("If the legend sheet was noticed in Act I", "the guild inspector in Act II"): `hty04_act1` `hty04_act3` `hty05_act1` `hty07_act1` `clj03_act3` `clj04_act1` `clj07_act1` `cph002_act1` `zth02_act5` `cid_c4a1` `cid_c6a1`. The player sees quests, not acts; write the beat by what happens ("at the gate", "when Jacub examines it"). **(c) 16 quests cite an arc id as if it were a catalogue number** ("Connect this to NWI-07 (the Scillus Deed)", "the CLJ-03 Wallachian deed"): `hty05_act5` `clj09_act3` `clj09_act4` `waw_02_act5` `waw06_act5` `waw03_act5` `nwi02_act5` `nwi04_act5` `nwi07_act5` `nwi08_act5` `mla03_act5` `ist_c5a5` `ist_c7a5` `cai_c6a5` `ist_c9a5` `ist_c10a5`. **Decide (🟡):** in Sweelinck's mouth these could stand as his own shelf marks; in a hint they are internal ids. **Recommend** naming the document instead ("the Scillus Deed") everywhere but a Sweelinck `passText` that files it. **Verify:** the three censuses in lab report §IV-P return 0. **Closed 2026-12-02 `57d4c287`:** (a) 35 hints and 24 other fields rewritten under D19 (every `onFail` was empty); (b) 11 quests name the place or moment instead of the act; (c) arc ids leave story text except Sweelinck's own filing lines and titles (D27). Censuses: stat blocks in `desc`/`hint`/`passText`/`failText` **59 → 0**, "Act N" in body text **11 → 0**. Lab report §IV-Q.
+
+---
+
+## Archived 2026-12-02 — §TEXT-02 (no description promises a fight the data does not run)
+
+### §TEXT-02 — 16 quest descriptions promise a fight on failure that the quest never runs (NEW 2026-12-02 during §TEXT-01, 🟡 per quest: wire the fight or keep it out of the text)
+
+- [x] ✅ SHIPPED 2026-12-02 `57d4c287` **§TEXT-02 — each `desc` below states a combat like "combat 2× AC 13 HP 16 if failed", and none of the 16 has a battle in its `skill_check` `onFail`, a `monster`, or `killGoals`.** `nwi04_act4` `nwi07_act4` `mla002_act4` `ath_c2a4`, and `zth01_act3` and `zth02_act4`, whose promises §TEXT-01 already removed from the text. (`flr08_act3` and `flr10_act3` were retired with their twins by §TEXT-03, `ath01_act3` and `ath02_act4` by §TEXT-05; `flr01_act3`, `flr02_act4`, `flr06_act3`, `jrs01_act3`, `lis01_act3` and `lis02_act4` rewritten by §TEXT-01 under D19; 4 remain.) The pipeline wrote the fight into the prose and never into the data. **Decide per quest:** add the battle to `onFail` through `./bin/api put … --fns` (the arc then plays as written), or drop the sentence in the arc's §TEXT-01 pass. **Recommend** dropping it in each arc's §TEXT-01 pass (D19), as for the twelve already done. **Verify:** the census in `lab-report-textpack-directive.md` §VI returns 0 unbacked. **Closed 2026-12-02 `57d4c287`:** the last four (`nwi04_act4`, `nwi07_act4`, `mla002_act4`, `ath_c2a4`, all STR checks) keep their opponents and lose the stat line (D19). Unbacked-fight `desc`s **16 → 0**: 6 rewritten in §TEXT-01 passes, 4 retired with twins, these 4 in §TEXT-06, 2 in the §TEXT-01 zth passes.
+
+---
+
 ## Archived 2026-12-02 — §TEXT-05 (the user's call: §TEXT-03's rule extended; 65 reworded plain twins deleted)
 
 ### §TEXT-05 — 13 more arcs are told twice, reworded this time: `ath01`–`07` = `ath_c1`–`c7`, `lis08`–`13` = `lis_08`–`13` (NEW 2026-12-02 during §TEXT-01, 🟠 ASK: apply D13's rule to them)
