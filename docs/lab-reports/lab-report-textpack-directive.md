@@ -220,8 +220,8 @@ draft that added deltas by hand was wrong on four rows.
 
 | Measure | Start of day | Now |
 |---|---:|---:|
-| Arcs through the pass | 0 | 188 (+10 ADA titles) |
-| Fields written by textpack | 0 | 2,838 (sum of the apply receipts) |
+| Arcs through the pass | 0 | 193 (+10 ADA titles) |
+| Fields written by textpack | 0 | 2,878 (sum of the apply receipts) |
 | Quests | 2,853 | 2,723 (130 twins retired: §TEXT-03 65, §TEXT-05 65) |
 | Arcs (textpack rule) | 2,703 (old rule) | 644 |
 | Quests with DC in `desc` | 267 | **0** (162 by rewrite, 105 retired with the twins) |
@@ -1449,6 +1449,35 @@ $ npm run check:walk --prefix src -- --jobs 1                       ✓ 46/46 (b
 ```
 
 The fields in full are in Appendix AE.
+
+### IV-AM. Thirty-eighth pass — Mandeville, `bey_14`–`bey_16` and `bey_c1`–`bey_c2` (2026-12-03)
+
+Next by census: `bey` (*Mandeville's Travels* — the balm vial, the Khan's seal formula, the skull cup
+of Rybothe, the Liège manuscript, the Sultan's commission), 50 quests, none with a `hint`. Its arcs
+carry their own givers (`gilles_bey`, `benedetto_bey`, …) or `archivus_sweelinck`: no §TEXT-11 work.
+25 quests, **40 fields**: 25 hints, 8 `desc`, 2 `passText`, 5 `failText`.
+
+**Failures that lost the object.** Four `failText`s gave away the thing the arc carries and every
+later act still carries it: Yusuf gives the vial to the Genoese merchant, Bartolomeo sells the
+transcription on the quay, the cup is outbid at auction and "leaves Ragusa in a crate of
+oddities", Fatima keeps the letter act 4 then says is "slightly crumpled". Each now costs a
+watcher, a wait, three ducats, a night (§IV-AF's rule).
+
+**Labels and place.** `bey_16_act5` closed "— BEY Complete." (D27). `bey_16_act4` triggers at `KOL`
+(Cologne) and was set on "the road between Frankfurt and Erfurt"; it is now the road east from
+Cologne, where the collector's writ comes from (D31). `bey_14_act4`'s and `bey_c1a3`'s `desc`s and
+`bey_c2a3`'s `passText` carried the designer's instruction ("Keep the outer pack between…", "Move
+into the hedgerow verge…", "Name the confiscation structure directly:"). The four act-5 `desc`s at
+Weimar opened on the fragment "Weimar archive, Archivus Sweelinck." Hint skills by beat: Religion
+for the hermit's and the friar's theology, History for chancery honorifics and seal formulae,
+Survival for the hedgerow.
+
+```
+$ ./bin/api textpack apply build/textpack/bey-a.edit.txt            ✓ written 40 · autoSaved
+$ npm run check:walk --prefix src -- --jobs 1                       ✓ 46/46 (badge 40,409 → 40,459 first; one-line entries split in three)
+```
+
+The fields in full are in Appendix AF.
 
 ## V. Considerations
 
@@ -11489,6 +11518,194 @@ Every changed field, original then revised. A `hint` had no original.
 ### `vby_10_act5`
 
 > *Revised `hint`:* Give Sweelinck the question Thurid sent (CHA · Persuasion, DC 12).
+
+## Appendix AF — thirty-eighth pass, Mandeville `bey_14`–`bey_16`, `bey_c1`–`bey_c2`
+
+Every changed field, original then revised. A `hint` had no original.
+
+### `bey_14_act1`
+
+> *Revised `hint`:* Show Yusuf what the vial is for in your hands (WIS · Insight, DC 12).
+
+> *Original `failText`:* Yusuf gives the vial to the Genoese merchant. You learn the test procedures from Yusuf's notes but leave without the specimen.
+
+> *Revised `failText`:* Yusuf hesitates, and lets the Genoese merchant make a third offer before he gives you the vial after all. The merchant watches you leave and follows you as far as the harbour.
+
+
+### `bey_14_act2`
+
+> *Revised `hint`:* Talk Ser Giacomo out of his dock test (CHA · Persuasion, DC 13).
+
+
+### `bey_14_act3`
+
+> *Revised `hint`:* Meet Fra Domenico's claim on its own ground (INT · Religion, DC 12).
+
+
+### `bey_14_act4`
+
+> *Original `desc`:* The road to Famagusta, through the hills inland from the coast. Bedouin raiders — three men who have followed you from the Acre waystation — overtake you at a narrow pass. They are not after the vial specifically; they saw the pack and the Venetian escort and assumed merchants. You move to your left. The vial is in the inner pack, not the outer. Keep the outer pack between yourself and the raiders while you hold the pass.
+
+> *Revised `desc`:* On the road to Famagusta, through the hills inland from the coast, three Bedouin raiders who have followed you from the Acre waystation catch up at a narrow pass. They are not after the vial; they saw a pack and a Venetian escort and took you for merchants. The vial is in the inner pack, not the outer.
+
+> *Revised `hint`:* Hold the pass with the vial's pack against the rock (STR · Athletics, DC 14).
+
+
+### `bey_14_act5`
+
+> *Original `desc`:* Weimar archive, Archivus Sweelinck. He receives the proving vial and reads Yusuf's notes with the attention of a man who has received forty years of documents and knows immediately which ones matter. He uncorks the vial, passes it under his nose once, re-seals it. Then he looks at the four test procedures. 'This is a working instrument,' he says. 'Not a relic and not a curiosity.' He pauses. 'Classification matters here. If it goes in the relic section it will be reverenced and never used. If it goes in the material evidence section it can be tested against, but then every merchant who passes through will want a portion.' He looks at you.
+
+> *Revised `desc`:* In the Weimar archive, Archivus Sweelinck receives the proving vial and reads Yusuf's notes with the attention of a man who has received forty years of documents and knows at once which matter. He uncorks the vial, passes it once under his nose, and seals it again. Then he reads the four test procedures. 'This is a working instrument,' he says, 'not a relic and not a curiosity.' He pauses. 'Where it is filed matters. In the relic section it will be revered and never used. In material evidence it can be tested against, and every merchant who passes will want a portion.' He looks at you.
+
+> *Revised `hint`:* Persuade Sweelinck where the vial belongs (CHA · Persuasion, DC 12).
+
+
+### `bey_15_act1`
+
+> *Revised `hint`:* Persuade Bartolomeo to part with what he copied (CHA · Persuasion, DC 13).
+
+> *Original `failText`:* Bartolomeo sells it to a Venetian diplomatic agent for twelve ducats. You see it change hands on the Galata quay.
+
+> *Revised `failText`:* Bartolomeo makes you wait on the Galata quay while a Venetian diplomatic agent offers him twelve ducats. Then he gives the transcription to you anyway, with the agent watching.
+
+
+### `bey_15_act2`
+
+> *Revised `hint`:* Show the clerk a transcription is not a claim (INT · History, DC 12).
+
+
+### `bey_15_act3`
+
+> *Revised `hint`:* Answer the friar's theological worry (INT · Religion, DC 12).
+
+
+### `bey_15_act4`
+
+> *Revised `hint`:* Get the pack out of the hold before the jettison (STR · Athletics, DC 13).
+
+
+### `bey_15_act5`
+
+> *Original `desc`:* Weimar archive, Sweelinck's intake desk. He reads the Khan's Seal Transcription alongside the Sultan's Commission, which he retrieves from the cedar section. Two great seals. One claims: In the name of God, the Compassionate, the Merciful — the Sultan's authority by divine right. The other: Deus in coelo, Chan super terram, ejus fortitudo — God in heaven, the Khan on earth, his strength; seal of the emperor of all the people of the world. Sweelinck looks up. 'No one has filed these together before.'
+
+> *Revised `desc`:* In the Weimar archive, Archivus Sweelinck reads the Khan's Seal Transcription beside the Sultan's Commission, which he fetches from the cedar section. Two great seals. One claims the Sultan's authority in the name of God, the Compassionate, the Merciful. The other reads Deus in coelo, Chan super terram, ejus fortitudo: God in heaven, the Khan on earth, his strength, seal of the emperor of all the people of the world. Sweelinck looks up. 'No one has filed these together before.'
+
+> *Revised `hint`:* Persuade Sweelinck to file the two seals together (CHA · Persuasion, DC 12).
+
+
+### `bey_16_act1`
+
+> *Revised `hint`:* Identify the cup for the notary before the auction (INT · Investigation, DC 12).
+
+> *Original `failText`:* The notary schedules the auction as planned. At auction, a Venetian curiosity dealer outbids you. The cup leaves Ragusa in a crate of oddities.
+
+> *Revised `failText`:* The notary keeps the auction as planned, and you have to bid for the cup against a Venetian curiosity dealer. It costs you nine ducats instead of six.
+
+
+### `bey_16_act2`
+
+> *Revised `hint`:* Judge what the physician really needs from the cup (WIS · Insight, DC 12).
+
+
+### `bey_16_act3`
+
+> *Revised `hint`:* Ask Fatima for what her family remembers (CHA · Persuasion, DC 12).
+
+> *Original `failText`:* Fatima nods and does not give you the family letter. She says she will keep it.
+
+> *Revised `failText`:* Fatima nods and keeps the family letter. In the morning it is waiting at your lodging, sent on without a note.
+
+
+### `bey_16_act4`
+
+> *Original `desc`:* The road between Frankfurt and Erfurt, midwinter, two days from Weimar. A company of men-at-arms in the livery of a minor count has been following your party since the Thuringian gate. They are not bandits — they have a writ, apparently from a Cologne collector who believes the cup is a stolen relic from an Eastern monastery. The writ is false but it is a real writ with a real seal. They intend to take the pack. You engage the lead man-at-arms.
+
+> *Revised `desc`:* On the road east from Cologne in midwinter, two days out, a company of men-at-arms in a minor count's livery has been following your party since the city gate. They are not bandits. They carry a writ, it seems from a Cologne collector who believes the cup is a relic stolen from an Eastern monastery. The writ is false, but it is a real writ with a real seal. They mean to take the pack, and their leader rides at you.
+
+> *Revised `hint`:* Break past the men-at-arms with the pack (STR · Athletics, DC 14).
+
+
+### `bey_16_act5`
+
+> *Original `desc`:* Weimar archive, Archivus Sweelinck. He receives the skull cup. He holds it for a long time, turning it over. He reads Fatima's Family Letter. He reads the provenance notes. He sets it on the desk carefully. 'The archive has received administrative instruments. It has received calibration tools. It has received documents of sovereignty.' He pauses. 'This is a memorial.' He looks at you. 'The question is whether a memorial belongs in an archive. The question is whether what belongs in an archive is only what has institutional significance, or whether the archive can hold what is simply irreplaceable.'
+
+> *Revised `desc`:* In the Weimar archive, Archivus Sweelinck receives the skull cup. He holds it a long time, turning it over, then reads Fatima's Family Letter and the provenance notes and sets the cup carefully on the desk. 'The archive has received administrative instruments. It has received calibration tools. It has received documents of sovereignty.' He pauses. 'This is a memorial.' He looks at you. 'The question is whether a memorial belongs in an archive at all, or whether an archive holds only what institutions need, and not what is simply irreplaceable.'
+
+> *Revised `hint`:* Persuade Sweelinck that the archive can hold what is irreplaceable (CHA · Persuasion, DC 12).
+
+> *Original `passText`:* Sweelinck is quiet for a long time. Then he writes: Memorial Object with Documentary Provenance: skull cup of Rybothe, fashioned by Dorje, son of Tenzin, c. 1340, in the tradition described by Mandeville in Chapter XXXIV; provenance chain complete from maker to archive through five hands across thirty years; filed not as curiosity but as primary memorial evidence of a specific human practice at the edge of the documented world; Dorje had no archive; this archive holds what he could not. He looks up. 'The archive can hold what is irreplaceable.' He closes the ledger. It is the last entry of the year. You receive the Rybothe Memorial Archive Record — BEY Complete.
+
+> *Revised `passText`:* Sweelinck is quiet a long time. Then he writes: Memorial Object with Documentary Provenance: skull cup of Rybothe, fashioned by Dorje, son of Tenzin, c. 1340, in the tradition described by Mandeville in Chapter XXXIV; provenance chain complete from maker to archive through five hands across thirty years; filed not as curiosity but as primary memorial evidence of a specific human practice at the edge of the documented world; Dorje had no archive; this archive holds what he could not. He looks up. 'The archive can hold what is irreplaceable.' He closes the ledger on the last entry of the year. You receive the Rybothe Memorial Archive Record.
+
+
+### `bey_c1a1`
+
+> *Revised `hint`:* Show Brother Gilles you know what the stopping means (WIS · Insight, DC 12).
+
+
+### `bey_c1a2`
+
+> *Revised `hint`:* Persuade Jakob that the original comes before the copy (CHA · Persuasion, DC 12).
+
+
+### `bey_c1a3`
+
+> *Original `desc`:* The Ardennes road junction. Two Dominican escort riders are waiting with orders to return the manuscript to Saint-Laurent for chapter assessment. They have canonical authority over materials in a monastery under their supervision — but the manuscript is already in private transit. They believe their authority is clear. It isn't quite. Move into the hedgerow verge to negate their mounted advantage.
+
+> *Revised `desc`:* At the Ardennes road junction two Dominican escort riders are waiting, with orders to take the manuscript back to Saint-Laurent for the chapter to assess. They have canonical authority over what is held in a monastery they supervise, but the manuscript is already in private transit. They believe their authority is clear. It is not quite. The hedgerow verge beside the road is no place for a horse.
+
+> *Revised `hint`:* Read the ground and take the hedgerow verge against the riders (WIS · Survival, DC 10).
+
+
+### `bey_c1a4`
+
+> *Revised `hint`:* Answer the abbot's hospitality claim on its own terms (CHA · Persuasion, DC 13).
+
+
+### `bey_c1a5`
+
+> *Original `desc`:* Weimar Archive. Archivus Sweelinck compares the Liège Manuscript to the standard Mandeville text. He reads the Malabar coast conclusion — the note that refuses to fill the gap with invention. He asks: is this a draft toward the embellished version, or is this the completed work the author intended before someone added two hundred pages of wonders?
+
+> *Revised `desc`:* In the Weimar archive, Archivus Sweelinck compares the Liège Manuscript with the standard text of Mandeville. He reads the ending at the Malabar coast, the note that refuses to fill the gap with invention. He asks: is this a draft toward the embellished version, or the finished work the author meant before someone added two hundred pages of wonders?
+
+> *Revised `hint`:* Tell Sweelinck whether it is a draft or the finished work (INT · History, DC 12).
+
+
+### `bey_c2a1`
+
+> *Revised `hint`:* Understand why the box must not be described (WIS · Insight, DC 12).
+
+
+### `bey_c2a2`
+
+> *Revised `hint`:* Persuade Fra Lorenzo the archive is the right assessor (CHA · Persuasion, DC 13).
+
+> *Original `failText`:* He exercises the assessment hold. Two hours fabricating documentation with Benedetto's commercial seal. Ibrim's intermediary reaches the factor house during the delay. Fra Lorenzo accepts the documentation.
+
+> *Revised `failText`:* He applies the assessment hold. You spend two hours drawing up documentation under Benedetto's commercial seal, and Ibrim's intermediary reaches the factor house while you do. Fra Lorenzo accepts the papers.
+
+
+### `bey_c2a3`
+
+> *Revised `hint`:* See what the Grand Prior's escort would really be (WIS · Insight, DC 13).
+
+> *Original `passText`:* Name the confiscation structure directly: if Fra Gervais wants to ensure safe passage, he can write a letter of escort without any prior examination. He considers. He writes the letter, addressed to the Archivus, describing the box without examining it. 'Then I have given you what I can give without knowing what you have.'
+
+> *Revised `passText`:* You name it plainly: if Fra Gervais wants the box to travel safely, he can write a letter of escort without examining it first. He considers. He writes the letter, addressed to the Archivus, describing the box without opening it. 'Then I have given you what I can give without knowing what you have.'
+
+
+### `bey_c2a4`
+
+> *Revised `hint`:* Show Ibrim what the archive's filing prevents (CHA · Persuasion, DC 12).
+
+
+### `bey_c2a5`
+
+> *Original `desc`:* Weimar Archive. Archivus Sweelinck reads Arabic slowly, with white cotton gloves. He reads the honorific title sequence. He reads the commission text. He finds the name: 'Ibn al-Mandafiyl, al-Faras al-Inglizi.' He cross-references Chapter XI of Mandeville's Travels. He asks: which Sultan's seal?
+
+> *Revised `desc`:* In the Weimar archive, Archivus Sweelinck reads the Arabic slowly, in white cotton gloves: the sequence of honorific titles, then the commission. He finds the name, 'Ibn al-Mandafiyl, al-Faras al-Inglizi', and checks it against Chapter XI of Mandeville's Travels. He asks you which Sultan's seal it is.
+
+> *Revised `hint`:* Identify the Sultan from the honorifics (INT · History, DC 12).
 
 
 ---
