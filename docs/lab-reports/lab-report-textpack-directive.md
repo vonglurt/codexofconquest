@@ -220,8 +220,8 @@ draft that added deltas by hand was wrong on four rows.
 
 | Measure | Start of day | Now |
 |---|---:|---:|
-| Arcs through the pass | 0 | 124 (+10 ADA titles) |
-| Fields written by textpack | 0 | 2,261 (sum of the apply receipts) |
+| Arcs through the pass | 0 | 130 (+10 ADA titles) |
+| Fields written by textpack | 0 | 2,339 (sum of the apply receipts) |
 | Quests | 2,853 | 2,723 (130 twins retired: §TEXT-03 65, §TEXT-05 65) |
 | Arcs (textpack rule) | 2,703 (old rule) | 644 |
 | Quests with DC in `desc` | 267 | **0** (162 by rewrite, 105 retired with the twins) |
@@ -1122,6 +1122,35 @@ $ npm run check:walk --prefix src -- --jobs 1                       ✓ 46/46 (b
 ```
 
 The fields in full are in Appendix S.
+
+### IV-AA. Twenty-sixth pass — Frithiof's Saga, `hft_01` to `hft_06` (2026-12-03)
+
+Next by census: `hft` (Frithiof's Saga, Old Norse, public domain), 55 quests, none with a `hint`.
+30 quests, **78 fields**: 30 hints, 30 `desc`, 9 `passText`, 9 `failText`.
+
+**The defect in this book.** Nearly every `desc` ended with the designer's instruction to the
+player — "Take the sacred flame…", "Understand that the words are the thing…", "Fight through to
+Ingeborg's door…", "Persuade the court scribe…". Each instruction moved to the `hint` (P7: the
+mechanic inside the drama, the instruction in the hint); the `desc` now ends on the scene. Nine
+`passText`s that explained the solution ("The distinction is clear: …", "The clerk needs a formal
+chain of custody statement…") became what you say or what happens.
+
+**Hints without a skill.** Four acts roll CON (holding a flame steady, holding four sentences in
+memory). CON has no skill, so their hints read `(CON, DC n)`, the form `ada02_act4` uses for STR.
+Deception on the acts where the beat is concealment (`hft_02_act3`, `hft_03_act2`–`3`, `hft_05_act3`).
+
+**Kept as written.** The alias "Thief Eriksson" and every item name; each arc's act-5 filing at Weimar.
+
+**Found on the path: §TEXT-10.** Ring's court triggers at Balder's Grove, Constantinople and Venice;
+Angantyr's Orkney hall at Balder's Grove and its harbour at Lejre's archive. No wording can stand at
+those nodes, so the text follows the story (D31) and the nodes are filed, 🟠, recommending `RNG`.
+
+```
+$ ./bin/api textpack apply build/textpack/hft-a.edit.txt            ✓ written 78 · autoSaved
+$ npm run check:walk --prefix src -- --jobs 1                       ✓ 46/46 (badge 40,069 → 40,099 first)
+```
+
+The fields in full are in Appendix T.
 
 ## V. Considerations
 
@@ -8498,6 +8527,351 @@ Every changed field, original then revised. A `hint` had no original.
 > *Original `passText`:* Sweelinck places the Three-Cup Folio in the archive's west case, at the end of the Shah-Nameh sequence. He writes a final note: 'The KYA cycle: thirty documents. The fire and the anger, the first night and the last cup. The man who pours the wine does not drink. The archive is the man who pours.' He closes the ledger. You receive the Archive Receipt for the Three-Cup Folio — KYA Complete.
 
 > *Revised `passText`:* Sweelinck places the Three-Cup Folio in the west case, at the end of the Shah-Nameh shelf, and writes a last note: 'The Shah-Nameh: thirty documents. The fire and the anger, the first night and the last cup. The man who pours the wine does not drink. The archive is the man who pours.' He closes the ledger. You receive the Archive Receipt for the Three-Cup Folio.
+
+## Appendix T — twenty-sixth pass, Frithiof's Saga `hft_01` to `hft_06`
+
+Every changed field, original then revised. A `hint` had no original.
+
+### `hft_01_act1`
+
+> *Original `desc`:* The temple at Alrekstaðir is warm with decades of careful fire-keeping. The old priest holds the altar flame out. He explains once: the flame must not go out before it reaches the altar; if it goes out it is common fire and cannot serve. He does not light the lamp for you — the transfer is the carrier's act. Take the sacred flame from the altar lamp into the clay carrier with the steadiness and attention this requires.
+
+> *Revised `desc`:* The temple at Alrekstaðir is warm with decades of careful fire-keeping. The old priest holds out the altar flame and explains once: if it goes out before it reaches the altar it is common fire, and it cannot serve. He will not light the clay carrier for you. Carrying the flame over is the carrier's act.
+
+> *Revised `hint`:* Take the flame into the clay carrier without letting it gutter (CON, DC 12).
+
+
+### `hft_01_act2`
+
+> *Original `desc`:* The mountain road rises in switchbacks through a rocky valley. The wind is steady from the north — not a storm but a channeling cold that has been extinguishing flames since before roads were cut here. At the road's highest point, a gap between two rock faces focuses the wind into the worst angle for a carried flame. Both hands on the lamp. Your body as the windbreak. The gap is twenty feet wide.
+
+> *Revised `desc`:* The mountain road climbs in switchbacks through a rocky valley. The wind comes steady from the north, not a storm but a cold that has been putting out flames since before there was a road here. At the top, a gap twenty feet wide between two rock faces funnels it straight at anything carried through. You have both hands on the lamp and only your body for a windbreak.
+
+> *Revised `hint`:* Carry the lamp through the wind-gap in your own shelter (STR · Athletics, DC 14).
+
+
+### `hft_01_act3`
+
+> *Original `desc`:* The harbor ferry is flat-bottomed and the fjord is moving. The boatman offers his stern-box — a small wooden enclosure he uses for deliveries — to protect the lamp from salt spray. He has carried lit lamps before. He may be right about common fire. This is not common fire. The boat rocks as a wave catches the bow. Keep the flame in your hands and shelter it from the spray through the crossing.
+
+> *Revised `desc`:* The harbour ferry is flat-bottomed and the fjord is running. The boatman offers you his stern-box, a small wooden enclosure he uses for deliveries, to keep the salt spray off the lamp. He has carried lit lamps before, he says. Perhaps he has, but this is not common fire. A wave lifts the bow.
+
+> *Revised `hint`:* Keep the flame in your hands and out of the spray (STR · Athletics, DC 14).
+
+
+### `hft_01_act4`
+
+> *Original `desc`:* The coastal track runs to Balder's grove. Frithiof is ahead, not looking back. Two workmen at the grove's edge have been building in the dark since dawn and one of them moves toward the lamp — he needs light, not maliciously, just the ordinary need for a working flame. He holds out his torch stub. The flame is not for torches. The flame is for the altar. Decline without extinguishing the lamp in the encounter.
+
+> *Revised `desc`:* The coast track runs to Balder's grove, and Frithiof is ahead, not looking back. At the edge of the grove two workmen have been building since before dawn, and one of them comes toward your lamp with a torch stub held out. He means no harm; he just needs light to work by. But this flame is for the altar, and it cannot be divided on the way.
+
+> *Revised `hint`:* Turn the workman away without risking the flame (CHA · Persuasion, DC 14).
+
+> *Original `passText`:* He steps back. He looks at the lamp again — at the quality of its light, which is perhaps different from common fire — and nods. He goes back to the shadows. You receive the Workman's Torch-Stub — the unlit stub, given afterward by Frithiof as the last obstacle's token.
+
+> *Revised `passText`:* He steps back and looks at the lamp again, at its light, which may not be quite like common fire, and nods. He goes back to his work. Afterward Frithiof gives you the workman's unlit stub. You receive the Workman's Torch-Stub.
+
+
+### `hft_01_act5`
+
+> *Original `desc`:* Frithiof kneels at the altar foundation, the bronze altar lamp in his hands, waiting. He hears you approach and turns. He sees the clay lamp still lit. His face does something you cannot quite name — not relief exactly, but the expression of a man who has been carrying the possibility of this moment for years and is now inside it. He holds the bronze lamp out. Transfer the flame from the clay carrier to the altar lamp.
+
+> *Revised `desc`:* Frithiof kneels at the altar foundation with the bronze altar lamp in his hands, waiting. He hears you and turns, and sees the clay lamp still lit. His face does something you cannot name. It is not quite relief. It is the look of a man who has carried the hope of this moment for years and is now standing in it. He holds out the bronze lamp.
+
+> *Revised `hint`:* Pass the flame from the clay carrier to the altar lamp (CON, DC 12).
+
+
+### `hft_02_act1`
+
+> *Original `desc`:* Ring has sent for you specifically — not a herald, not a court witness, not Frithiof. He is propped on pillows, entirely lucid, clearly dying. 'I always knew who he was,' he says. 'The first week. There is a way a man holds his hands when he has been trained in a different fighting style than the one he is pretending to use. I chose to say nothing. I want her to know that the welcome was genuine.' Understand that the words are the thing — not the emotion, the specific words, in the order he will specify, no paraphrase.
+
+> *Revised `desc`:* Ring has sent for you himself. He did not send a herald or a court witness, and he did not send for Frithiof. He is propped on pillows, entirely lucid and clearly dying. 'I always knew who he was,' he says. 'From the first week. A man holds his hands a certain way when he was trained in a different way of fighting from the one he is pretending to use. I chose to say nothing. I want her to know that the welcome was genuine.' He is not asking you to carry a feeling. He is going to give you words, in an order, and he will want them back exactly.
+
+> *Revised `hint`:* Understand that the words themselves are the message (WIS · Insight, DC 12).
+
+> *Original `passText`:* The recognition is four specific sentences about a specific choice at a specific moment. The words are the commission, not the sentiment. You nod. He begins.
+
+> *Revised `passText`:* It is four sentences about one choice at one moment, and the words are the commission, not the feeling behind them. You nod, and he begins.
+
+> *Original `failText`:* You understand the emotion but not the mechanism — you hear 'go tell her he loved her' when what he said is precisely different from that and the difference matters.
+
+> *Revised `failText`:* You take in the feeling and miss the point. You hear 'tell her he loved her', and what he said is something else, and the difference matters.
+
+
+### `hft_02_act2`
+
+> *Original `desc`:* Four sentences. He speaks them slowly and has you repeat them back. Once incorrect — the order of the second and third clause — and he corrects you. Again. Correctly. He works the ring off his forefinger — it costs him something, his hands are failing — and presses it into your palm. The ring is warm from his finger. Outside the door: the chamberlain's footstep. Perhaps thirty seconds before he enters. Hold the four sentences in exact order and leave before the chamberlain enters.
+
+> *Revised `desc`:* Four sentences. He speaks them slowly and has you say them back. Once you get the order of the second and third clauses wrong, and he corrects you, and you say them again, correctly. He works the ring off his forefinger, which costs him something, since his hands are failing, and presses it into your palm. It is warm from his finger. Outside the door is the chamberlain's step, perhaps thirty seconds away.
+
+> *Revised `hint`:* Hold the four sentences in order and be gone before the chamberlain comes in (CON, DC 12).
+
+
+### `hft_02_act3`
+
+> *Original `desc`:* The chamberlain has been outside Ring's door for an hour. He looks at you. At your closed hand. 'The king is resting. What business did you have?' He is the man whose function is to manage the flow of information through this court. He would like to know what you are carrying and where it is going so he can decide whether it needs to pass through him first. It does not pass through him. A small personal commission; not court business; entirely ordinary.
+
+> *Revised `desc`:* The chamberlain has been outside Ring's door for an hour. He looks at you, and at your closed hand. 'The king is resting. What business did you have?' Managing what passes through this court is his whole office. He would like to know what you carry and where it is going, so he can decide whether it must go through him first. It must not.
+
+> *Revised `hint`:* Pass it off as a small personal errand (CHA · Deception, DC 13).
+
+> *Original `failText`:* He insists on knowing the nature of the commission. You lose time. He is now watching Ingeborg's corridor specifically.
+
+> *Revised `failText`:* He insists on knowing what the errand is, and you lose time. From now on he is watching Ingeborg's corridor.
+
+
+### `hft_02_act4`
+
+> *Original `desc`:* The passage to Ingeborg's rooms is attended by a household guard — one of Helge's old people, loyal to the court's structural interests. He knows the correct procedure for delivering messages to the queen is through the chamberlain's office. He is not going to let you through on your own authority. Fight through to Ingeborg's door before the corridor fills.
+
+> *Revised `desc`:* The passage to Ingeborg's rooms is kept by a household guard, one of Helge's old people, loyal to the court's way of doing things. He knows messages to the queen go through the chamberlain's office, and he is not letting you past on your own word. The corridor will fill soon.
+
+> *Revised `hint`:* Get past the guard to Ingeborg's door (STR · Athletics, DC 13).
+
+
+### `hft_02_act5`
+
+> *Original `desc`:* She turns when you enter. She reads your face before you speak. She has been sitting at her writing board since early morning, knowing something was happening outside Ring's chamber. You open your hand. The ring is there. She looks at it. She does not take it yet. She is waiting for the four sentences. Below, in the court, the chamberlain is beginning to organize the formal announcement of the king's condition. Say the four sentences in the exact order Ring specified. No context. No softening.
+
+> *Revised `desc`:* She turns as you come in and reads your face before you speak. She has sat at her writing board since early morning, knowing something was happening outside Ring's chamber. You open your hand. The ring is there. She looks at it and does not take it yet. She is waiting for the words. Below, the chamberlain is beginning to arrange the formal announcement of the king's condition.
+
+> *Revised `hint`:* Say Ring's four sentences exactly, with nothing added (CON, DC 11).
+
+
+### `hft_03_act1`
+
+> *Original `desc`:* Helge's watchers are at the harbor gate: a tall man in a grey cloak keeping a tally of who passes and what they carry, and a shorter one near the customs post watching faces. Helge wants to know if anyone passes anything to Frithiof before the ship departs. Ingeborg has given the ring to you — pressed it into the hand closest to her, at a moment when the watchers' attention was on Frithiof. She said nothing. The ring is warm from her wrist. Understand what she has done: the commission is concealment, not escort.
+
+> *Revised `desc`:* Helge's watchers are at the harbour gate. A tall man in a grey cloak keeps a tally of who passes and what they carry, and a shorter one by the customs post watches faces. Helge wants to know whether anyone gives Frithiof anything before his ship sails. While the watchers' eyes were on Frithiof, Ingeborg pressed the arm-ring into the nearest hand, which was yours, and said nothing. It is warm from her wrist.
+
+> *Revised `hint`:* Work out what Ingeborg is asking of you (WIS · Insight, DC 11).
+
+> *Original `passText`:* She gave it through an intermediary because direct transfer was watched. The ring must arrive at Frithiof's ship as if it never passed through the harbor gate at all. You close your fingers around the ring.
+
+> *Revised `passText`:* She gave it to you because handing it to him was watched. It has to reach Frithiof's ship as if it had never passed the harbour gate at all. You close your fingers round it.
+
+> *Original `failText`:* You understand the emotion but not the mechanism. She did not give it to you for safekeeping; she gave it to you to carry unseen past the men who are watching for it.
+
+> *Revised `failText`:* You take it for safekeeping, and only later see what she meant: not to keep it, but to carry it unseen past the men watching for it.
+
+
+### `hft_03_act2`
+
+> *Original `desc`:* The tall watcher checks everyone passing through the harbor gate. He has a description of the arm-ring — heavy silver, interlaced knotwork — and is noting objects that match. The ring is inside your coat. Pass through the harbor gate as someone carrying personal goods, not as someone carrying a commission from Ingeborg.
+
+> *Revised `desc`:* The tall watcher checks everyone through the harbour gate. He has a description of the arm-ring, heavy silver with interlaced knotwork, and he notes anything that might match. The ring is inside your coat.
+
+> *Revised `hint`:* Pass the gate as someone carrying nothing of note (CHA · Deception, DC 13).
+
+
+### `hft_03_act3`
+
+> *Original `desc`:* The shorter watcher has the dock in sight. He has noted that you passed through the gate and are heading for the ship, and he is watching with the specific attention of a man told to watch for anything that was not cargo. Frithiof is supervising the loading. He cannot be approached directly without the watcher seeing a transfer. Reach Frithiof through the activity of the loading process, not as a separate encounter.
+
+> *Revised `desc`:* The shorter watcher has the dock in sight. He saw you come through the gate toward the ship, and he is watching the way a man does when he has been told to look for anything that is not cargo. Frithiof is overseeing the loading. You cannot walk up to him without the watcher seeing something change hands.
+
+> *Revised `hint`:* Pass the ring to Frithiof inside the work of the loading (CHA · Deception, DC 12).
+
+
+### `hft_03_act4`
+
+> *Original `desc`:* The ring is in Frithiof's possession. The shorter watcher has moved down the dock — he did not see the transfer directly but he suspects it and is noting your position. Frithiof's hand is closed around the arm-ring. The ship must be moving before the question can be answered. Create the distance between the watcher and Frithiof's departure moment.
+
+> *Revised `desc`:* The ring is in Frithiof's hand. The shorter watcher has started down the dock. He did not see the hand-off, but he suspects it, and he is marking where you stand. The ship has to be moving before he can ask his question.
+
+> *Revised `hint`:* Keep the watcher from the ship until it clears the dock (STR · Athletics, DC 12).
+
+
+### `hft_03_act5`
+
+> *Original `desc`:* The arm-ring went with Frithiof on the Orkney voyage and eventually came to rest on Ingeborg's arm in Ring's hall, placed there by Ring himself. The account of how it reached the ship — through the watchers' eyes — was recorded by one of Helge's watchers who thought the tally would be used against Frithiof. It was not. Sweelinck receives the watcher's tally: the harbor record with you noted as 'unknown carrier, suspected transfer.' The watcher wrote it to name a crime. It names a kindness instead.
+
+> *Revised `desc`:* In the Weimar archive, Archivus Sweelinck receives a watcher's tally from the Sognefjord harbour, with you noted on it as 'unknown carrier, suspected transfer.' The arm-ring went with Frithiof to Orkney and came to rest at last on Ingeborg's arm in Ring's hall, put there by Ring himself. One of Helge's watchers wrote this tally expecting it to be used against Frithiof. It never was. He wrote it to name a crime, and it names a kindness instead.
+
+> *Revised `hint`:* Tell Sweelinck what the tally actually records (WIS · Insight, DC 11).
+
+
+### `hft_04_act1`
+
+> *Original `desc`:* Angantyr's hall on the Orkney main island. He received Frithiof with the formal courtesy due a genuine warrior. The tribute question is complicated — he has the goods but did not pay because payment would endorse a contested political claim he had not made. Give Angantyr a reason to seal the partial payment that does not require him to endorse the political claim he has been avoiding for twenty years. Frame it as a personal transaction between warriors, not a political submission.
+
+> *Revised `desc`:* In his hall on the main island of Orkney, Angantyr has received Frithiof with the courtesy owed to a real warrior. The tribute is another matter. He has the goods, but he never paid, because paying would endorse a claim to his lands that he has refused for twenty years.
+
+> *Revised `hint`:* Offer Angantyr a way to pay as one warrior to another, not as a subject (CHA · Persuasion, DC 13).
+
+> *Original `failText`:* He shakes his head at the framing. You find a different approach — a personal acknowledgment of debt, not a formal submission to a disputed crown.
+
+> *Revised `failText`:* He shakes his head at that. You try another way, a personal acknowledgment of a debt rather than submission to a crown he disputes, and he listens.
+
+
+### `hft_04_act2`
+
+> *Original `desc`:* The tribute goods are being counted. The shortfall is significant. Angantyr says: 'The seal can cover what is here. But the receipt will name the shortfall.' A receipt naming the shortfall is technically a record of partial failure. The alternative: a receipt naming only what was paid, not what was owed. Understand what Angantyr is offering and what the decision means.
+
+> *Revised `desc`:* The tribute goods are counted, and the shortfall is large. 'The seal can cover what is here,' Angantyr says, 'but the receipt will name the shortfall.' A receipt that names it is a record of partial failure. He also offers the other way: a receipt that names only what was paid, and not what was owed.
+
+> *Revised `hint`:* Weigh what each kind of receipt would do for Frithiof (WIS · Insight, DC 12).
+
+> *Original `passText`:* The distinction is clear: the political value of a receipt naming only delivery versus the accuracy cost of erasing the shortfall. The delivered sum is what the Sognefjord court needs. The original obligation is secondary.
+
+> *Revised `passText`:* You see it clearly. What the court at Sognefjord needs is proof of what arrived, and what was owed matters less. You tell Angantyr to name the delivery.
+
+> *Original `failText`:* The distinction blurs. Angantyr makes the decision himself: delivery only, shortfall unstated. The receipt will name what arrived.
+
+> *Revised `failText`:* You cannot decide, so Angantyr decides for you: the delivery only, the shortfall left unsaid. The receipt will name what arrived.
+
+
+### `hft_04_act3`
+
+> *Original `desc`:* The receipt is being prepared. One of Angantyr's household members objects: sealing the receipt gives the Helge faction legal standing in a territorial dispute — the partial payment will be cited. He wants the transaction recharacterized as a gift, not tribute. Maintain the tribute characterization. A gift has no political weight; a tribute receipt carries the acknowledgment that mattered.
+
+> *Revised `desc`:* As the receipt is prepared, one of Angantyr's household objects. Sealing it as tribute gives Helge's side standing in a quarrel over land, because the payment will be cited. He wants it written as a gift. But a gift carries no weight, and the acknowledgment in a tribute receipt is the whole point of the voyage.
+
+> *Revised `hint`:* Keep the receipt written as tribute (CHA · Persuasion, DC 12).
+
+> *Original `passText`:* The household member is overruled. The receipt is sealed as tribute. Angantyr's notch-mark and the thrall's impression confirm: the transaction occurred in the correct political register. You receive Angantyr's Sealed Receipt — birchwood, notch-mark at top, impression at bottom.
+
+> *Revised `passText`:* The objection is overruled and the receipt is sealed as tribute, with Angantyr's notch-mark at the top and the thrall's impression at the bottom. You receive Angantyr's Sealed Receipt.
+
+
+### `hft_04_act4`
+
+> *Original `desc`:* The receipt is sealed. The household member who objected has gone to the harbor ahead of you and told the harbor watch that the departure carries documents needing review before leaving. The harbor watch has authority to hold the ship. Reach the ship before the hold can be formally implemented.
+
+> *Revised `desc`:* The receipt is sealed, but the man who objected has gone ahead to the harbour and told the watch that your ship carries documents that must be reviewed before it sails. The watch has the right to hold the ship.
+
+> *Revised `hint`:* Get aboard before the hold can be served (STR · Athletics, DC 13).
+
+
+### `hft_04_act5`
+
+> *Original `desc`:* The receipt was used at the Sognefjord court to establish the validity of Frithiof's mission. It worked. Sweelinck receives it: the partial payment acknowledged as complete by the right authority. A category the archive had not yet received.
+
+> *Revised `desc`:* In the Weimar archive, Archivus Sweelinck receives Angantyr's receipt. It was used at the Sognefjord court to prove that Frithiof's voyage had succeeded, and it did. It is a partial payment, acknowledged as complete by the one man with the authority to say so.
+
+> *Revised `hint`:* Tell Sweelinck why the seal mattered more than the sum (WIS · Insight, DC 11).
+
+> *Original `failText`:* The receipt is accepted. Sweelinck notes the unusual category and files it. The category was empty before this.
+
+> *Revised `failText`:* He accepts the receipt, notes the unusual category, and files it. The category was empty until now.
+
+
+### `hft_05_act1`
+
+> *Original `desc`:* Frithiof knows the chamberlain is asking questions about 'Thief Eriksson.' He cannot respond directly without revealing who he is. He needs a document that will hold the inquiry long enough to become irrelevant. He gives you two instructions: the origin story (a fictional coastal chieftain, three years of service, nothing easily disproved) and the recipient (the chamberlain, before the archive inquiry returns nothing). Persuade the court scribe to produce the sealed letter, framed as a personal commission for a guest needing credentials for a border guard inquiry.
+
+> *Revised `desc`:* At Ring's court the chamberlain is asking questions about a guest who calls himself Thief Eriksson. Frithiof cannot answer without giving himself away. He needs a document that will hold the inquiry off until it no longer matters, and he gives you two things: a story, a coastal chieftain he served for three years, nothing easily disproved, and a deadline, the chamberlain's desk before his archive inquiry comes back empty. The court scribe can write and seal the letter, if he can be brought to do it.
+
+> *Revised `hint`:* Persuade the scribe to write and seal the letter (CHA · Persuasion, DC 12).
+
+> *Original `passText`:* The scribe produces the sealed letter. The coastal chieftain's name is correct in form. The origin story is internally consistent. The seal is unfamiliar — which is the weakness, but also unavoidable.
+
+> *Revised `passText`:* The scribe writes and seals it. The chieftain's name is right in form and the story holds together. The seal is unfamiliar, which is its weakness, and that could not be helped.
+
+> *Original `failText`:* The scribe hesitates at the commission's unusual character. You find a different framing — a traveler's attestation for a minor border crossing, not an unusual commission at all.
+
+> *Revised `failText`:* The scribe balks at so odd a commission. You call it something smaller, a traveller's attestation for a border crossing, and he writes it.
+
+
+### `hft_05_act2`
+
+> *Original `desc`:* The sealed letter is in your hand. The chamberlain is at the end of the corridor, about to enter his office where the archive inquiry waits on his desk. If he enters before you reach him, the inquiry goes forward. Reach the chamberlain before he enters his office and opens the inquiry.
+
+> *Revised `desc`:* The sealed letter is in your hand. The chamberlain is at the end of the corridor, about to go into his office, where the archive inquiry waits on his desk. If he opens it first, the inquiry goes ahead.
+
+> *Revised `hint`:* Reach the chamberlain before he opens his door (STR · Athletics, DC 12).
+
+
+### `hft_05_act3`
+
+> *Original `desc`:* The chamberlain receives the letter. He is a careful man. He looks at the seal. 'This is a coastal chieftain's mark I don't recognize.' An unfamiliar seal is a verification gap. Satisfy his concern without adding details that can be disproved. The seal is correct in form; the chieftain's name is one he would not know from the northern coastal districts.
+
+> *Revised `desc`:* The chamberlain takes the letter. He is a careful man, and he looks at the seal. 'This is a coastal chieftain's mark I don't know.' An unfamiliar seal is a gap in the proof. But it is right in form, and the chieftain's name is one he would not know from the northern coast.
+
+> *Revised `hint`:* Close the gap without adding anything he could check (CHA · Deception, DC 13).
+
+> *Original `failText`:* He presses for the chieftain's name's provenance. You give him the northern coastal district explanation and he accepts it with visible reluctance.
+
+> *Revised `failText`:* He presses on where the chieftain's name comes from. You give him the northern coast, and he accepts it, visibly reluctant.
+
+
+### `hft_05_act4`
+
+> *Original `desc`:* The chamberlain accepted the letter but also forwarded the archive inquiry in case the letter proved insufficient. The inquiry has reached the archive assistant's desk. A search for 'Thief Eriksson, coastal Norwegian' will return nothing. Reach the archive assistant before the search is completed and redirect the inquiry to the incomplete northern coastal district category, which is filed separately and notoriously incomplete.
+
+> *Revised `desc`:* The chamberlain accepted the letter, but he sent the archive inquiry on as well, in case the letter fell short. It has reached the archive assistant's desk. A search for 'Thief Eriksson, coastal Norwegian' will find nothing, and nothing found would be a result. The northern coastal records are filed apart and known to be incomplete, and there an empty search proves nothing.
+
+> *Revised `hint`:* Persuade the assistant to search the northern coastal records instead (CHA · Persuasion, DC 11).
+
+> *Original `passText`:* The assistant redirects the inquiry to the northern coastal category. Incomplete records. Expected absence. No result is a result in this category.
+
+> *Revised `passText`:* The assistant sends the inquiry to the northern coastal records. They are incomplete, so an absence there is expected, and in that drawer no result is not a finding.
+
+
+### `hft_05_act5`
+
+> *Original `desc`:* Ring's court dissolved, Ring died, Frithiof's identity became known. The false origin document was found in the chamberlain's files and sent to the Weimar archive as a curiosity. The chamberlain attached his own note: 'Thief Eriksson — alias determined to be Frithiof Thorstenson of Sognefjord. Origin document forged. Inquiry successfully delayed.' Sweelinck reads both documents together.
+
+> *Revised `desc`:* In the Weimar archive, Archivus Sweelinck reads two documents side by side. Ring's court is gone, Ring is dead, and Frithiof's name is known. The forged letter was found in the chamberlain's files and sent to Weimar as a curiosity, with the chamberlain's own note pinned to it: 'Thief Eriksson — alias determined to be Frithiof Thorstenson of Sognefjord. Origin document forged. Inquiry successfully delayed.'
+
+> *Revised `hint`:* Tell Sweelinck how the two documents belong together (WIS · Insight, DC 11).
+
+
+### `hft_06_act1`
+
+> *Original `desc`:* Ring's estate is being dissolved. Everything is being counted. The arm-ring on Ingeborg's wrist has been noted by the estate clerk as 'silver arm-ring, quality work, inventory item pending status determination.' It is not an inventory item — it was a personal gift that traveled a specific documented journey. Ingeborg hands you a note in her own hand: the chain of custody. Understand what documentation the clerk needs to transfer the ring as personal property rather than estate asset.
+
+> *Revised `desc`:* Ring's estate is being broken up, and everything is being counted. The estate clerk has listed the arm-ring on Ingeborg's wrist as 'silver arm-ring, quality work, inventory item pending status determination.' It is not estate property. It was a personal gift, and its journey is on record. Ingeborg gives you a note in her own hand setting out who held it, and when.
+
+> *Revised `hint`:* Work out what the clerk needs to release the ring as hers (WIS · Insight, DC 11).
+
+> *Original `passText`:* The clerk needs a formal chain of custody statement covering the transfer moments: Ingeborg to Frithiof at the harbor, Frithiof to Ring as tribute, Ring to Ingeborg at table in the formal gesture of gift. The re-gifting moment is the operative act.
+
+> *Revised `passText`:* He needs the chain of custody: Ingeborg to Frithiof at the harbour, Frithiof to Ring as tribute, and Ring to Ingeborg at table, placed on her arm as a gift. The last hand-over is the one that counts.
+
+> *Original `failText`:* The clerk's requirements are not immediately clear from his category system. You find the form he uses for disputed personal property and work from there.
+
+> *Revised `failText`:* His categories do not make it clear what he wants. You find the form he uses for disputed personal property and work from that.
+
+
+### `hft_06_act2`
+
+> *Original `desc`:* One of Ring's distant nephews has filed a claim on the ring as a high-value estate asset. His argument: the ring was offered to Ring as tribute — tribute offered to a king becomes crown property, not personal gift. Counter: Ring placed the ring on Ingeborg's arm himself, which is the formal gesture of gift, not retention. Establish the re-gifting gesture as the operative act that removed the ring from the tribute-retention category.
+
+> *Revised `desc`:* One of Ring's distant nephews has claimed the ring as a valuable estate asset. It came to Ring as tribute, he argues, and tribute paid to a king becomes crown property, not a personal gift. But Ring put the ring on Ingeborg's arm with his own hands, which is the formal gesture of a gift, not of keeping.
+
+> *Revised `hint`:* Show that Ring's gesture made the ring a gift (CHA · Persuasion, DC 13).
+
+> *Original `passText`:* The crown-property doctrine applies to tribute retained, not tribute re-gifted. Ring's gesture at table terminates the tributary character. The clerk accepts the distinction.
+
+> *Revised `passText`:* Crown property is tribute the king keeps, not tribute he gives away. Ring's gesture at table ended the ring's life as tribute, and the clerk accepts it.
+
+
+### `hft_06_act3`
+
+> *Original `desc`:* The clerk requires a witness statement that Ring placed the ring on Ingeborg's arm at a specific meal, in front of witnesses. Two of Ring's household members who were present are in the guest quarter on the far side of the hall. The nephew's representative is also heading toward the guest quarter. Reach the witnesses before he can instruct them not to provide the statement.
+
+> *Revised `desc`:* The clerk wants a statement from witnesses that Ring put the ring on Ingeborg's arm at a particular meal, before the household. Two of Ring's people who were there are in the guest quarter across the hall, and the nephew's representative is heading the same way.
+
+> *Revised `hint`:* Reach the witnesses before the representative does (STR · Athletics, DC 12).
+
+
+### `hft_06_act4`
+
+> *Original `desc`:* The witnesses have provided the statement. The clerk is preparing the transfer document. The nephew's representative files a final procedural objection: the chain of custody includes Frithiof's tribute offer, a crown transaction, therefore subject to crown-property rules regardless of subsequent re-gifting. He argues the transfer must go through the chamberlain's review. Distinguish tribute transaction from subsequent re-gift: crown-property attaches at retention, not at offer.
+
+> *Revised `desc`:* The witnesses have given their statement, and the clerk is drawing up the transfer. The nephew's representative makes one last objection. The ring's chain includes Frithiof's tribute to Ring, a crown matter, so crown rules apply whatever happened afterward, and the transfer must go through the chamberlain. But the crown's claim begins when tribute is kept, not when it is offered.
+
+> *Revised `hint`:* Separate the tribute from the gift that followed (CHA · Persuasion, DC 12).
+
+
+### `hft_06_act5`
+
+> *Original `desc`:* The estate transfer receipt was filed with the dissolution proceedings. A copy was sent to the Weimar archive by a Sognefjord legal scholar using the case to illustrate the distinction between tributary retention and subsequent gift. Sweelinck reads the chain of custody aloud: Ingeborg gave it, Frithiof carried it, he offered it to Ring as tribute, Ring put it on her arm himself.
+
+> *Revised `desc`:* In the Weimar archive, Archivus Sweelinck reads a copy of the estate transfer, sent by a Sognefjord lawyer who uses the case to teach the difference between tribute kept and tribute given away. He reads the chain aloud: Ingeborg gave it, Frithiof carried it, Frithiof offered it to Ring as tribute, and Ring put it on her arm himself.
+
+> *Revised `hint`:* Tell Sweelinck what the chain of custody shows (WIS · Insight, DC 11).
 
 
 ---
