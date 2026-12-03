@@ -41,6 +41,10 @@
 ---
 ## §BACKLOG — Open Items (Phase 3)
 
+### §TEXT-09 — ten Ramayana acts set in Cairo activate at `CAI`, which is the Pharaoh's Vault dungeon, not Cairo (NEW 2026-12-03 during §TEXT-01, 🟡 move them to `KHR` through the API)
+
+- [ ] **§TEXT-09 — `NODE_MAP.CAI` is "Pharaoh's Vault" ("Cut stone below the desert surface…"); Cairo is `KHR`, "Cairo — Booksellers' Quarter".** All ten quests at `CAI` are ADA acts whose text is set in Cairo's madrasas, gates and chancery: `ada13_act2`–`4`, `ada23_act1`–`2`, `ada34_act1`–`2`, `ada37_act2`–`4`. A player inside the vault reads a scene in a Cairo study. **Plan:** grep each id and pass flag (as §TEXT-07 did) to prove nothing else reads them, `./bin/api put quest <id> activateNode=KHR` for the ten, read back from disk, `check:walk`. Found while building a reader's edition of ADA-02…37, which labels nodes by name.
+
 ### §TEXT-08 — 18 Ramayana acts name the node's resident NPC, not Sweelinck, so that NPC speaks her own quest line during them (NEW 2026-12-03 during §TEXT-01, 🟡 set `npc` to `archivus_sweelinck`, or remove it, through the API)
 
 - [ ] **§TEXT-08 — every ADA act's frame is Sweelinck's (D30), but 18 carry the resident NPC of their node:** `armida_dam` on `ada06_act2`–`4`, `ada18_act1`–`2`, `ada31_act2`–`4` (DAM); `konstantinos_philanthropenos` on `ada08_act2`–`4`, `ada16_act1`, `ada30_act1`, `ada39_act1` (CON); `hamid_al_sarakhsi` on `ada07_act1`–`4` (NIS/MRV). `_getNPCDialogue` returns `d.questActive` while `_hasActiveQuestFor(npcKey)` holds, so at Damascus Armida says "Signing opens the claim. It does not surrender the properties" in the middle of a Rama-story act. No ADA text names these NPCs. **Plan:** grep each NPC's own arcs to confirm nothing reads these acts through her/him, then `./bin/api put quest <id> npc=archivus_sweelinck` (or unset) for the 18, read back from disk, `check:walk`. Decide first whether Sweelinck as `npc` at a node he does not stand on shows anything odd; if it does, unset instead.

@@ -996,6 +996,10 @@ river gate. `ada34_act3`/`act4` are written for Jerusalem's lower court, where �
 `questActive` pool for an NPC with an active quest, so Armida would speak her own declaration line
 during a Ramayana act. No text in these arcs names her; filed as a row, not fixed inline.
 
+**Found on the path: §TEXT-09.** `CAI` is the Pharaoh's Vault dungeon; Cairo is `KHR`. The ten ADA acts
+at `CAI` (`ada13_act2`–`4`, `ada23_act1`–`2`, `ada34_act1`–`2`, `ada37_act2`–`4`) are all written for Cairo.
+Same shape as §TEXT-07 (D31: move the node, not the story); filed as a row.
+
 ```
 $ ./bin/api textpack apply build/textpack/ada31-37.edit.txt         ✓ written 140 · autoSaved
 $ npm run check:walk --prefix src -- --jobs 1                       ✓ 46/46 (badge bumped 39,859 → 39,894 first)
