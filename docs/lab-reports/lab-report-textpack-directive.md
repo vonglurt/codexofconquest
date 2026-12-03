@@ -220,8 +220,8 @@ draft that added deltas by hand was wrong on four rows.
 
 | Measure | Start of day | Now |
 |---|---:|---:|
-| Arcs through the pass | 0 | 146 (+10 ADA titles) |
-| Fields written by textpack | 0 | 2,523 (sum of the apply receipts) |
+| Arcs through the pass | 0 | 152 (+10 ADA titles) |
+| Fields written by textpack | 0 | 2,563 (sum of the apply receipts) |
 | Quests | 2,853 | 2,723 (130 twins retired: §TEXT-03 65, §TEXT-05 65) |
 | Arcs (textpack rule) | 2,703 (old rule) | 644 |
 | Quests with DC in `desc` | 267 | **0** (162 by rewrite, 105 retired with the twins) |
@@ -1232,6 +1232,31 @@ $ npm run check:walk --prefix src -- --jobs 1                       ✓ 46/46 (b
 ```
 
 The fields in full are in Appendix W.
+
+### IV-AE. Thirtieth pass — the Song of Roland, `ost_01` to `ost_06` (2026-12-03)
+
+Next by census: `ost` (the Song of Roland, Oxford text, public domain), 55 quests, none with a
+`hint`. 30 quests, **40 fields**: 30 hints, 8 `desc`, 2 `failText`; no `passText` changed.
+
+The lightest pass yet. These arcs were written in full sentences with the player in the scene,
+each scene at the node it triggers (the courier's route even runs through Birka in the text).
+Six `desc`s opened on a fragment ("Two men at the road-post…", "Road search outside the Alpine
+pass.") or closed on the designer's instruction ("Keep it that way through the gate.", "Read the
+hesitation before he gets closer."); `ost_04_act2`'s `failText` promised "a second official south
+of the Alpine pass" whom no quest runs; `ost_01_act5`'s said "The mission is done… not something
+you were hired to consider". `ost_04_act4` stands on the road out of Venice, its node.
+
+**§TEXT-11 (c), second book.** `ost`: 31 `alvise_grimani` + 2 `brother_konstantinos_ist` + 2
+`fra_bernardo_rom` → `archivus_sweelinck` (all 55 `ost` quests end at his desk; `ost_08`–`11` already
+named him). Grimani left: 257.
+
+```
+$ ./bin/api textpack apply build/textpack/ost-a.edit.txt            ✓ written 40 · autoSaved
+$ ./bin/api put quest <id> npc=archivus_sweelinck                   ×35
+$ npm run check:walk --prefix src -- --jobs 1                       ✓ 46/46 (badge 40,179 → 40,209 first)
+```
+
+The fields in full are in Appendix X.
 
 ## V. Considerations
 
@@ -9778,6 +9803,199 @@ Every changed field, original then revised. A `hint` had no original.
 ### `rkv_11_act5`
 
 > *Revised `hint`:* Give Sweelinck Sigurd's last words (CHA · Persuasion, DC 12).
+
+## Appendix X — thirtieth pass, the Song of Roland `ost_01` to `ost_06`
+
+Every changed field, original then revised. A `hint` had no original.
+
+### `ost_01_act1`
+
+> *Revised `hint`:* Understand why Charlemagne gives you the horn (WIS · Insight, DC 12).
+
+
+### `ost_01_act2`
+
+> *Original `desc`:* Three men on the high road. They are Ganelon's kinsmen — two of the thirty who took the oath at the trial, who survived the executions by being absent at the wrong moment. A horn in the royal chapel at Aix is a permanent accusation in ivory. They would prefer it lost on the Pyrenean road.
+
+> *Revised `desc`:* On the high road three men are waiting: Ganelon's kinsmen, two of the thirty who swore for him at the trial and lived through the executions by being elsewhere. A horn on the altar at Aix would be a permanent accusation in ivory. They would rather it were lost in the Pyrenees.
+
+> *Revised `hint`:* Fight off Ganelon's kinsmen (STR · Athletics, DC 12).
+
+
+### `ost_01_act3`
+
+> *Revised `hint`:* Persuade Lord Bertrand to let the horn go to Aix (CHA · Persuasion, DC 14).
+
+
+### `ost_01_act4`
+
+> *Revised `hint`:* Tell the cleric the whole truth about the crack (CHA · Persuasion, DC 14).
+
+
+### `ost_01_act5`
+
+> *Revised `hint`:* See what the crack and the ivory say together (WIS · Insight, DC 12).
+
+> *Original `failText`:* The horn is on the altar. The mission is done. What it means in twenty years when pilgrims touch it is not something you were hired to consider.
+
+> *Revised `failText`:* The horn is on the altar, and you go. What pilgrims will make of it in twenty years is not your errand.
+
+
+### `ost_02_act1`
+
+> *Revised `hint`:* Understand what the deadline is (WIS · Insight, DC 12).
+
+
+### `ost_02_act2`
+
+> *Original `desc`:* Two men at the road-post below the first descent. Ganelon's kin watching for documents from the pass — some names on a complete blessing list extend the conspiracy's documentation beyond the trial record. They are not looking for a blessing list specifically. They are looking for documents from the pass. A narrow sheep-track to the left bypasses the post but adds an hour.
+
+> *Revised `desc`:* Below the first descent two of Ganelon's kin are watching the road-post for documents coming down from the pass. A full list of the dead would name men whose part in the plot the trial never recorded. They are not looking for a list of names, only for anything from the pass. A narrow sheep-track to the left goes round the post, at the cost of an hour.
+
+> *Revised `hint`:* Take the sheep-track past the road-post unseen (DEX · Stealth, DC 12).
+
+
+### `ost_02_act3`
+
+> *Original `desc`:* A crown official on a fast horse, with the official count in his courier-wallet, instructed to collect unofficial rolls before distribution. He recognizes the type: someone traveling from the direction of the pass with a document-wallet. He rides alongside. His argument: the king's count supersedes any battlefield document. He is courteous. He believes in what he is doing. He has no right to your document.
+
+> *Revised `desc`:* A crown official on a fast horse comes up beside you. He carries the official count in his wallet, with orders to gather up any unofficial rolls before it is read out. He knows the look of someone coming from the pass with a document case. The king's count supersedes any battlefield list, he says. He is courteous, he believes in his errand, and he has no right to your document.
+
+> *Revised `hint`:* Keep the roll from the crown's official (CHA · Persuasion, DC 13).
+
+
+### `ost_02_act4`
+
+> *Original `desc`:* A hired man watching the northern road since morning. Private commission from the same general direction as Ganelon's kin. He has watched the crown official ride through and he is watching you now. He moves when you enter the square.
+
+> *Revised `desc`:* A hired man has been watching the northern road since morning, on a private commission from the same quarter as Ganelon's kin. He watched the crown official ride through, and now he is watching you. As you come into the market square, he moves.
+
+> *Revised `hint`:* Keep the wallet from the hired man (STR · Athletics, DC 12).
+
+
+### `ost_02_act5`
+
+> *Revised `hint`:* Read the first names into the silence (CON, DC 11).
+
+
+### `ost_03_act1`
+
+> *Revised `hint`:* Understand the declaration's two uses (WIS · Insight, DC 12).
+
+
+### `ost_03_act2`
+
+> *Revised `hint`:* Persuade the knight that burning it would serve Ganelon (CHA · Persuasion, DC 13).
+
+
+### `ost_03_act3`
+
+> *Revised `hint`:* Get the wallet past the legal agent (STR · Athletics, DC 12).
+
+
+### `ost_03_act4`
+
+> *Original `desc`:* A watcher at the road gate east of Birka. He has been told to watch for court documents heading east. The document-wallet looks like a merchant's letter packet. Keep it that way through the gate.
+
+> *Revised `desc`:* At the road gate east of Birka a watcher has been told to look for court documents heading east. Your document case looks like a merchant's letter packet.
+
+> *Revised `hint`:* Pass the gate as a merchant with his letters (DEX · Stealth, DC 11).
+
+
+### `ost_03_act5`
+
+> *Revised `hint`:* Tell Sweelinck what kind of document the declaration is (WIS · Insight, DC 10).
+
+
+### `ost_04_act1`
+
+> *Revised `hint`:* Understand why the ring belongs in the archive (WIS · Insight, DC 11).
+
+
+### `ost_04_act2`
+
+> *Revised `hint`:* Persuade the estate official that probate has no place for the ring (CHA · Persuasion, DC 12).
+
+> *Original `failText`:* He is not satisfied by the distinction. He notes your route and continues north. You will see a second official south of the Alpine pass.
+
+> *Revised `failText`:* The distinction does not satisfy him. He notes your route and rides on north to report it.
+
+
+### `ost_04_act3`
+
+> *Revised `hint`:* Decline the merchant's wife with the seriousness she deserves (CHA · Persuasion, DC 11).
+
+
+### `ost_04_act4`
+
+> *Original `desc`:* Road search outside the Alpine pass. The officer is checking for gold. The ring is in the document-wallet, wrapped in the estate classification papers. Keep it there while the search moves through the pack.
+
+> *Revised `desc`:* On the road out of Venice toward the Alpine pass, an officer is searching packs for gold. The ring is in your document case, wrapped in the estate's classification papers.
+
+> *Revised `hint`:* Keep the ring hidden in the papers through the search (DEX · Sleight of Hand, DC 12).
+
+
+### `ost_04_act5`
+
+> *Revised `hint`:* Tell Sweelinck what the ring is (WIS · Insight, DC 10).
+
+
+### `ost_05_act1`
+
+> *Revised `hint`:* Understand what the record is for in the appeal (WIS · Insight, DC 12).
+
+
+### `ost_05_act2`
+
+> *Revised `hint`:* Persuade the heirs' knight that a divine verdict is not reopened (CHA · Persuasion, DC 13).
+
+
+### `ost_05_act3`
+
+> *Revised `hint`:* Persuade the scholar to read it at the archive (CHA · Persuasion, DC 12).
+
+
+### `ost_05_act4`
+
+> *Revised `hint`:* Hold to the archive's exemption (CON, DC 11).
+
+
+### `ost_05_act5`
+
+> *Revised `hint`:* Tell Sweelinck what the archive is holding (WIS · Insight, DC 10).
+
+
+### `ost_06_act1`
+
+> *Revised `hint`:* Decide what Roland's note is (WIS · Insight, DC 12).
+
+
+### `ost_06_act2`
+
+> *Revised `hint`:* Persuade the pilgrim the list cannot find the sword (CHA · Persuasion, DC 12).
+
+
+### `ost_06_act3`
+
+> *Original `desc`:* A church official at Rome wants to open a formal authentication inquiry for all four relics named in the inventory. The inquiry would require the relics present. The sword is not present. The inventory names what was claimed at the moment of the sword's hiding. The archive holds claims, not authentication. Authentication requires the relics. The relics require finding the sword. Those are two different proceedings.
+
+> *Revised `desc`:* In Rome a church official wants to open a formal inquiry into the four relics the inventory names. An inquiry needs the relics in front of it, and the relics are in a sword no one has found. The inventory records only what Roland said was in the hilt when he hid it. The archive keeps claims, not authentications.
+
+> *Revised `hint`:* Separate the inventory from the inquiry (WIS · Insight, DC 13).
+
+
+### `ost_06_act4`
+
+> *Original `desc`:* A man on the northern road carrying what he says is a church authentication letter, wanting to attach it to the inventory before it reaches Weimar. He knows the inventory's contents in detail. He has not seen it. Read the hesitation before he gets closer.
+
+> *Revised `desc`:* On the road north from Rome, a man carrying what he calls a church authentication letter wants to attach it to the inventory before it reaches Weimar. He knows the inventory's contents in detail, but he has never seen it.
+
+> *Revised `hint`:* Catch the slip in what he knows (WIS · Insight, DC 12).
+
+
+### `ost_06_act5`
+
+> *Revised `hint`:* Tell Sweelinck what the inventory is, and is not (WIS · Insight, DC 10).
 
 
 ---
