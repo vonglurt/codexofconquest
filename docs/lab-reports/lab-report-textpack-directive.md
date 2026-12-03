@@ -220,8 +220,8 @@ draft that added deltas by hand was wrong on four rows.
 
 | Measure | Start of day | Now |
 |---|---:|---:|
-| Arcs through the pass | 0 | 73 (+10 ADA titles) |
-| Fields written by textpack | 0 | 1,335 (sum of the apply receipts) |
+| Arcs through the pass | 0 | 80 (+10 ADA titles) |
+| Fields written by textpack | 0 | 1,476 (sum of the apply receipts) |
 | Quests | 2,853 | 2,723 (130 twins retired: §TEXT-03 65, §TEXT-05 65) |
 | Arcs (textpack rule) | 2,703 (old rule) | 644 |
 | Quests with DC in `desc` | 267 | **0** (162 by rewrite, 105 retired with the twins) |
@@ -865,6 +865,41 @@ $ npm run check:walk --prefix src -- --jobs 1                       ✗ 45/46: c
 ```
 
 The texts in full are in Appendix L.
+
+### IV-T. Nineteenth pass — ADA-10 to 16 (2026-12-02)
+
+`ada10`–`ada16`, 35 quests, **141 fields**: the four text fields on every quest and one title.
+Same method and frame as §IV-S (D30). All seven arcs have subtitles that name a text or a
+reader, so all seven are written about the Rama story; `ada12` and `ada15` add a 1367 case the
+text bites on (a prince at Saray holding a throne for an exiled brother; a will contested in
+Sivas).
+
+| Arc | Episode | Token | Plant → payoff |
+|---|---|---|---|
+| `ada10` | the middle son sold for a sacrifice | Argyropoulos's brief for a hearing in Erzincan | "nobody kept Sarkis" → *Persons Not Asked* |
+| `ada11` | the king who did penance to be called a sage | a copy with a license of transmission on its last leaf | the dealer's name in fresher ink, scraped off → "the most honest line in the chain" |
+| `ada12` | the coats of bark | a Kipchak translation of one scene, for a prince at Saray | "it costs you" → *Renunciations, Public* |
+| `ada13` | the charioteer's false track | a chapter found in a book on horse medicine | "lied to nobody who had the right to ask" → *Divided Obligations* |
+| `ada14` | the vow to the river at the crossing | a palm-leaf folio that came with Malabar pepper | the copyist's line on the back, *If I arrive* → *Vows, Fulfilled*, and a pinch of pepper |
+| `ada15` | the boy at the river and the blind parents' curse | Bahram's commentary on the curse across three languages | "the one line no translator changed" → filed under Curses and Prophecies both |
+| `ada16` | the sage's wish-cow that fed and then fought the army | a logistics chapter with a ration table | "an army is stopped by whoever feeds it" → the cow filed with the cavalry, on a fail |
+
+**A cut title (D6).** `ada15_act5`'s subtitle stopped at 30 characters, *"The Curse That Was Also
+a Prop"*. The arc's last beat makes the ending certain, and it is restored as *"…a Prophecy"*.
+A census of every ADA title part at exactly 30 characters found two more, both whole words
+that happen to be 30 long (*"The Cross-Tradition Specialist"*, *"The Token That Creates the
+War"*).
+
+**One seed fact softened.** `ada11_act3`'s seed names the Mir-i Arab madrasa in Bukhara, which
+was built in the sixteenth century. The text says "a Bukhara madrasa"; nothing else reads the
+name.
+
+```
+$ ./bin/api textpack apply build/textpack/ada10-16.edit.txt         ✓ written 141 · autoSaved
+$ npm run check:walk --prefix src -- --jobs 1                       ✗ 45/46: check:badge 39,754 → 39,789 (35 hints)
+```
+
+The texts in full are in Appendix M.
 
 ## V. Considerations
 
@@ -5039,6 +5074,469 @@ originals are given once per quest; the four revised fields follow.
 > *Revised `passText`:* "On paper, and in the patron's house. Nowhere in between." Sweelinck files the proof under Regions Created by Commission, and then, after a moment, under Astronomy as well.
 >
 > *Revised `failText`:* He files it under Astronomy and closes the drawer. A sky that exists because someone paid for it goes in with the real ones.
+
+
+## Appendix M — nineteenth pass, ADA-10 to 16 written from their seeds
+
+Seeds as in Appendix L: a place in `desc`, the two generic sentences, no `hint`.
+
+### `ada10_act1`
+
+> *Original `desc`:* Argyropoulos's study, Trebizond.
+
+> *Revised `desc`:* Argyropoulos has written a brief for a hearing in Erzincan. A family there sold their middle son, a boy called Sarkis, into a lord's service to clear a debt. The father kept the eldest, the mother kept the youngest, and nobody kept Sarkis. The brief cites the Rama story's sacrifice that wanted a victim: a king bought a poor man's middle son for it, at a price in cows, under exactly that arithmetic. Argyropoulos wants to know if you can see what he is actually asking the court.
+>
+> *Revised `hint`:* Work out what the brief wants from the hearing (WIS · Insight, DC 11).
+>
+> *Revised `passText`:* "Not whether the sale was legal. Whether anybody asked the boy." Argyropoulos seals the brief and addresses it to Vardan Grigoryan, who will argue it in Erzincan.
+>
+> *Revised `failText`:* He gives you the brief and an address in Erzincan. "Vardan will explain it," he says, and goes back to his books before you are out of the door.
+
+
+### `ada10_act2`
+
+> *Original `desc`:* Zigana pass, eastbound in rain.
+
+> *Revised `desc`:* The Zigana pass in autumn rain. The road east toward Erzincan has turned to running water, the muleteers have stopped at the han below the summit, and the hearing will not wait for the weather.
+>
+> *Revised `hint`:* Find a way over the pass that keeps you and the brief dry (WIS · Survival, DC 12).
+>
+> *Revised `passText`:* You follow the old herders' path along the ridge, above the water. You come down into Erzincan soaked to the knee with the brief dry against your chest.
+>
+> *Revised `failText`:* You lose the road twice in the rain and arrive a day late. The brief is legible, but the water has run the ink of the address, and the hearing is a day closer.
+
+
+### `ada10_act3`
+
+> *Original `desc`:* Vardan Grigoryan's office, Erzincan.
+
+> *Revised `desc`:* Vardan Grigoryan's office in Erzincan is a table, two chairs and a window onto the court steps. He reads the brief twice and then asks you a lawyer's question: the court will say a father may sell his son, it always has. So what is this brief asking the court to decide?
+>
+> *Revised `hint`:* Find the question the brief puts to the court (INT · Investigation, DC 11).
+>
+> *Revised `passText`:* On the last page Argyropoulos has underlined one line from the story: the bought son was the only one in it who never spoke, until a sage taught him the words to say. "Whether Sarkis was heard," Vardan says. "That I can argue."
+>
+> *Revised `failText`:* You find the price and the parties, but not the question. Vardan finds it himself, eventually, and does not thank you for the help.
+
+
+### `ada10_act4`
+
+> *Original `desc`:* Erzincan, outside Vardan's office.
+
+> *Revised `desc`:* Outside Vardan's office, the lord's agent is waiting. He knows a brief has arrived from Trebizond, and he would like it to stay unread until after the hearing. He offers to buy it outright, at a price he has clearly worked out in advance.
+>
+> *Revised `hint`:* Persuade the agent the brief is not for sale (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* "Nobody in this case was asked their price but the boy's father," you say. The agent hears the point and puts his purse away. The brief goes to the hearing, and from the hearing, with Vardan's note on it, to Weimar.
+>
+> *Revised `failText`:* He does not buy the brief, but he does tell the court that the boy's advocate is paying couriers from Trebizond. The hearing opens with that, and not with Sarkis.
+
+
+### `ada10_act5`
+
+> *Original `desc`:* Weimar archive intake.
+
+> *Revised `desc`:* Sweelinck lays out the brief and draws four short lines on his blotter: the father who kept the eldest, the mother who kept the youngest, the lord who bought, and the boy. He has a drawer for each of the first three: Sellers, Guardians, Buyers. He asks where the fourth goes.
+>
+> *Revised `hint`:* Tell Sweelinck where the boy belongs in the record (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "Under his own name. He's the only one in the case who wasn't a party to it." Sweelinck labels a fourth drawer, Persons Not Asked, and files the brief there with Vardan's note on top.
+>
+> *Revised `failText`:* He files it under Buyers, because that is where the money went. The boy's name ends up on the index card of a lord.
+
+
+### `ada11_act1`
+
+> *Original `desc`:* Timur al-Samarqandi's stall, Samarkand bazaar.
+
+> *Revised `desc`:* Timur al-Samarqandi's stall in the Samarkand bazaar sells books by the weight of their reputation. He has a copy of the Rama story's tale of the king who wanted to be called a sage, and spent a thousand years of penance earning the word from the one sage who could refuse it. On its last leaf is a license of transmission, a chain of teachers back to the translator. A teacher in Bukhara has ordered it, and the newest name in the chain is in fresher ink.
+>
+> *Revised `hint`:* Read what Timur is not telling you about the chain (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "Your name is the last link." Timur sighs and scrapes his own name off with a knife. "Everyone wants to be in a chain," he says, and wraps the copy honestly.
+>
+> *Revised `failText`:* You pay for the copy with Timur's name in its chain of teachers. He wishes you a safe road with real warmth.
+
+
+### `ada11_act2`
+
+> *Original `desc`:* Zerafshan valley customs post.
+
+> *Revised `desc`:* At the customs post in the Zerafshan valley, the officer wants credentials: a letter from the buyer, a license to carry books, anything with a seal. You have a copy whose whole subject is credentials, and none of your own.
+>
+> *Revised `hint`:* Get the copy past the officer without the papers he wants (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* You show him the license on the last leaf and the chain of names on it. He has never seen a book carry its own papers, decides they will do, and stamps them.
+>
+> *Revised `failText`:* He holds you until a merchant from Bukhara vouches for you, which costs a day and the merchant's goodwill.
+
+
+### `ada11_act3`
+
+> *Original `desc`:* Mir-i Arab madrasa, Bukhara.
+
+> *Revised `desc`:* The teacher who ordered the copy has taught in a Bukhara madrasa for thirty years without a license from his own master. The master is still alive and still has not given it. The teacher reads the copy with the door shut, and you understand that he did not order it for the chain on the last leaf.
+>
+> *Revised `hint`:* See what the teacher wanted from the story (WIS · Insight, DC 11).
+>
+> *Revised `passText`:* "The ending," you say. "The other sage says the word at last." The teacher nods slowly. "He did not earn it. He waited until it was given. I wanted to know it is given at all."
+>
+> *Revised `failText`:* He closes the copy and thanks you formally, like a stranger. Whatever he found in it, he keeps.
+
+
+### `ada11_act4`
+
+> *Original `desc`:* Madrasa gate, Bukhara.
+
+> *Revised `desc`:* At the madrasa gate a young scholar stops you. He has a fine new license from Samarkand and a receipt from Timur for the same copy, and he wants it now that the old teacher has read it. Its chain of names would look well beside his own.
+>
+> *Revised `hint`:* Persuade the young scholar the copy's chain cannot be bought into (CHA · Persuasion, DC 13).
+>
+> *Revised `passText`:* "Read what it's about," you tell him. He does, there in the gateway, and reaches the end of the story with his receipt in his hand. He gives you the receipt. The copy goes on to Weimar, at the old teacher's request.
+>
+> *Revised `failText`:* He takes the matter to the madrasa's steward, who keeps the copy a week while he decides who owns it. Timur, you suspect, has sold it three times.
+
+
+### `ada11_act5`
+
+> *Original `desc`:* Weimar archive intake.
+
+> *Revised `desc`:* Sweelinck turns straight to the last leaf and reads the chain of teachers, name by name, back to the translator. There is a scraped place at the end of it. He asks what a credential is, if a thousand years of penance did not make one.
+>
+> *Revised `hint`:* Tell Sweelinck what makes a credential (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "The word of the one person who could have refused it." Sweelinck files the copy under Credentials, Withheld, and notes the scraped place as the most honest line in the chain.
+>
+> *Revised `failText`:* He files it under Licenses, with the rest of the paperwork. The scraped place at the end of the chain goes unremarked.
+
+
+### `ada12_act1`
+
+> *Original `desc`:* Yusuf al-Tanawi's translation workshop, Tana.
+
+> *Revised `desc`:* Yusuf al-Tanawi's translation workshop at Tana has a commission from the khan's winter court at Saray. A prince's tutor wants one scene of the Rama story put into Kipchak: the exiled prince takes off his court robes and puts on a coat of bark, in front of everyone, and walks out of the city. Only that scene. Yusuf finished it last night, and he wants your opinion on why the tutor wanted nothing else.
+>
+> *Revised `hint`:* See what the tutor means to do with the scene (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "He's planning a ceremony." Yusuf nods. "His prince holds the throne for a brother in exile, and he wants the court to see him take off the robes." He seals the translation for Saray.
+>
+> *Revised `failText`:* Yusuf gives you the translation with a shrug and a fee. You will find out at Saray what it is for.
+
+
+### `ada12_act2`
+
+> *Original `desc`:* Volga floodplain checkpoint.
+
+> *Revised `desc`:* On the Volga floodplain the road to Saray crosses a checkpoint held by one of the court's factions. In this winter of rival khans, every faction stops every courier. The officer wants to know who the sealed paper is for, and whose side that person is on.
+>
+> *Revised `hint`:* Get the translation past the faction's checkpoint (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* You tell him it is a story for a boy's tutor, which is true. He reads the first lines, finds a coat of bark and no names he knows, and lets you through.
+>
+> *Revised `failText`:* He breaks the seal, reads it, understands nothing, and sends a rider to Saray to report a translation from Tana. The faction will know what is coming before the tutor does.
+
+
+### `ada12_act3`
+
+> *Original `desc`:* Khan's winter court hall, Saray.
+
+> *Revised `desc`:* In the khan's winter court hall at Saray, the young prince his tutors call Bharat reads the translation by a brazier. He holds a throne for an elder brother who is in exile on the steppe, and at the next audience he means to take off his robes and put on a coarse coat in front of the whole court. He asks you whether it will be believed.
+>
+> *Revised `hint`:* Judge whether the prince means it (WIS · Insight, DC 11).
+>
+> *Revised `passText`:* He means it, and he is afraid of how much he wants the robes. "Then it will be believed," you tell him, "because it costs you." He folds the translation into his sleeve.
+>
+> *Revised `failText`:* You tell him what he wants to hear. He thanks you, and you leave unsure whether you have helped a man give a throne away or rehearse keeping it.
+
+
+### `ada12_act4`
+
+> *Original `desc`:* Court hall, Saray.
+
+> *Revised `desc`:* The faction that profits from the prince's rule has heard about the translation. Its spokesman finds you in the court hall: a ceremony of renunciation would weaken the prince in a hard winter, he says, and the translation should go back to Tana before anyone else reads it.
+>
+> *Revised `hint`:* Answer the faction without taking the prince's choice from him (CHA · Persuasion, DC 13).
+>
+> *Revised `passText`:* "It's his coat," you tell the spokesman. "He's the only one in the hall who can take it off." The ceremony goes ahead, and afterwards the prince gives you the translation for Weimar.
+>
+> *Revised `failText`:* The faction delays the audience a month. The prince gives you the translation anyway, for Weimar, and asks you to note that he has not changed his mind.
+
+
+### `ada12_act5`
+
+> *Original `desc`:* Weimar archive intake.
+
+> *Revised `desc`:* Sweelinck reads the Kipchak translation and the prince's note beside it. A coat of bark proves nothing about the man inside it; a coarse coat at Saray proves nothing either. He asks what the ceremony proved.
+>
+> *Revised `hint`:* Tell Sweelinck what the ceremony proved (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "That he could take the robes off. Nobody believes that until they watch it." Sweelinck files the translation under Renunciations, Public, and the note behind it.
+>
+> *Revised `failText`:* He files it under Ceremonial, between a coronation order and a funeral. The prince's note goes in a different drawer.
+
+
+### `ada13_act1`
+
+> *Original `desc`:* Ahmad al-Iskandarani's study, Alexandria.
+
+> *Revised `desc`:* Ahmad al-Iskandarani's collection fills three rooms of his house in Alexandria and has no catalogue. Somewhere in it is a chapter Rashid al-Qahiri in Cairo has asked for: the Rama story's charioteer, who drove the exiled prince out of the city at night and doubled back on his tracks, so the crowd following them would lose the way.
+>
+> *Revised `hint`:* Find the charioteer chapter in Ahmad's collection (INT · Investigation, DC 12).
+>
+> *Revised `passText`:* It is bound into a book on horse medicine, which is where a collector who loved chariots would put it. Ahmad is delighted, and charges Rashid nothing.
+>
+> *Revised `failText`:* You find it after two days, in the wrong book, and Ahmad charges Rashid for the two days.
+
+
+### `ada13_act2`
+
+> *Original `desc`:* Delta road checkpoint, Nile crossing.
+
+> *Revised `desc`:* At the Nile crossing on the delta road, the Mamluk checkpoint is turning back anyone carrying papers to Cairo without a chancery pass. You have a chapter about a chariot, and no pass.
+>
+> *Revised `hint`:* Talk your way across the Nile crossing without a chancery pass (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* You tell the officer it is a chapter of a romance for a scholar. He reads a line about horses, decides it is beneath the chancery's notice, and waves you onto the ferry.
+>
+> *Revised `failText`:* He sends you back to wait for a pass. You cross the next day on a fishing boat, by the long way round.
+
+
+### `ada13_act3`
+
+> *Original `desc`:* Rashid al-Qahiri's study, Cairo.
+
+> *Revised `desc`:* Rashid al-Qahiri reads the chapter in his study in Cairo, and you see why he asked for it. A chancery courier is under accusation for misleading a party of pursuers on his master's order. In the story, the charioteer led the city's own people astray at the prince's word, and then drove home and told the king everything.
+>
+> *Revised `hint`:* Understand the line Rashid needs from the chapter (WIS · Insight, DC 11).
+>
+> *Revised `passText`:* "He misled the people who were following, and lied to nobody who had the right to ask." Rashid writes that sentence out, word for word, for the courier's defense.
+>
+> *Revised `failText`:* Rashid finds the line himself, after an hour. You read the chapter twice and still do not see the distinction he is drawing.
+
+
+### `ada13_act4`
+
+> *Original `desc`:* School near al-Azhar, Cairo.
+
+> *Revised `desc`:* A chancery note reaches the school near al-Azhar where Rashid teaches: the chapter is wanted as evidence in the courier's case, and is to be surrendered to the chancery. Surrendered, Rashid says, it will never come back.
+>
+> *Revised `hint`:* Persuade the chancery clerk to take a copy and leave the chapter (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* The clerk takes a fair copy made by Rashid's best student and signs for it. The chapter itself goes on to Weimar, as Ahmad asked when he lent it.
+>
+> *Revised `failText`:* The clerk takes the chapter and returns it a month later with a chancery stamp on every page. It goes to Weimar like that.
+
+
+### `ada13_act5`
+
+> *Original `desc`:* Weimar archive intake.
+
+> *Revised `desc`:* Sweelinck reads the charioteer chapter and Rashid's one sentence pinned to it. A servant ordered by one master to deceive the people who loved another, and who then went home and told the truth to the one who had the right to hear it. Sweelinck asks where the charioteer's duty lay.
+>
+> *Revised `hint`:* Tell Sweelinck where the charioteer's obligation lay (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "In two places, and he paid both in full." Sweelinck files the chapter under Divided Obligations, a drawer he says is fuller than the one for undivided ones.
+>
+> *Revised `failText`:* He files it under Deceptions, which is half the story. The half where the charioteer goes home is left out.
+
+
+### `ada14_act1`
+
+> *Original `desc`:* Syrian monastery near Antioch, Brother Theodoros's library.
+
+> *Revised `desc`:* In a Syrian monastery outside Antioch, Brother Theodoros keeps a library that has received, among other things, a palm-leaf folio that came with a cargo of Malabar pepper. Nobody in the house can read its script. Theodoros has decided, from its shape on the page and the repetitions, that it is a prayer, and he cannot rest until he knows whose.
+>
+> *Revised `hint`:* Work out what kind of document the folio is (INT · Religion, DC 11).
+>
+> *Revised `passText`:* "Not a prayer. A vow, made at a crossing: if I come back, I will give this." Theodoros writes it on a slip of paper and tucks it into the folio, and sends you on to a man in Beirut who reads the script.
+>
+> *Revised `failText`:* You agree it is a prayer. Theodoros sends the folio to Beirut with a covering note that says so.
+
+
+### `ada14_act2`
+
+> *Original `desc`:* Tripoli checkpoint, Mamluk coast road.
+
+> *Revised `desc`:* The Mamluk coast road at Tripoli has a checkpoint that stops anything leaving a monastery. A folio of palm leaves in an unknown script, carried from a Christian house, looks to the officer like exactly what he is paid to stop.
+>
+> *Revised `hint`:* Persuade the officer to let the folio through to Beirut (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* You tell him it is going to a Muslim scholar in Beirut to be read, which is true. He decides it is a scholars' matter and lets you pass.
+>
+> *Revised `failText`:* He holds it for a day while a clerk tries to read it, and fails. It comes back with a crease across two leaves.
+
+
+### `ada14_act3`
+
+> *Original `desc`:* Yusuf al-Bayruti's study, Beirut.
+
+> *Revised `desc`:* Yusuf al-Bayruti has read scripts from every coast the Beirut ships trade with. He reads the folio aloud for you in his study: the queen of the Rama story, crossing a great river into exile, promises the river offerings if she comes home again. Then he turns the last leaf over. On the back, in a different hand, is a short line he does not translate at once.
+>
+> *Revised `hint`:* Read what the line on the back means to Yusuf (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "The copyist made the same vow," Yusuf says, "before he sailed west." He translates it: If I arrive. He looks at the folio for a while. "He did, or it did."
+>
+> *Revised `failText`:* Yusuf translates the vow and does not mention the line on the back. You notice it only on the road.
+
+
+### `ada14_act4`
+
+> *Original `desc`:* Outside Yusuf's study, Beirut.
+
+> *Revised `desc`:* Outside Yusuf's study, a Beirut merchant with three ships in the harbor has heard about the folio. A vow at a crossing that brought its maker home, he says, is a thing a sailor would pay to carry. He offers a good price for it to hang in his flagship's cabin.
+>
+> *Revised `hint`:* Turn the merchant down without insulting the hope he is buying (CHA · Persuasion, DC 11).
+>
+> *Revised `passText`:* "It was a promise to give, not a charm to keep," you tell him. He takes the point, laughs, and promises a river an offering of his own. The folio goes to Weimar.
+>
+> *Revised `failText`:* He is offended, and tells the harbor that the archive steals sailors' luck. The folio goes to Weimar anyway, with a worse reputation.
+
+
+### `ada14_act5`
+
+> *Original `desc`:* Weimar archive intake.
+
+> *Revised `desc`:* Sweelinck reads Theodoros's slip, Yusuf's translation, and the line on the back of the last leaf. A vow at a crossing, copied by a man who made the same vow and sailed west, and the folio now on a desk in Weimar. He asks what the folio is evidence of.
+>
+> *Revised `hint`:* Tell Sweelinck what the folio's arrival proves (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "That the hope arrived. Whoever wrote the back made the crossing." Sweelinck files the folio under Vows, Fulfilled, and puts a pinch of pepper from his own drawer into the envelope.
+>
+> *Revised `failText`:* He files it under Prayers, as Theodoros first guessed. The line on the back stays unread in the drawer.
+
+
+### `ada15_act1`
+
+> *Original `desc`:* Bahram al-Amasyawi's study, Amasya.
+
+> *Revised `desc`:* Bahram al-Amasyawi has followed one story across three languages: the young king of the Rama story who shot at a sound in the dark by a river, killed a boy filling a water jar for his blind parents, and was cursed by them to die grieving for a son of his own. Bahram's commentary traces how the curse travelled from book to book. A seminar in Sivas has asked for it, because of a will.
+>
+> *Revised `hint`:* Follow the story's journey through Bahram's sources (INT · History, DC 12).
+>
+> *Revised `passText`:* Three languages, and the curse is the one line no translator changed. Bahram is pleased you found it. He seals the commentary for Muhsin al-Sivasi's seminar.
+>
+> *Revised `failText`:* You lose the thread in the second language. Bahram explains it to you slowly, and seals the commentary with the air of a man sending it with the wrong courier.
+
+
+### `ada15_act2`
+
+> *Original `desc`:* Yeşilırmak valley ford crossing.
+
+> *Revised `desc`:* The road from Amasya to Sivas crosses the Yeşilırmak at a ford, and the spring melt has made the ford a river. The ferryman is on the far bank and is staying there.
+>
+> *Revised `hint`:* Get yourself and the commentary across the ford (STR · Athletics, DC 12).
+>
+> *Revised `passText`:* You cross on the ferry rope hand over hand, the commentary tied high on your shoulders. The ferryman watches you come up the bank and charges you anyway.
+>
+> *Revised `failText`:* The current takes your footing halfway. You reach the far bank downstream, the commentary wet through its oilcloth at one corner.
+
+
+### `ada15_act3`
+
+> *Original `desc`:* Muhsin al-Sivasi's seminar room, Sivas.
+
+> *Revised `desc`:* Muhsin al-Sivasi's seminar in Sivas has been arguing about a will. An old hunter who killed a boy by accident forty years ago, and was cursed by the boy's parents, has left everything to their kin, and his heirs say the curse drove him mad. The seminar has read Bahram's commentary and reached a conclusion. Muhsin asks if you can guess it.
+>
+> *Revised `hint`:* Guess what the seminar concluded about the curse (WIS · Insight, DC 11).
+>
+> *Revised `passText`:* "That a curse which comes true is a prophecy, and a man who pays a prophecy is not mad." Muhsin nods. The seminar's opinion will go to the qadi with the commentary attached.
+>
+> *Revised `failText`:* Muhsin tells you the conclusion himself, at length, with references. The seminar is pleased with it. You are tired.
+
+
+### `ada15_act4`
+
+> *Original `desc`:* Outside Muhsin's study, Sivas.
+
+> *Revised `desc`:* Outside Muhsin's study, a cousin of the hunter's heirs is waiting. The seminar's opinion will cost his family the estate, and he would like the commentary to fail to reach the qadi, or to reach him later.
+>
+> *Revised `hint`:* Persuade the heirs' cousin the opinion will reach the qadi regardless (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* "Then the old man's will is all anyone will remember," you tell him. He thinks about his family name, and goes home. The commentary goes to the qadi and then, as Bahram asked, to Weimar.
+>
+> *Revised `failText`:* He follows you to the qadi's door and lodges a complaint against the seminar. The opinion goes in under a cloud, and the commentary comes out of it bound for Weimar.
+
+
+### `ada15_act5`
+
+> *Original `title`:* The Curse of the Blind Parents — The Curse That Was Also a Prop
+>
+> *Revised `title`:* The Curse of the Blind Parents — The Curse That Was Also a Prophecy
+
+> *Original `desc`:* Weimar archive intake.
+
+> *Revised `desc`:* Sweelinck reads Bahram's commentary and the seminar's opinion pinned to it. A curse spoken by blind parents beside a river, and a king who died of grief for his own son years later. A curse that comes true and a prophecy look the same afterwards, Sweelinck says, but they are filed in different places. He asks which this was.
+>
+> *Revised `hint`:* Tell Sweelinck whether the parents cursed or foretold (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "Both. They gave him the shape of their own grief, and it fit." Sweelinck files the commentary under Curses, cross-indexed to Prophecies, and says that is the first time he has needed both cards for one document.
+>
+> *Revised `failText`:* He files it under Curses and closes the drawer. The prophecy half goes unindexed.
+
+
+### `ada16_act1`
+
+> *Original `desc`:* Nikephoros Skleros's study, Constantinople.
+
+> *Revised `desc`:* Nikephoros Skleros is writing a military history in his study in Constantinople, and its logistics chapter rests on a story. In the Rama tale, a king and his whole army visited a forest sage, and the sage fed every man from one wish-granting cow. The king tried to take the cow. The cow made armies of her own and drove him off. Nikephoros wants the chapter read by Demetrios Tarchaneiotes in Thessaloniki, and he wants you to see what it argues first.
+>
+> *Revised `hint`:* Work out what the logistics chapter argues (INT · History, DC 12).
+>
+> *Revised `passText`:* "An army is stopped by whoever feeds it." Nikephoros laughs. "Exactly. The king saw a cow. He should have seen a supply line." He wraps the chapter for Thessaloniki.
+>
+> *Revised `failText`:* You read it as a story about a cow. Nikephoros wraps it in silence and gives you Demetrios's address.
+
+
+### `ada16_act2`
+
+> *Original `desc`:* Adrianople junction checkpoint, Via Egnatia.
+
+> *Revised `desc`:* At the Adrianople junction on the Via Egnatia, a checkpoint searches westbound couriers for military papers. The chapter's first page is a table of rations for an army of ten thousand.
+>
+> *Revised `hint`:* Persuade the checkpoint the ration table describes a feast in a story (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* You read him the line about the cow. He reads it again himself, and then the ration table, and decides no real army ate like that. You go west.
+>
+> *Revised `failText`:* He copies the ration table before he lets you go. Somewhere at the junction, a quartermaster will study it seriously.
+
+
+### `ada16_act3`
+
+> *Original `desc`:* Demetrios Tarchaneiotes's study, Thessaloniki.
+
+> *Revised `desc`:* Demetrios Tarchaneiotes reads the chapter in his study in Thessaloniki and frowns at the arithmetic. The sage's cow fed an army in one evening, and Nikephoros has costed it in grain and wine. Demetrios wants to know whether the costing holds.
+>
+> *Revised `hint`:* Check Nikephoros's ration arithmetic against the story (INT · Investigation, DC 11).
+>
+> *Revised `passText`:* It holds, to the last jar, and what it shows is a host who could feed ten thousand men without noticing. "Then he could also have starved them," Demetrios says, and signs the chapter as read.
+>
+> *Revised `failText`:* You find an error that is not there. Demetrios corrects you politely, and signs the chapter with a note that it was checked by someone else.
+
+
+### `ada16_act4`
+
+> *Original `desc`:* Thessaloniki, competing historian.
+
+> *Revised `desc`:* A competing historian in Thessaloniki has his own logistics chapter, on real campaigns, and he does not want Nikephoros's story cited in the same breath. He visits Demetrios's study while you are there, and calls the chapter a fable dressed in ration tables.
+>
+> *Revised `hint`:* Defend the chapter against the competing historian (CHA · Persuasion, DC 12).
+>
+> *Revised `passText`:* "The fable is the cow," you tell him. "The ration tables are yours." He concedes the arithmetic, if not the cow. The chapter goes to Weimar with both historians' names on its cover.
+>
+> *Revised `failText`:* He wins the room. Demetrios sends the chapter to Weimar with a cover note that calls it 'an interesting fable'.
+
+
+### `ada16_act5`
+
+> *Original `desc`:* Weimar archive intake.
+
+> *Revised `desc`:* Sweelinck reads the logistics chapter and the signatures on its cover. A sage with one cow fed a king's army, and the same cow raised armies to drive that king away when he tried to take it. Sweelinck asks what, in the story, stopped the army.
+>
+> *Revised `hint`:* Tell Sweelinck what stopped the army (WIS · Insight, DC 12).
+>
+> *Revised `passText`:* "The supply. It fed them, and then it fought them." Sweelinck files the chapter under The Supply That Stopped the Army, and says the drawer is mostly wars.
+>
+> *Revised `failText`:* He files it under Military History, with the real campaigns. The cow is filed with the cavalry.
 
 
 ---
