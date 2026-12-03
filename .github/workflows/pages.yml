@@ -4,6 +4,14 @@
 # and the editor. Nothing is built — the game IS the artefact, so the job just
 # copies three files. .nojekyll stops Pages running the site through Jekyll,
 # which would otherwise try to process 5.5 MB of inline HTML and JS.
+#
+# Two jobs, build then deploy (3 December 2026). With the upload and the deploy
+# in one job, deploy-pages asked for the artifact under a second after it was
+# uploaded, before the run's artifact list showed it, and failed with 'No
+# artifacts named "github-pages" were found' (runs 47046008423 and 47132771381;
+# the artifact was there both times). The job boundary puts the scheduler's
+# seconds between the two, and the deploy asks once more after 30 s if the
+# list is still behind. The actions are the Node 24 majors.
 name: Deploy to GitHub Pages
 
 on:
@@ -27,14 +35,10 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-
+      - uses: actions/checkout@v7
       - name: Assemble the site
         run: |
           mkdir -p _site
@@ -58,9 +62,25 @@ jobs:
           done
           [ "$missing" = "0" ] || { echo "landing page references images not in the artefact"; exit 1; }
 
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+          include-hidden-files: true   # .nojekyll; v4 and later leave dotfiles out unless asked
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url || steps.again.outputs.page_url }}
+    steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - name: The artifact list was behind; wait and ask once more
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+      - id: again
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v5
