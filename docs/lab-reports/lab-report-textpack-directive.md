@@ -220,8 +220,8 @@ draft that added deltas by hand was wrong on four rows.
 
 | Measure | Start of day | Now |
 |---|---:|---:|
-| Arcs through the pass | 0 | 198 (+10 ADA titles) |
-| Fields written by textpack | 0 | 2,978 (sum of the apply receipts) |
+| Arcs through the pass | 0 | 202 (+10 ADA titles) |
+| Fields written by textpack | 0 | 3,058 (sum of the apply receipts) |
 | Quests | 2,853 | 2,723 (130 twins retired: §TEXT-03 65, §TEXT-05 65) |
 | Arcs (textpack rule) | 2,703 (old rule) | 644 |
 | Quests with DC in `desc` | 267 | **0** (162 by rewrite, 105 retired with the twins) |
@@ -1515,6 +1515,47 @@ $ npm run check:walk --prefix src -- --jobs 1                       ✓ 46/46 (b
 
 *Mandeville's Travels* is complete: all 50 `bey` quests carry a hint. The fields in full are in
 Appendix AG.
+
+### IV-AO. Fortieth pass — Shakespeare, `shk_04`–`shk_07`; §TEXT-15 (2026-12-03)
+
+Next by census: `shk`, 47 quests, none with a `hint`. It is two families. `shk_04`–`shk_07` are
+five-act token cycles, one play each: *Cymbeline* (Iachimo's bracelet), *Hamlet* (the letter to
+Ophelia), *The Merchant of Venice* (the bond), *Henry V* (the Agincourt muster roll). `shk6`–`shk14`
+are 27 three-act quests at `BK`, `VBY` and `NUE` with their own givers, and are the next pass. All
+20 here give `archivus_sweelinck`: no §TEXT-11 work. **80 fields**: 20 hints, 20 `desc`, 20
+`passText`, 20 `failText`, and ten node moves.
+
+**As written.** Agincourt (1415) and the plays postdate 1367; the arc stages them in the frame
+anyway, and the pass keeps that (directive: the frame and its joke are decisions). `shk_06_act1`
+called the bond "Portia's bond document"; Portia argued against it, so it is now the bond "argued
+before the Duke's court".
+
+**Failures that lost the object.** `shk_04_act3` ("You yield the bracelet. The accusation lives
+on."), `shk_05_act3` (Ophelia keeps the letter), `shk_07_act4` (the roll set on fire) each removed
+what acts 4 and 5 deliver. Now the bracelet is taken back at the ford, Ophelia gives the letter at
+the tide bell, the roll's outer leaf is scorched and the names survive.
+
+**Labels and voice.** "SHK COMPLETE." and "SHK cycles are complete." are out of player text (D27);
+"the archivist" is Sweelinck. The `desc`s were instructions ("You must look at it carefully", "Before
+you carry it to the archive, understand what it meant", "Carry it carefully"); each is now the
+scene, with the task in the `hint`. The headings Sweelinck opens move from `desc` to `passText`, so
+a fail does not open them.
+
+**Place (§TEXT-15).** All acts 1–4 triggered at `BK`. By rule (a) of §TEXT-10: `shk_04_act1`–`3`
+and `shk_07_act1`–`4` → `LON`, `shk_06_act1`–`3` → `VEN`, each text rewritten to stand there.
+Hamlet's acts stay at `BK` (no Elsinore node); the letter now comes off a ship from Elsinore.
+
+**Hints.** Perception for the forced clasp and for Antonio's friends on the quay; Investigation for
+the letter's two creases and the bond's dates; Stealth past Polonius's watchers and the king's men;
+CON for the night ride ahead of Claudius's riders.
+
+```
+$ ./bin/api textpack apply build/textpack/shk-a.edit.txt            ✓ written 80 · autoSaved
+$ ./bin/api put quest <id> activateNode=LON|VEN   (×10)             ✓ autoSaved
+$ npm run check:walk --prefix src -- --jobs 1                       ✓ 46/46 (badge 40,509 → 40,549 first)
+```
+
+The fields in full are in Appendix AH.
 
 ## V. Considerations
 
@@ -12172,6 +12213,350 @@ Every changed field, original then revised. A `hint` had no original.
 > *Original `failText`:* Filed under Mandeville Latin variants; chapter content noted; absence pattern mentioned.
 
 > *Revised `failText`:* He files it under Mandeville Latin variants, with the chapter's content and its absence from other copies noted.
+
+80
+## Appendix AH — fortieth pass, Shakespeare `shk_04`–`shk_07`
+
+Every changed field, original then revised. A `hint` had no original.
+
+### `shk_04_act1`
+
+> *Original `desc`:* Iachimo shows you the bracelet he stripped from Imogen's wrist while she slept. He claims it proves her adultery. You must look at it carefully: the metal, the clasp, the way it fits. The evidence of a lie is written in its weight.
+
+> *Revised `desc`:* In London, in a back room off the Lord Chancellor's office, the Italian Iachimo lays a bracelet on the table. He took it from Imogen's wrist while she slept, and he says it proves she was unfaithful to her husband. He wants it on record as proof. The metal is warm from his pocket, and the clasp is bent.
+
+> *Revised `hint`:* Read the clasp for how the bracelet came off (WIS · Perception, DC 13).
+
+> *Original `passText`:* You understand: this bracelet was taken without consent. The accusation it 'proves' is fabricated.
+
+> *Revised `passText`:* The clasp was forced open, not undone: it was taken from a sleeping wrist, not given. What it proves is the taking. The accusation it is meant to carry is his own invention.
+
+> *Original `failText`:* You see only a bracelet. You miss the violation it represents.
+
+> *Revised `failText`:* You see a bracelet and a bent clasp, and for a while you half believe him. Only later, on the stairs, does the bend in the clasp come back to you.
+
+
+### `shk_04_act2`
+
+> *Original `desc`:* On the road to the archive, a man on horseback intercepts you. He works for Posthumus (Imogen's husband, who believes the false accusation). He wants the bracelet back—he says it is his evidence, his proof of her infidelity. You carry the proof of his delusion.
+
+> *Revised `desc`:* On the London road a man on horseback cuts across your path. He serves Posthumus, Imogen's husband, who believes Iachimo's story. He wants the bracelet back for his master: to Posthumus it is proof of her infidelity. To you it is proof of a lie.
+
+> *Revised `hint`:* See what Posthumus's man needs the bracelet to mean (WIS · Insight, DC 13).
+
+> *Original `passText`:* You understand: Posthumus needs this bracelet to remain a lie. The archive needs it to become a document of that lie.
+
+> *Revised `passText`:* You see it plainly: Posthumus needs the bracelet to stay a proof, and the archive needs it to become the record of a lie. You keep it.
+
+> *Original `failText`:* You consider giving it back. You do not see the larger crime.
+
+> *Revised `failText`:* He is persuasive, and you almost hand it over before you see what you would be giving him: a lie with a clasp on it. You keep it, and he does not take the refusal well.
+
+
+### `shk_04_act3`
+
+> *Original `desc`:* Posthumus's agent does not ask politely. He draws a sword. The bracelet is not his property—he cannot legally claim it. But the sword says otherwise. You must stop him without surrendering the evidence.
+
+> *Revised `desc`:* Posthumus's man stops asking and draws his sword. The bracelet is not his and he has no lawful claim to it, but the sword is not interested in law. You have to stop him and keep the bracelet.
+
+> *Revised `hint`:* Stop the swordsman without losing the bracelet (STR · Athletics, DC 14).
+
+> *Original `passText`:* The agent falls. The bracelet stays in your possession. The lie, tangible as metal, goes to the archive.
+
+> *Revised `passText`:* He goes down in the road. The bracelet is still in your hand, a lie you can weigh, on its way to the archive.
+
+> *Original `failText`:* You yield the bracelet. The accusation lives on.
+
+> *Revised `failText`:* He gets the bracelet off you and rides a mile before his horse goes lame. You catch him at the ford and take it back, with a cut across your forearm to show for it.
+
+
+### `shk_04_act4`
+
+> *Original `desc`:* You reach Weimar with the bracelet. You must convince the archivist that this object is not evidence of Imogen's guilt, but evidence of Iachimo's fabrication. The bracelet itself is innocent—it is the story told about it that is the crime.
+
+> *Revised `desc`:* At Weimar you set the bracelet in front of Sweelinck. He has to be shown that it is no evidence of Imogen's guilt but evidence of Iachimo's invention. The bracelet itself is innocent. The crime is the story told about it.
+
+> *Revised `hint`:* Show Sweelinck the bracelet proves the lie, not the charge (CHA · Persuasion, DC 12).
+
+> *Original `passText`:* The archivist understands: objects can be weaponized by false narratives. This bracelet is evidence of that weaponization.
+
+> *Revised `passText`:* Sweelinck turns the bent clasp to the light. 'So the object is innocent and the story is armed.' He reaches for a different ledger.
+
+> *Original `failText`:* The archivist sees only jewelry. The context is lost.
+
+> *Revised `failText`:* Sweelinck sees jewellery, and starts to file it with the goods of a household. You have to begin again from the clasp.
+
+
+### `shk_04_act5`
+
+> *Original `desc`:* Sweelinck takes the bracelet and files it. 'This is what a false accusation looks like when made physical,' he says. 'A thing taken without consent, given a meaning it does not have, used as proof of something that never occurred. The archive holds it to remember: objects are innocent until the story we tell about them makes them guilty.'
+
+> *Revised `desc`:* In the Weimar archive, Archivus Sweelinck takes the bracelet and files it. 'This is what a false accusation looks like when it is given a body,' he says. 'A thing taken without consent, given a meaning it does not have, offered as proof of something that never happened. The archive keeps it to remember that objects are innocent until the story told about them makes them guilty.'
+
+> *Revised `hint`:* Give Sweelinck the bracelet with its whole story (CHA · Persuasion, DC 12).
+
+> *Original `passText`:* The bracelet is shelved. The record of its misuse is written. Imogen's truth is documented.
+
+> *Revised `passText`:* The bracelet is shelved and the record of its misuse written beside it. Imogen's truth is on file. Sweelinck opens a new heading: False Accusation Records.
+
+> *Original `failText`:* The bracelet is filed without understanding.
+
+> *Revised `failText`:* He files the bracelet among household goods, with a note that its story is disputed.
+
+
+### `shk_05_act1`
+
+> *Original `desc`:* You hold the letter Hamlet wrote to Ophelia. It was meant for her alone—a declaration of love written in private. Instead, Polonius (her father) read it aloud to Claudius. A private document became a weapon of court politics. Before you carry it to the archive, understand what it meant.
+
+> *Revised `desc`:* At the Birka landing, off a ship from Elsinore, you are handed the letter Hamlet wrote to Ophelia. It was for her alone, a declaration of love written in private. Her father Polonius read it aloud to King Claudius instead, and a private letter became a move in court politics.
+
+> *Revised `hint`:* Read what the letter was written for (INT · Investigation, DC 13).
+
+> *Original `passText`:* You understand: this letter was betrayed. Its privacy was violated to serve a king's purposes.
+
+> *Revised `passText`:* The folds are hers, worn soft; the crease across the middle is the court's, where it was opened flat to be read aloud. The letter has been betrayed, its privacy spent on a king's purposes.
+
+> *Original `failText`:* You see only words on parchment. You miss the betrayal.
+
+> *Revised `failText`:* It reads as verse and nothing more, until you notice the second crease, the one made for reading aloud.
+
+
+### `shk_05_act2`
+
+> *Original `desc`:* Polonius has agents watching for the letter. He does not want it reaching the archive—it would prove he violated his daughter's privacy and weaponized Hamlet's intimacy. You must move unseen, or at least uninterrupted.
+
+> *Revised `desc`:* Polonius has men watching the landing. He does not want the letter in an archive, where it would show that he read his daughter's private letter to the king and used Hamlet's love as evidence.
+
+> *Revised `hint`:* Get off the landing without Polonius's men seeing you (DEX · Stealth, DC 14).
+
+> *Original `passText`:* You slip past the watchers. The letter stays in your hands.
+
+> *Revised `passText`:* You go out with the fish carts while the watchers count passengers. The letter stays inside your coat.
+
+> *Original `failText`:* You are discovered. The agents try to take it from you.
+
+> *Revised `failText`:* One of them sees you and follows to the warehouse lane. You lose him among the barrels, but not before he has seen your face.
+
+
+### `shk_05_act3`
+
+> *Original `desc`:* You find Ophelia and show her the letter. She must let it go—must allow it to become a document of court cruelty rather than a keepsake of love. You must convince her that the archive's preservation of her pain is kinder than her keeping it alone.
+
+> *Revised `desc`:* Ophelia came over on the same ship and waits by the boathouse. The letter is hers, and she has to choose to let it go: to let it become a record of what the court did with it, not a keepsake. You have to show her that the archive keeping her hurt is kinder than her carrying it alone.
+
+> *Revised `hint`:* Persuade Ophelia to let the archive keep the letter (CHA · Persuasion, DC 13).
+
+> *Original `passText`:* Ophelia releases the letter. She understands: the archive will witness what happened to it.
+
+> *Revised `passText`:* She reads it once more and folds it along her own creases, not the court's. 'Then someone will know what was done with it.' She gives it to you.
+
+> *Original `failText`:* Ophelia cannot let go. The letter remains a private wound.
+
+> *Revised `failText`:* She cannot let it go yet, and holds it until the ship's bell rings for the tide. At the last moment she presses it into your hand without a word.
+
+
+### `shk_05_act4`
+
+> *Original `desc`:* Claudius wants all Hamlet's correspondence destroyed—the letter is evidence that Hamlet was sane and in love, not mad and dangerous. The court will pursue you for it. You must reach the archive before they catch you.
+
+> *Revised `desc`:* Claudius wants every letter of Hamlet's destroyed. This one shows Hamlet sane and in love, not mad and dangerous, and the court's riders are on the road behind you. The archive has to have it before their claim reaches Weimar.
+
+> *Revised `hint`:* Ride hard ahead of the court's riders (CON, DC 12).
+
+> *Original `passText`:* You outrun the court's agents. The letter arrives ahead of their claims.
+
+> *Revised `passText`:* You ride through the night and change horses twice. The letter reaches Weimar a day ahead of the court's claim.
+
+> *Original `failText`:* The court catches you on the road. The letter becomes contested.
+
+> *Revised `failText`:* They catch up with you at a post-house, and the letter arrives with the king's claim pinned to it. It will have to be argued for.
+
+
+### `shk_05_act5`
+
+> *Original `desc`:* Sweelinck takes the letter and reads it carefully. 'This was written for one person,' he says. 'It was read by three without permission. Now the archive will hold it so the fourth—whoever comes after—can know what privacy violated looks like, and what a love letter sounds like when it is only heard, never answered.' He files it. Private Correspondence Records opens.
+
+> *Revised `desc`:* In the Weimar archive, Archivus Sweelinck reads the letter carefully. 'This was written for one reader,' he says. 'Three have read it without leave. Now the archive will keep it, so that the next reader, whoever comes after, can know what a privacy broken looks like, and what a love letter sounds like when it is overheard and never answered.'
+
+> *Revised `hint`:* Give Sweelinck the letter and what was done with it (CHA · Persuasion, DC 12).
+
+> *Original `passText`:* The letter is shelved. Hamlet's voice is preserved. Ophelia's pain is witnessed.
+
+> *Revised `passText`:* He files it and opens a new heading: Private Correspondence Records. Hamlet's voice is kept, and Ophelia's hurt has a witness.
+
+> *Original `failText`:* The letter is filed without ceremony.
+
+> *Revised `failText`:* He files it with the court's correspondence, without comment.
+
+
+### `shk_06_act1`
+
+> *Original `desc`:* You carry Portia's bond document—the contract where Shylock agreed to lend money to Antonio on strange terms: if Antonio cannot repay, Shylock gets a pound of his flesh. The document is written in legal language. But the strange clause reveals something about what happens when law becomes a weapon.
+
+> *Revised `desc`:* In Venice, on the Grand Canal, you are given the bond argued before the Duke's court: Shylock's loan to Antonio, on the condition that if Antonio cannot repay, Shylock may take a pound of his flesh. It is written in careful legal language, and one clause in it shows what law becomes when it is used as a weapon.
+
+> *Revised `hint`:* Find the trap in the bond's terms (INT · Investigation, DC 13).
+
+> *Original `passText`:* You understand: this bond was always meant to be called. The repayment terms were impossible from the start.
+
+> *Revised `passText`:* You read the terms twice. The bond was written to be called: the repayment was never meant to be possible, and the penalty was the point.
+
+> *Original `failText`:* You see only a contract. You miss the trap.
+
+> *Revised `failText`:* It reads as a contract with an ugly forfeit and nothing worse, until a notary at the next table points out the dates.
+
+
+### `shk_06_act2`
+
+> *Original `desc`:* Antonio's friends are looking for the bond—they want to destroy it. If the document does not exist, the claim cannot be enforced. You must protect the bond because the archive needs the evidence of how law was weaponized.
+
+> *Revised `desc`:* Antonio's friends are looking for the bond. If it does not exist, it cannot be enforced, and they mean to burn it. The archive needs it whole, as evidence of what was done with the law.
+
+> *Revised `hint`:* Spot Antonio's friends before they spot you (WIS · Perception, DC 12).
+
+> *Original `passText`:* You keep the bond safe. Antonio's friends cannot find it.
+
+> *Revised `passText`:* You see them working along the quay, asking at every door, and you take the back way over the bridges. They never find you.
+
+> *Original `failText`:* Antonio's agents catch you. You must fight for it.
+
+> *Revised `failText`:* They find you at the traghetto stop, and there is no talking them out of it.
+
+
+### `shk_06_act3`
+
+> *Original `desc`:* Shylock's agent catches you on the road. He means to take the bond and enforce it literally—to cut the flesh from Antonio's body. The document has become a death warrant. You must stop him.
+
+> *Revised `desc`:* Shylock's man catches you on the causeway. He wants the bond back to enforce it to the letter, and with it the bond becomes a death warrant. You have to stop him.
+
+> *Revised `hint`:* Stop Shylock's man on the causeway (STR · Athletics, DC 14).
+
+> *Original `passText`:* Shylock's agent falls. The bond travels onward.
+
+> *Revised `passText`:* He goes down on the stones. The bond travels on, unenforced.
+
+> *Original `failText`:* The agent wounds you. You barely escape.
+
+> *Revised `failText`:* His knife opens your sleeve and your arm beneath it. You get away with the bond and bind the cut at the first inn on the mainland.
+
+
+### `shk_06_act4`
+
+> *Original `desc`:* You arrive at Weimar with the bond. The archivist must understand: this is not a simple contract. It is evidence of how written language can encode violence, how a legal document can be a trap, how the letter of the law can kill.
+
+> *Revised `desc`:* At Weimar you lay the bond in front of Sweelinck. He has to see that it is not a simple contract: it shows how written language can carry violence, how a legal paper can be a trap, how the letter of the law can kill.
+
+> *Revised `hint`:* Show Sweelinck the violence in the wording (CHA · Persuasion, DC 12).
+
+> *Original `passText`:* The archivist reads it and sees the trap woven into every word.
+
+> *Revised `passText`:* Sweelinck reads it slowly, and you watch him find the trap in every clause.
+
+> *Original `failText`:* The archivist sees only commerce. The violence is hidden.
+
+> *Revised `failText`:* He sees a commercial instrument and reaches for the trade ledger. You have to take him back to the forfeit clause.
+
+
+### `shk_06_act5`
+
+> *Original `desc`:* Sweelinck takes the bond and files it. 'This contract was written to fail,' he says. 'Every word was chosen so that the agreed-upon penalty would be impossible to pay and monstrous to enforce. This is what language looks like when it is weaponized through law.' Legal Entrapment Records opens.
+
+> *Revised `desc`:* In the Weimar archive, Archivus Sweelinck takes the bond and files it. 'This contract was written to fail,' he says. 'Every word chosen so that the penalty would be impossible to pay and monstrous to enforce. This is what language looks like when the law is its weapon.'
+
+> *Revised `hint`:* Give Sweelinck the bond as a record of entrapment (CHA · Persuasion, DC 12).
+
+> *Original `passText`:* The bond is shelved. The violence encoded in its words is documented.
+
+> *Revised `passText`:* He opens a new heading: Legal Entrapment Records. The bond is shelved, and the violence in its words is on record.
+
+> *Original `failText`:* The bond is filed without recognition of its nature.
+
+> *Revised `failText`:* He files it among Venetian commercial bonds, its nature unrecorded.
+
+
+### `shk_07_act1`
+
+> *Original `desc`:* You carry the Agincourt muster roll—the list of soldiers Henry V sent to fight the French, recorded as they departed. Each name is a man. The roll is a document of thousands of lives risked and many lost. Before you carry it to the archive, understand what it counts.
+
+> *Revised `desc`:* At the Lord Chancellor's office in London a clerk gives you the Agincourt muster roll: the soldiers Henry V sent to fight in France, written down as they sailed. Each name is a man. The roll holds thousands of lives risked and many lost.
+
+> *Revised `hint`:* Understand what the roll is really counting (WIS · Insight, DC 13).
+
+> *Original `passText`:* You understand: this is not a list of victories. It is a list of the men who went to war and did not all return.
+
+> *Revised `passText`:* This is not a list of victories. It is a list of the men who went to war, and not all of them came back.
+
+> *Original `failText`:* You see only names on parchment. You miss the weight.
+
+> *Revised `failText`:* You see a long column of names, and it is a while before the weight of it reaches you.
+
+
+### `shk_07_act2`
+
+> *Original `desc`:* Henry V wants the muster roll kept—it proves his victories. But he also wants the death count hidden. He has agents trying to intercept the roll so they can amend it, removing the names of the dead. You must keep the document honest.
+
+> *Revised `desc`:* Henry wants the roll kept, because it proves his victory, and he wants the count of the dead out of it. His men are trying to intercept it so they can amend it and strike out the names of those who died. The roll has to stay as it was written.
+
+> *Revised `hint`:* Get the roll out of London past the king's men (DEX · Stealth, DC 12).
+
+> *Original `passText`:* You protect the roll. The names stay recorded as they were.
+
+> *Revised `passText`:* You leave by the river stairs at first light. The names stay as they were written.
+
+> *Original `failText`:* The king's agents catch you. They demand the roll.
+
+> *Revised `failText`:* The king's men catch you at the city gate and demand the roll. You talk your way through only by showing them the Chancellor's seal, and lose a morning to it.
+
+
+### `shk_07_act3`
+
+> *Original `desc`:* Families of soldiers line the road—mothers, wives, sisters—looking for their names on the roll. They want to know who came home and who did not. The roll becomes a record not of victory but of loss. Carry it carefully.
+
+> *Revised `desc`:* On the road out of London, families line the verges, mothers and wives and sisters, asking to see the roll. They want to know who came home and who did not. The roll is no longer a record of victory but of loss.
+
+> *Revised `hint`:* Let the families read the roll without losing it (CHA · Persuasion, DC 13).
+
+> *Original `passText`:* You honor the grief. The roll is carried with witness.
+
+> *Revised `passText`:* You stop and read the names aloud, one parish at a time, and nobody tries to take it. The roll goes on with witnesses.
+
+> *Original `failText`:* You rush past the families. The document becomes invisible to those it affects.
+
+> *Revised `failText`:* You hurry past them, and their questions follow you down the road. The people the roll is about never see it.
+
+
+### `shk_07_act4`
+
+> *Original `desc`:* The king's final agents block your path. They mean to burn the muster roll—destroy the evidence that the Agincourt victory cost lives. You must defend the document.
+
+> *Revised `desc`:* The last of the king's men block the road at the Thames crossing. They mean to burn the roll and with it the evidence that Agincourt was paid for in lives. You have to defend it.
+
+> *Revised `hint`:* Hold the crossing and keep the roll from the fire (STR · Athletics, DC 15).
+
+> *Original `passText`:* The agents fall. The roll survives.
+
+> *Revised `passText`:* They go down at the crossing. The roll survives, whole.
+
+> *Original `failText`:* The agents set fire to it. You salvage what you can.
+
+> *Revised `failText`:* They get a torch to it before you drive them off. You beat out the flames with your cloak; the outer leaf is scorched, but the names beneath it can still be read.
+
+
+### `shk_07_act5`
+
+> *Original `desc`:* Sweelinck takes the muster roll. 'This is what victory looks like when you count the cost,' he says. 'Henry's pride wanted to count only the French dead. But this roll counts everyone—the men who went and the men who came home changed, or did not come home. The archive holds both.' War and Loss Records opens. SHK COMPLETE.
+
+> *Revised `desc`:* In the Weimar archive, Archivus Sweelinck takes the muster roll. 'This is what victory looks like when someone counts the cost,' he says. 'The king wanted only the French dead counted. This roll counts everyone: the men who went, the men who came home changed, and the men who did not come home. The archive keeps all of them.'
+
+> *Revised `hint`:* Give Sweelinck the roll and what it counts (CHA · Persuasion, DC 12).
+
+> *Original `passText`:* The roll is shelved. The full cost of Agincourt is documented. SHK cycles are complete.
+
+> *Revised `passText`:* He opens a new heading: War and Loss Records. The roll is shelved, and the full cost of Agincourt is on record.
+
+> *Original `failText`:* The roll is filed.
+
+> *Revised `failText`:* He files it with the royal muster records.
 
 
 ---

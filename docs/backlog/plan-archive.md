@@ -19,6 +19,12 @@
 
 ---
 
+## Archived 2026-12-03 — §TEXT-15 (Shakespeare scenes off the Birka shore)
+
+### §TEXT-15 — ten Shakespeare scenes set in London and Venice trigger on the Birka shore (NEW 2026-12-03 during §TEXT-01, 🟡 move what has a node, as the user chose for §TEXT-10)
+
+- [x] ✅ SHIPPED 2026-12-03 `1c71c5d1` **§TEXT-15 — `shk_04`–`shk_07` acts 1–4 all trigger at `BK`; three of the four arcs belong where the map has a node.** Moved through `./bin/api put`: `shk_04_act1`–`3` (Iachimo's bracelet and Posthumus's man, in Britain) and `shk_07_act1`–`4` (the Agincourt muster roll, the king's men, the families on the road) → `LON`; `shk_06_act1`–`3` (Shylock's bond) → `VEN`. Each id occurs once in `play.html`; none carries a gate or pass flag. Read back from disk: all ten at their new nodes. Left at `BK`: `shk_05_act1`–`4` (Hamlet's letter; Elsinore has no node), rewritten to land at Birka off a ship from Elsinore. `check:walk` 46/46. Record: lab report §IV-AO.
+
 ## Archived 2026-12-03 — §TEXT-14 (Grettir's crossing at Reykjaness)
 
 ### §TEXT-14 — Grettir's swim from the Reykjaness shore triggers on the Birka shore (NEW 2026-12-03 during §TEXT-01, 🟡 move it, as the user chose for §TEXT-10)
