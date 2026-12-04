@@ -220,8 +220,8 @@ draft that added deltas by hand was wrong on four rows.
 
 | Measure | Start of day | Now |
 |---|---:|---:|
-| Arcs through the pass | 0 | 202 (+10 ADA titles) |
-| Fields written by textpack | 0 | 3,058 (sum of the apply receipts) |
+| Arcs through the pass | 0 | 211 (+10 ADA titles) |
+| Fields written by textpack | 0 | 3,179 (sum of the apply receipts) |
 | Quests | 2,853 | 2,723 (130 twins retired: §TEXT-03 65, §TEXT-05 65) |
 | Arcs (textpack rule) | 2,703 (old rule) | 644 |
 | Quests with DC in `desc` | 267 | **0** (162 by rewrite, 105 retired with the twins) |
@@ -1556,6 +1556,47 @@ $ npm run check:walk --prefix src -- --jobs 1                       ✓ 46/46 (b
 ```
 
 The fields in full are in Appendix AH.
+
+### IV-AP. Forty-first pass — Shakespeare, `shk6`–`shk14`; the book complete (2026-12-03)
+
+The second `shk` family: nine three-act cycles, each a document taken from Egil Thorvaldsen at the
+Birka landing, placed by Marta at Visby, and categorised by Ulrich von Gessert in the scholars'
+quarter. The plays behind them: *Henry VIII* (the cardinal's inventory sent to the wrong reader),
+*Macbeth* (the stained warrant), *The Merry Wives of Windsor* (the identical letters), *Othello* (the
+handkerchief), *Pericles* (the ship returned), *Romeo and Juliet* (the letter held in quarantine),
+*Twelfth Night* (the forged instruction), *The Winter's Tale* (the unfinished tale), *Venus and Adonis*
+(the anemone). 27 quests, **108 fields**: 27 hints, 27 `desc`, 27 `passText`, 27 `failText`. The
+givers are the arcs' own: no §TEXT-11 work. No node moves: every act triggers where its text is set
+(`VBY` is the Broken Tooth, so Marta now meets you there).
+
+**Fails that were instructions.** Every act's pass flag gates the next, and a fail writes nothing, so
+the act is retried. Nearly every `failText` was the designer's answer for the retry ("Propose a
+test: wax composition…", "Narrow it: The Self-Authored Ruin…", "Give him one word first…"). Each is now
+what went wrong, with the way back implied and the answer left to the `passText` (P6).
+
+**Labels.** "Quest complete." closed eight act-3 `passText`s, and `shk14_act3` closed "The
+Shakespeare archive is complete." Out (D27). The receipts ran Fifth to Eighth, then Tenth to
+Fourteenth, with no first four and no ninth anywhere; they are plain text, not items, so each is
+now "Ulrich's receipt" and the last "Ulrich's last receipt".
+
+**As written, one wording change.** `shk6_act2` had Marta date the seal to "1527-1529 production" in
+1367. The arc's joke (a cardinal's inventory from a later reign) stays; the dates a clerk could not
+know are out, and the format is "known from three copies at Hamburg and Bruges".
+
+**Found on the path: four Dante deliveries.** `flr_08_act5`–`flr_11_act5` still carried
+`failText` "N/A — delivery act.", hints in the old skill-less form `(CHA, DC 12)`, `desc`s opening on
+"Weimar Archive, late afternoon.", and `flr_11_act5` closed "Quest complete." and quoted the last line
+of the *Paradiso* in translation. All in the same pass's scope, so fixed here: 13 fields, the fail
+now the wrong drawer as in ADA, the line paraphrased.
+
+```
+$ ./bin/api textpack apply build/textpack/shk-b.edit.txt            ✓ written 108 · autoSaved
+$ ./bin/api textpack apply build/textpack/flr-fix.edit.txt          ✓ written 13 · autoSaved
+$ npm run check:walk --prefix src -- --jobs 1                       ✓ 46/46 (badge 40,549 → 40,576 first)
+```
+
+The Shakespeare book is complete: all 47 `shk` quests carry a hint. The fields in full are in
+Appendix AI.
 
 ## V. Considerations
 
@@ -12557,6 +12598,534 @@ Every changed field, original then revised. A `hint` had no original.
 > *Original `failText`:* The roll is filed.
 
 > *Revised `failText`:* He files it with the royal muster records.
+
+108
+## Appendix AI — forty-first pass, Shakespeare `shk6`–`shk14`
+
+Every changed field, original then revised. A `hint` had no original.
+
+### `shk6_act1`
+
+> *Original `desc`:* Egil Thorvaldsen, a Birka wool factor with Hanseatic connections, has a hand-copied list of English ecclesiastical goods in Latin from a Hamburg contact. He doesn't read Latin. He wants to know if it has resale value. He is suspicious of scholars.
+
+> *Revised `desc`:* On the Birka landing, Egil Thorvaldsen, a wool factor with Hanseatic connections, has a hand-copied Latin list of English church plate, sent on by a contact in Hamburg. He cannot read Latin and wants to know whether it will sell. He does not trust scholars.
+
+> *Revised `hint`:* Persuade Egil to let the list out of his sight (CHA · Persuasion, DC 14).
+
+> *Original `passText`:* He lets you take the document to an archivist for the morning. You receive the Inventory Document. Return it by prime.
+
+> *Revised `passText`:* He lets you take it to an archive for the morning, on condition it is back by prime. You receive the Inventory Document.
+
+> *Original `failText`:* He won't let it leave the room. Examine it at his table while he watches — note the inventory format, cardinal's seal impression, English plate nomenclature. Ask if you can copy three lines.
+
+> *Revised `failText`:* He will not let it leave the room, and watches you over his ledger while you look. You have the format, a cardinal's seal impression and the names of the plate in your head, but nothing in your hand. He may be easier tomorrow.
+
+
+### `shk6_act2`
+
+> *Original `desc`:* Marta, Flemish intake clerk at the Visby Hansa archive, cross-references the document against Continental copies of English ecclesiastical records. She finds a matching format class — English cardinal inventories, 1520s, three copies held in Hamburg and Bruges. She wants to know how you obtained it.
+
+> *Revised `desc`:* At the Broken Tooth in Visby, Marta, the Flemish intake clerk of the Hansa archive, sets the list against continental copies of English church records. She finds its kind: a cardinal's household inventory, a form known from three copies held at Hamburg and Bruges. She wants to know how you came by it.
+
+> *Revised `hint`:* Show Marta where the list sits among the known copies (INT · History, DC 13).
+
+> *Original `passText`:* She logs it: English cardinal inventory, format class confirmed, seal impression consistent with 1527-1529 production. You receive Marta's Format Note.
+
+> *Revised `passText`:* She logs it: English cardinal's inventory, format confirmed, seal impression consistent with the known copies. You receive Marta's Format Note.
+
+> *Original `failText`:* She can confirm format, not authenticity. Request she note the format class match in her log — not as proof, but as a reference point for the Weimar archive to work from.
+
+> *Revised `failText`:* She will confirm the format but not the authenticity, and she will not write even that until you can say how the list reached Hamburg.
+
+
+### `shk6_act3`
+
+> *Original `desc`:* Ulrich von Gessert reads the inventory and Marta's format note. The list is of a man who had everything. Then it went to the wrong address. He asks: what category does this belong in?
+
+> *Revised `desc`:* In the scholars' quarter, Ulrich von Gessert reads the inventory and Marta's note. It is the list of a man who had everything, and it went to the wrong address, into the hands of the one reader who should never have seen it. He asks what category it belongs in.
+
+> *Revised `hint`:* Give Ulrich the category for a ruin the victim wrote himself (INT · History, DC 12).
+
+> *Original `passText`:* He stamps it. Logged: self-authored document, misdirected to unintended reader, fatal revelation. You receive Ulrich's Fifth Receipt. Quest complete.
+
+> *Revised `passText`:* You call it the self-authored ruin: a document its own victim compiled, never meant as a weapon, made one by misdirection. He stamps it. You receive Ulrich's receipt.
+
+> *Original `failText`:* Too broad — covers all intercepted letters. Narrow it: The Self-Authored Ruin — documents the victim compiled, never intending them as weapons, which became weapons by misdirection.
+
+> *Revised `failText`:* 'Intercepted correspondence,' you say, and he shakes his head. That covers every opened letter in Christendom. What makes this one different is who wrote it.
+
+
+### `shk7_act1`
+
+> *Original `desc`:* Sigrid Ulfsdottir, a Birka archivist, has a sealed English property transfer recovered from a merchant ship — wax seal intact but stained dark red at the edge. She won't log it until she knows whether the stain is evidence of violence or a wax artifact.
+
+> *Revised `desc`:* On the Birka landing, Egil brings you to Sigrid Ulfsdottir, who keeps the landing's papers. She has a sealed English property transfer taken off a merchant ship. The seal is whole, but its edge is stained dark red, and she will not log it until she knows whether the stain is blood or a fault in the wax.
+
+> *Revised `hint`:* Read the stain at the seal's edge (INT · Investigation, DC 13).
+
+> *Original `passText`:* Mark consistent with accidental contamination at sealing. The document was sealed by someone with a wound on their hand. You receive the Stained Warrant.
+
+> *Revised `passText`:* The red is in the wax, not on it: it was there when the seal was pressed. Whoever sealed this had a wound on their hand. You receive the Stained Warrant.
+
+> *Original `failText`:* Cannot determine from visual inspection alone. Propose a test: wax composition reveals sealing temperature — blood-sealing requires body-warm wax, not ambient-cooled wax.
+
+> *Revised `failText`:* You cannot tell by looking. Sigrid puts it back in her chest; next time you will want to know whether the wax was body-warm when the stain went in.
+
+
+### `shk7_act2`
+
+> *Original `desc`:* Marta at the Visby Hansa archive: the warrant's chain of custody passes through a Scottish trading house, circa 1040s — the period of Macbeth's reign. If the house reappears under a new owner after 1057, the year of Macbeth's death, the document is from a period of violent transfer.
+
+> *Revised `desc`:* At the Broken Tooth in Visby, Marta, the Flemish intake clerk of the Hansa archive, follows the warrant's chain of custody. It passes through a Scottish trading house in the 1040s, the years of King Macbeth. If the house reappears under a new owner after 1057, the year he died, the warrant came out of a violent change of hands.
+
+> *Revised `hint`:* Trace the trading house across the year of the king's death (INT · History, DC 14).
+
+> *Original `passText`:* The trading house reappears in 1058 under a different family. The document is from the interregnum. The stain is from the transition. You receive Marta's Chain Note.
+
+> *Revised `passText`:* The house reappears in 1058 under another family. The warrant is from the interregnum, and the stain is from the transition. You receive Marta's Chain Note.
+
+> *Original `failText`:* Records too sparse for that period. Ask Marta to date the parchment by ink composition — Scottish ink formulas of this period are distinctive.
+
+> *Revised `failText`:* The records for those years are thin, and you find nothing. Marta suggests the ink itself might date the parchment, if you come back to it.
+
+
+### `shk7_act3`
+
+> *Original `desc`:* Ulrich von Gessert reads the warrant and Marta's chain note. The stain is not evidence of a crime — it is evidence of proximity to one. He asks how you classify an object that bears a mark from nearby violence without being itself the instrument or victim.
+
+> *Revised `desc`:* In the scholars' quarter, Ulrich von Gessert reads the warrant and Marta's note. The stain is not evidence of a crime, he says, but of nearness to one. He asks how you file a thing that carries a mark from violence close by without being the weapon or the victim.
+
+> *Revised `hint`:* Give Ulrich the category for guilt by nearness (INT · History, DC 12).
+
+> *Original `passText`:* Stamped and logged: legitimate document, contaminated by proximity to a political killing, permanently ambiguous. You receive Ulrich's Sixth Receipt. Quest complete.
+
+> *Revised `passText`:* You call it guilt by adjacency: a lawful document made at an unlawful hour and shadowed by it for good. He stamps it: legitimate, stained by nearness to a political killing, ambiguous for ever. You receive Ulrich's receipt.
+
+> *Original `failText`:* Too passive — covers any bloodstained parchment. Narrow it: Guilt by Adjacency — objects whose authenticity is permanently shadowed by what was happening when they were made, even if the making was legitimate.
+
+> *Revised `failText`:* 'Bloodstained parchment,' you say, and he sighs. Every butcher's bill is bloodstained. The point is what was happening in the next room.
+
+
+### `shk8_act1`
+
+> *Original `desc`:* Egil Thorvaldsen has found two letters in the correspondence archive — identical text, identical seal, different recipients, same hand, same week. The wool merchant who sent them never returned to Birka. He needs to know if this is a copying error, deliberate double-send, or forgery.
+
+> *Revised `desc`:* On the Birka landing, Egil has found two letters in the correspondence chest: the same text, the same seal, the same hand, the same week, sent to two different women. The wool merchant who sent them never came back to Birka. Egil wants to know if this is a copying slip, a deliberate double sending, or a forgery.
+
+> *Revised `hint`:* Compare the two letters' ink and hand (INT · Investigation, DC 13).
+
+> *Original `passText`:* Deliberate double-send confirmed: same hand, second letter written first with fresher ink. Two letters, one message, two recipients who met. You receive the Identical Letter Pair.
+
+> *Revised `passText`:* Deliberate: the same hand, and the second letter's ink is the fresher, so the copy was written first. One message, two recipients, and the recipients met. You receive the Identical Letter Pair.
+
+> *Original `failText`:* Cannot confirm intent from ink alone. Ask Egil whether both recipients acknowledged the letters in their own correspondence — if so, the sender received two replies and thought the plan worked until it didn't.
+
+> *Revised `failText`:* The ink will not tell you why. Egil wonders aloud whether either woman ever answered; if both did, the sender thought his plan was working right up until it wasn't.
+
+
+### `shk8_act2`
+
+> *Original `desc`:* Marta at the Visby archive has seen this form before — merchants sending identical letters of affection or promise to multiple recipients. The ruin came when recipients compared. She wants to know what harm category applies to documents whose harmlessness depended on recipients not knowing of each other.
+
+> *Revised `desc`:* At the Broken Tooth in Visby, Marta, the Flemish intake clerk of the Hansa archive, has seen this before: merchants sending the same letter of affection or promise to several women, harmless until the women compared them. She wants to know what harm the archive records when a letter's harmlessness depended on its readers never meeting.
+
+> *Revised `hint`:* Name the harm that comparison set loose (INT · History, DC 14).
+
+> *Original `passText`:* Logged: deliberate identical correspondence, assumption of recipient isolation, harm activated by comparison. You receive Marta's Comparison Note.
+
+> *Revised `passText`:* You put it to her that the injury is to uniqueness: each woman believed she alone was addressed. She logs it: deliberate identical correspondence, harm released by comparison. You receive Marta's Comparison Note.
+
+> *Original `failText`:* Too broad — covers all private letters made public. The injury is specifically to uniqueness: both recipients believed they were singularly addressed.
+
+> *Revised `failText`:* 'Private letters made public,' you offer, and she shakes her head. Nobody published anything. The women simply talked.
+
+
+### `shk8_act3`
+
+> *Original `desc`:* Ulrich von Gessert reads the letter pair and Marta's note. He asks: is the wrong in the sending, or in the words themselves — that language of uniqueness was used as a template? He wants an archivist's answer, not a philosopher's.
+
+> *Revised `desc`:* In the scholars' quarter, Ulrich von Gessert reads the letters and Marta's note. Is the wrong in the sending, he asks, or in the words, the language of a single love used as a template? He wants an archivist's answer, not a philosopher's.
+
+> *Revised `hint`:* Give Ulrich an archivist's category (INT · History, DC 12).
+
+> *Original `passText`:* Stamped. Logged: Identical Singular Address — form letters using the language of personal uniqueness, harm released upon comparison. You receive Ulrich's Seventh Receipt. Quest complete.
+
+> *Revised `passText`:* You give him one: Identical Singular Address, form letters written in the language of uniqueness, whose damage is released when they are compared. He stamps it. You receive Ulrich's receipt.
+
+> *Original `failText`:* Too philosophical. Give him an archivist's category: Identical Singular Address — form letters in the language of uniqueness, whose damage is released upon comparison.
+
+> *Revised `failText`:* You talk about sincerity for some time, and he stops you. 'That is a sermon. I need a shelf mark.'
+
+
+### `shk9_act1`
+
+> *Original `desc`:* Egil Thorvaldsen has a handkerchief — strawberry embroidery, Venetian silk — from a Genoese contact. The provenance note says: gift, evidence, prop, nothing. Four words, four different hands. He wants one word for what it is now.
+
+> *Revised `desc`:* On the Birka landing, Egil has a handkerchief from a Genoese contact: Venetian silk, embroidered with strawberries. Its provenance note reads gift, evidence, prop, nothing, four words in four different hands. He wants one word for what it is now.
+
+> *Revised `hint`:* Give Egil his one word and earn the chain (CHA · Persuasion, DC 13).
+
+> *Original `passText`:* He lets you trace the chain. You receive the Strawberry Handkerchief and its provenance record.
+
+> *Revised `passText`:* You tell him it is a record of what four people believed about the same cloth: a history of misreading. That satisfies him. He lets you trace the chain, and you receive the Strawberry Handkerchief and its provenance note.
+
+> *Original `failText`:* Give him one word first: it is a record of what four people believed about the same object — a history of misreading. Then ask to trace it.
+
+> *Revised `failText`:* You give him four words back, and he wanted one. He folds the handkerchief away until you can say it shorter.
+
+
+### `shk9_act2`
+
+> *Original `desc`:* Marta at the Visby archive: the object's provenance is not disputed, it is layered — each holder knew exactly how they acquired it, but the meaning changed at every transfer. She says that is not a provenance problem but a semiotic one. She wants to know if the archive can hold an object whose meaning is not fixed.
+
+> *Revised `desc`:* At the Broken Tooth in Visby, Marta, the Flemish intake clerk of the Hansa archive, says the handkerchief's provenance is not disputed but layered: every holder knew exactly how they came by it, and its meaning changed at every hand. That is not a provenance problem, she says, but a problem of meaning. Can the archive hold an object whose meaning will not stay still?
+
+> *Revised `hint`:* Show Marta the record is part of the object (INT · History, DC 14).
+
+> *Original `passText`:* She logs it: object with layered semiotic history, each transfer redefining documentary significance. You receive Marta's Chain Interpretation.
+
+> *Revised `passText`:* You ask her what the handkerchief is without its record: a square of silk. Every reading is part of its history. She logs it: object with a layered history, each transfer changing what it documents. You receive Marta's Chain Interpretation.
+
+> *Original `failText`:* She says the record is a description, not an artifact. Argue back: without the record, what is the handkerchief? Each interpretation is part of the object's history. The record is inseparable from the cloth.
+
+> *Revised `failText`:* She holds that the record is a description and the cloth is the artifact, and you cannot yet show her why they cannot be filed apart.
+
+
+### `shk9_act3`
+
+> *Original `desc`:* Ulrich von Gessert reads the provenance: gift, evidence, prop, nothing. He says these four words are not descriptions of the object — they are descriptions of what four people needed it to be. He wants one archival category that covers all four.
+
+> *Revised `desc`:* In the scholars' quarter, Ulrich von Gessert reads the note: gift, evidence, prop, nothing. These four words, he says, do not describe the cloth. They describe what four people needed it to be. He wants one category that holds all four.
+
+> *Revised `hint`:* Give Ulrich the category for a cloth that carried meaning (INT · History, DC 12).
+
+> *Original `passText`:* Stamped. Logged: meaning-bearing vessel, meaning accumulated through chain of misreading, provenance record is primary artifact. You receive Ulrich's Eighth Receipt. Quest complete.
+
+> *Revised `passText`:* You call it a meaning-bearing vessel: an object that gathered and passed on meaning through use, whose provenance is itself the archive. He stamps it. You receive Ulrich's receipt.
+
+> *Original `failText`:* Too abstract. Name what the object did: The Meaning-Bearing Vessel — an object that accumulated and transmitted meaning through use, where the provenance chain is itself the archive.
+
+> *Revised `failText`:* 'Contested object,' you say. He frowns. Nobody contested it; every one of them was certain. Try again from what the cloth did.
+
+
+### `shk10_act1`
+
+> *Original `desc`:* Egil Thorvaldsen has a restoration certificate: a ship lost at sea four years ago returned to Gotland harbor with cargo intact. His archive already holds the loss record, insurance settlement, and death declarations for the crew. He cannot file a return-of-the-lost without creating a legal impossibility.
+
+> *Revised `desc`:* On the Birka landing, Egil has a restoration certificate: a ship lost at sea four years ago has come back into Gotland harbour with its cargo whole. His archive already holds the loss record, the insurance settlement and the crew's death declarations. He cannot file a return of the lost without filing an impossibility.
+
+> *Revised `hint`:* Find a way to file both the loss and the return (INT · Investigation, DC 13).
+
+> *Original `passText`:* Both records are logged, cross-referenced: the loss record accurate at time of filing, the restoration certificate superseding but not erasing it. You receive the Restoration Certificate.
+
+> *Revised `passText`:* Both are logged and cross-referenced: the loss record true when it was filed, the certificate superseding it without erasing it. You receive the Restoration Certificate.
+
+> *Original `failText`:* Propose a separate section for restored presumed losses — original record remains in the loss register, certificate files separately with a link between them.
+
+> *Revised `failText`:* Every way you try it, one record makes the other false. Egil suggests a separate register for losses that came back, if you can make it hold.
+
+
+### `shk10_act2`
+
+> *Original `desc`:* Marta at the Visby archive: three crew members were declared dead, estates settled. One survived and has returned. The death declaration cannot simply be corrected — it was filed under oath. She needs to know how to restore a living man's legal status when his death was never confirmed by a body.
+
+> *Revised `desc`:* At the Broken Tooth in Visby, Marta, the Flemish intake clerk of the Hansa archive, has a harder case. Three of the crew were declared dead and their estates settled. One has come home. The declaration was sworn on oath and cannot simply be corrected. How do you give a living man back his legal standing when his death was never proved by a body?
+
+> *Revised `hint`:* Restore the man without unsaying the oath (INT · History, DC 14).
+
+> *Original `passText`:* Filed as a supersession pair: Certificate of Confirmed Living Status filed against the death declaration. You receive Marta's Supersession Note.
+
+> *Revised `passText`:* You propose a Certificate of Confirmed Living Status, filed against the death declaration and superseding it, noting that the death was presumed and never witnessed. She files the pair. You receive Marta's Supersession Note.
+
+> *Original `failText`:* The declaration cannot be amended. File instead a Certificate of Confirmed Living Status that supersedes the presumed-death declaration, noting the presumption was never confirmed by body or witness.
+
+> *Revised `failText`:* You try to amend the declaration, and she stops you: an oath cannot be amended. Something has to sit beside it instead.
+
+
+### `shk10_act3`
+
+> *Original `desc`:* Ulrich von Gessert reads the restoration certificate and Marta's supersession note. The archive now holds a ship as both lost and returned, and a man as both dead and living. He asks for the category: what do you call a record that is accurate and superseded at the same time?
+
+> *Revised `desc`:* In the scholars' quarter, Ulrich von Gessert reads the certificate and Marta's note. The archive now holds a ship both lost and returned, and a man both dead and living. He asks what you call a record that is accurate and superseded at once.
+
+> *Revised `hint`:* Give Ulrich the category for a true record overtaken (INT · History, DC 12).
+
+> *Original `passText`:* Stamped. Logged: Superseded Accurate Record — document correct when filed, made obsolete by subsequent event without being made false, both states archived in sequence. You receive Ulrich's Tenth Receipt. Quest complete.
+
+> *Revised `passText`:* You call it a superseded accurate record: correct when filed, made obsolete by later events without being made false, both states kept in order. He stamps it. You receive Ulrich's receipt.
+
+> *Original `failText`:* Too broad. Narrow it to the specific restoration case: Restored Loss Record — original loss record preserved, authenticated return filed alongside it, both states real and sequential.
+
+> *Revised `failText`:* 'Corrected record,' you say, and he will not have it. Nothing was wrong. Start again from the ship.
+
+
+### `shk11_act1`
+
+> *Original `desc`:* Egil Thorvaldsen has a quarantine hold notice from Visby, 1367. A letter was held for forty days under plague quarantine; the carrier died; the letter was never claimed. The hold notice is the only surviving document. He does not know how to file a record of a document that no longer exists.
+
+> *Revised `desc`:* On the Birka landing, Egil has a quarantine hold notice from Visby, this year's. A letter was held forty days under plague quarantine; its carrier died; it was never claimed. The notice is all that survives. He does not know how to file a record of a document that no longer exists.
+
+> *Revised `hint`:* Find how to file the notice in its own right (INT · Investigation, DC 13).
+
+> *Original `passText`:* Logged as its own document: record of a letter's detention and non-delivery. The hold notice is primary; the detained letter is the absent referent. You receive the Quarantine Hold Notice.
+
+> *Revised `passText`:* You log it as a document of its own: the record of a letter's detention and non-delivery. The notice is primary; the letter is what it points to. You receive the Quarantine Hold Notice.
+
+> *Original `failText`:* File the hold notice in public health records with a cross-reference to an unresolved document inquiry — the archive holds what existed, not what was absent.
+
+> *Revised `failText`:* You keep trying to file the missing letter, and there is no letter. Egil points out that the archive can only hold what was there.
+
+
+### `shk11_act2`
+
+> *Original `desc`:* Marta at the Visby archive issued this hold notice herself. The carrier was a Franciscan friar from Mantua with a physician-sealed letter. The quarantine was lawful per 1349 ordinances. She wants to know: is the archive responsible for consequences that followed from the hold?
+
+> *Revised `desc`:* At the Broken Tooth in Visby, Marta, the Flemish intake clerk of the Hansa archive, issued the hold notice herself. The carrier was a Franciscan friar from Mantua with a letter under a physician's seal, and the quarantine was lawful under the ordinances of 1349. She wants to know whether the archive answers for what followed from the hold.
+
+> *Revised `hint`:* Answer Marta on where the archive's duty ends (INT · Religion, DC 14).
+
+> *Original `passText`:* She adds a note: quarantine held per ordinance, consequences unknown and outside archive scope. You receive Marta's Liability Note.
+
+> *Revised `passText`:* You tell her the archive records the act, not its consequences. She adds a note: quarantine held by ordinance; what followed is unknown and outside the archive. You receive Marta's Liability Note.
+
+> *Original `failText`:* The archive records the act, not its consequences. Consequences belong to the history of what was not received; the archive holds only what was present and processed.
+
+> *Revised `failText`:* You hesitate, and she reads the hesitation as a yes. She will not write the note until you can tell her plainly what the archive holds and what it does not.
+
+
+### `shk11_act3`
+
+> *Original `desc`:* Ulrich von Gessert reads the hold notice and liability note. A document held under lawful temporary authority, whose detention outlasted the need for it through carrier death — not suppressed, not lost, not destroyed, simply stopped being needed while still under lawful hold. He wants the category.
+
+> *Revised `desc`:* In the scholars' quarter, Ulrich von Gessert reads the notice and Marta's note. A letter held under lawful authority, whose holding outlasted its use when the carrier died: not suppressed, not lost, not destroyed. It simply stopped being needed while it was still held. He wants the category.
+
+> *Revised `hint`:* Give Ulrich the category for a letter that came too late (INT · History, DC 12).
+
+> *Original `passText`:* Stamped. Logged: document of obsolete urgency — detained under lawful quarantine, lapsed into irrelevance through carrier death and resolution of the original need. You receive Ulrich's Eleventh Receipt. Quest complete.
+
+> *Revised `passText`:* You call it a document of obsolete urgency: held at the moment it was most needed, released into a world that no longer required it. He stamps it. You receive Ulrich's receipt.
+
+> *Original `failText`:* The essential quality: not suppressed, not lost — simply stopped being needed while under lawful hold. Category: Document of Obsolete Urgency — detained at the moment of greatest need, released into a world that no longer required it.
+
+> *Revised `failText`:* 'Suppressed correspondence,' you say. He shakes his head. Nobody suppressed it. The law worked, and that is the point.
+
+
+### `shk12_act1`
+
+> *Original `desc`:* Egil Thorvaldsen has a household instruction letter directing an officer to wear specific colors and present himself as a suitor. The officer complied, was ridiculed, and claims he was deceived. Egil has the letter and the defense. He needs to know: genuine eccentric instruction or forgery?
+
+> *Revised `desc`:* On the Birka landing, Egil has a household letter instructing a steward to wear particular colours and present himself as a suitor to his mistress. The steward obeyed, was laughed at, and says he was deceived. Egil has the letter and the steward's defence, and wants to know whether it is a genuine, eccentric instruction or a forgery.
+
+> *Revised `hint`:* Test the hand and the seal (INT · Investigation, DC 14).
+
+> *Original `passText`:* Forgery confirmed: pen pressure inconsistent with the author's natural hand, wax seal shows double impression from reuse. You receive the Forged Instruction Letter.
+
+> *Revised `passText`:* A forgery: the pen pressure is not the mistress's natural hand, and the seal shows a double impression where it was reused. You receive the Forged Instruction Letter.
+
+> *Original `failText`:* Cannot confirm by handwriting alone without comparison. Request examples of the mistress's genuine correspondence from the same period for direct comparison.
+
+> *Revised `failText`:* Without her real letters to compare, the hand proves nothing. Egil says he can ask the household for some.
+
+
+### `shk12_act2`
+
+> *Original `desc`:* Marta at the Visby archive holds forgeries for financial gain but not for social manipulation. The harm here was behavioral: the target did exactly what the letter said and was publicly humiliated. She needs a category for a forgery whose purpose was humiliation rather than property.
+
+> *Revised `desc`:* At the Broken Tooth in Visby, Marta, the Flemish intake clerk of the Hansa archive, holds forgeries made for gain, but none made to manipulate. Here the harm was in behaviour: the steward did exactly what the letter said and was humiliated in public. She needs a category for a forgery whose purpose was humiliation, not property.
+
+> *Revised `hint`:* Name what the forgery made the steward do (INT · History, DC 13).
+
+> *Original `passText`:* Logged: forgery for behavioral compliance — impersonated authority to compel specific acts, harm is the performance of those acts in public. You receive Marta's Compliance Note.
+
+> *Revised `passText`:* You call it a forgery for compliance: false authority used to compel certain acts, the harm being the acts performed in public. She logs it. You receive Marta's Compliance Note.
+
+> *Original `failText`:* Behavioral harm is not archival on its own. Reframe: the document is the instrument of an assault on the officer's dignity conducted through paperwork — the assault is documented here.
+
+> *Revised `failText`:* She says behaviour is not an archive's business, and you cannot yet show her that the paper itself was the assault.
+
+
+### `shk12_act3`
+
+> *Original `desc`:* Ulrich von Gessert: this forgery did not misrepresent a past fact — it generated a future compliance. The document created reality rather than falsifying it. The target's obedience was the weapon. He wants the category for a false document whose function is not to lie about the past but to manufacture acts in the present.
+
+> *Revised `desc`:* In the scholars' quarter, Ulrich von Gessert says this forgery did not lie about the past. It produced obedience in the present: the document made something happen rather than falsifying something that had. The steward's obedience was the weapon. He wants the category.
+
+> *Revised `hint`:* Give Ulrich the category for a forgery that compels (INT · History, DC 12).
+
+> *Original `passText`:* Stamped. Logged: performative forgery — false document that generates compliance, target's obedience is the instrument of harm. You receive Ulrich's Twelfth Receipt. Quest complete.
+
+> *Revised `passText`:* You call it a performative forgery: a false document that produces compliance, the target's obedience the instrument of harm. He stamps it. You receive Ulrich's receipt.
+
+> *Original `failText`:* Too broad. Narrow it: the specific case where the target's compliance constitutes the harm. Category: Compelled Performance — forgery designed so that the target's obedience is itself the weapon.
+
+> *Revised `failText`:* 'Malicious forgery,' you say, and he waves it off. They all are. This one worked by being obeyed.
+
+
+### `shk13_act1`
+
+> *Original `desc`:* Egil Thorvaldsen has a parchment fragment: a single sentence in a child's hand, unfinished, followed by the same sentence copied in an adult's hand, then nothing. No title, date, or name. He cannot file it as a letter, deed, or record. He needs a category.
+
+> *Revised `desc`:* On the Birka landing, Egil has a scrap of parchment: one sentence in a child's hand, unfinished, then the same sentence copied in an adult's hand, then nothing. No title, no date, no name. It is not a letter, a deed or a record, and he needs a category.
+
+> *Revised `hint`:* Find what kind of thing the fragment is (INT · Investigation, DC 12).
+
+> *Original `passText`:* Logged as a curiosity: narrative fragment, single sentence preserved, ending unknown. You receive the Tale Fragment.
+
+> *Revised `passText`:* You log it as a curiosity: a story's opening, one sentence kept, its ending unknown. You receive the Tale Fragment.
+
+> *Original `failText`:* File it as a curiosity document — objects whose category is their incompleteness. The value is not the content but the cut-off at the opening.
+
+> *Revised `failText`:* You look for what is missing, and that is the wrong question. The value is not in the content but in where it stops.
+
+
+### `shk13_act2`
+
+> *Original `desc`:* Marta at the Visby archive holds incomplete documents but those are damaged. This document is not damaged — it stops intentionally. The adult hand copied the child's opening deliberately and then stopped. She needs to distinguish an intentionally incomplete document from a damaged one.
+
+> *Revised `desc`:* At the Broken Tooth in Visby, Marta, the Flemish intake clerk of the Hansa archive, holds incomplete documents, but they are damaged. This one is not damaged: it stops on purpose. The adult hand copied the child's opening with care and then stopped. She needs to tell a document left incomplete on purpose from a damaged one.
+
+> *Revised `hint`:* Read the copying hand for why it stopped (INT · Investigation, DC 13).
+
+> *Original `passText`:* Noted: intentionally preserved narrative fragment — adult hand clean, no evidence of interruption, curation not damage. You receive Marta's Fragment Note.
+
+> *Revised `passText`:* The adult hand is clean and steady, with no sign of interruption. It was kept, not broken off. She notes it: an opening deliberately preserved. You receive Marta's Fragment Note.
+
+> *Original `failText`:* Curation and damage look the same from the archive. Examine whether the copying hand shows trauma — shaking lines, irregular pressure — which would indicate inability rather than unwillingness to continue.
+
+> *Revised `failText`:* You cannot tell from the page whether the copier would not go on or could not. A shaking line would say could not; you have not looked closely enough to know.
+
+
+### `shk13_act3`
+
+> *Original `desc`:* Ulrich von Gessert: this is the only document in his archive that is complete precisely because it is incomplete. The tale was never meant to have an ending here — the document's completeness is its opening. The double hand is evidence: someone made a clean copy of an unfinished sentence, committing to the incompleteness as the form.
+
+> *Revised `desc`:* In the scholars' quarter, Ulrich von Gessert says this is the only thing in his archive that is complete because it is incomplete. The story was never meant to end here. Someone made a clean copy of an unfinished sentence, and so chose the incompleteness as its form.
+
+> *Revised `hint`:* Show Ulrich how the double hand proves the choice (INT · History, DC 11).
+
+> *Original `passText`:* Stamped. Logged: preserved opening — narrative fragment conserved in its incomplete state by a subsequent hand; incompleteness is the document's intentional form. You receive Ulrich's Thirteenth Receipt. Quest complete.
+
+> *Revised `passText`:* You point to the double hand: no one makes a fair copy of a sentence by accident. He stamps it: a preserved opening, kept unfinished by a later hand. You receive Ulrich's receipt.
+
+> *Original `failText`:* How do we know it was preserved rather than simply never finished? The double hand is the evidence — copying an unfinished sentence committed to the incompleteness as intentional form.
+
+> *Revised `failText`:* He asks how you know it was kept rather than simply never finished, and you do not have the answer yet. It is on the page, in the second hand.
+
+
+### `shk14_act1`
+
+> *Original `desc`:* Egil Thorvaldsen has a pressed anemone found between the pages of a water-damaged register. The register is unreadable. Only one annotation beside the flower survives: 'gathered at the moment of identification.' He needs to know what category a pressed flower belongs in and whether it qualifies as a document.
+
+> *Revised `desc`:* On the Birka landing, Egil has a pressed anemone found between the pages of a water-ruined register. The register cannot be read. Beside the flower one note survives: 'gathered at the moment of recognition.' He needs to know where a pressed flower belongs, and whether it is a document at all.
+
+> *Revised `hint`:* Decide which part is the document (INT · Nature, DC 12).
+
+> *Original `passText`:* Filed: annotation as document, flower as preserved material supplement. You receive the Pressed Anemone.
+
+> *Revised `passText`:* You file the note as the document and the flower as its material supplement. You receive the Pressed Anemone.
+
+> *Original `failText`:* He cannot file a flower. File the annotation alone as a record of an unknown grief event, with the flower preserved as material accompaniment in a physical envelope.
+
+> *Revised `failText`:* He cannot file a flower, and you have not yet found a way to say what else it is. The note beside it may be the way in.
+
+
+### `shk14_act2`
+
+> *Original `desc`:* Marta at the Visby archive: this annotation survives without its primary document. She wants to know: is the annotation a primary document in its own right, or is it permanently incomplete? She distinguishes botanical supplements that accompany surviving documents from this orphaned one.
+
+> *Revised `desc`:* At the Broken Tooth in Visby, Marta, the Flemish intake clerk of the Hansa archive, says the note has outlived the document it belonged to. Is it a document in its own right, or forever incomplete? She keeps botanical supplements that travel with surviving records, but this one is orphaned.
+
+> *Revised `hint`:* Tell an orphaned supplement from a fragment (INT · History, DC 13).
+
+> *Original `passText`:* Logged: orphaned botanical supplement — annotation complete, primary document absent, flower preserved as material evidence of unknown loss. You receive Marta's Orphan Note.
+
+> *Revised `passText`:* You put it to her that a fragment is part of a larger whole, while an orphaned supplement is whole and has only lost its context. She logs it: orphaned botanical supplement, the note complete, the record gone. You receive Marta's Orphan Note.
+
+> *Original `failText`:* An orphaned annotation is just a fragment. Distinguish: a fragment is part of a larger whole; an orphaned supplement is complete in itself, it simply lacks context. The context is lost; the supplement is whole.
+
+> *Revised `failText`:* She calls it a fragment, and you cannot yet say why it is not.
+
+
+### `shk14_act3`
+
+> *Original `desc`:* Ulrich von Gessert holds the anemone. He says every archive has objects like this — things preserved because the person who kept them could not throw them away, surviving their context through the weight of grief alone. He wants to know what the archive owes an object like this.
+
+> *Revised `desc`:* In the scholars' quarter, Ulrich von Gessert holds the anemone. Every archive has things like this, he says: kept because the person who kept them could not throw them away, outliving their context by the weight of grief alone. He wants to know what the archive owes such a thing.
+
+> *Revised `hint`:* Tell Ulrich what the archive owes the flower (INT · History, DC 11).
+
+> *Original `passText`:* Stamped gently. Logged: grief-preserved botanical object — orphaned supplement to an unknown mourning record, kept by deliberate act whose motivation was presence at loss rather than evidentiary value. You receive Ulrich's Fourteenth Receipt. The Shakespeare archive is complete.
+
+> *Revised `passText`:* You tell him the keeping is the document: someone chose to keep it, not as evidence but to be present at a loss. He stamps it, gently: grief-kept botanical object, orphaned supplement to an unknown mourning. You receive Ulrich's last receipt.
+
+> *Original `failText`:* Grief is not an archival category. Reframe: the object was kept deliberately — someone chose to keep it. That choice is the document. Category: Object of Deliberate Preservation — kept not for evidence but for presence at a significant moment.
+
+> *Revised `failText`:* 'Grief is not a category,' he says, and he is right. But someone chose to keep the flower, and that choice can be filed.
+
+### The four Dante deliveries
+
+### `flr_08_act5`
+
+> *Original `desc`:* Weimar Archive, late afternoon. The three documents are laid out left to right: the folio, Fra Simeone's two authentication notes, Giacomo's analysis. Sweelinck reads without speaking for four minutes. Then: 'Giusto.' He sets the folio down. 'One word. Someone — Giacomo says a Beatrician glossator — endorsed the crossing as just. Not permitted. Not documented. Just.' He is quiet for a moment. 'Phlegyas ran the ferry. He recorded what he saw. And someone else came back and wrote just in the margin. That person was making a theological claim in a ferryman's operational record.' He picks up his pen. 'The ferryman counted. The endorser judged. The archive holds both.'
+
+> *Revised `desc`:* In the Weimar archive in the late afternoon, the three documents are laid out left to right: the folio, Fra Simeone's two authentication notes, Giacomo's analysis. Sweelinck reads without speaking for four minutes. Then: 'Giusto.' He sets the folio down. 'One word. Someone — Giacomo says a Beatrician glossator — endorsed the crossing as just. Not permitted. Not documented. Just.' He is quiet for a moment. 'Phlegyas ran the ferry. He recorded what he saw. And someone else came back and wrote just in the margin. That person was making a theological claim in a ferryman's operational record.' He picks up his pen. 'The ferryman counted. The endorser judged. The archive holds both.'
+
+> *Original `hint`:* Account to Sweelinck for the folio and both hands (CHA, DC 12).
+
+> *Revised `hint`:* Account to Sweelinck for the folio and both hands (CHA · Persuasion, DC 12).
+
+> *Original `failText`:* N/A — delivery act.
+
+> *Revised `failText`:* Sweelinck files the folio with the ferry's operating records and does not mention the margin. The word 'just' goes onto the shelf unread, until you can show him why it matters.
+
+
+### `flr_09_act5`
+
+> *Original `desc`:* Weimar Archive, late afternoon. Four documents in sequence. Sweelinck reads each one and turns it face-down when finished. When all four are face-down, he sits still for a moment before writing. 'The sword was iron mixed with plumbum caeleste.' He sets Caterina's pages down. 'She thinks the source had experiential knowledge. I think she is right.' He is quiet for a moment. 'The poem describes the gate. The folio describes the procedure the poem implies but does not state. Bartolo kept it sealed for twenty-three years because the pilgrim asked him to.' He picks up his pen. 'First entry. The Gate of Purgatory — Procedural Record of the 1301 Intake, Source: Experiential. Every intake procedure leaves a record. This is the record.'
+
+> *Revised `desc`:* In the Weimar archive in the late afternoon, four documents lie in sequence. Sweelinck reads each one and turns it face-down when finished. When all four are face-down, he sits still for a moment before writing. 'The sword was iron mixed with plumbum caeleste.' He sets Caterina's pages down. 'She thinks the source had experiential knowledge. I think she is right.' He is quiet for a moment. 'The poem describes the gate. The folio describes the procedure the poem implies but does not state. Bartolo kept it sealed for twenty-three years because the pilgrim asked him to.' He picks up his pen. 'First entry. The Gate of Purgatory — Procedural Record of the 1301 Intake, Source: Experiential. Every intake procedure leaves a record. This is the record.'
+
+> *Original `hint`:* Account to Sweelinck for the folio and its witnesses (CHA, DC 12).
+
+> *Revised `hint`:* Account to Sweelinck for the folio and its witnesses (CHA · Persuasion, DC 12).
+
+> *Original `failText`:* N/A — delivery act.
+
+> *Revised `failText`:* Sweelinck files the folio among the poem's commentaries, as interpretation, not procedure. Bartolo's twenty-three years of silence go unrecorded, until you can account for them.
+
+
+### `flr_10_act5`
+
+> *Original `desc`:* Weimar Archive, morning. Sweelinck examines the vellum first, before reading the letter. He touches it once with his fingertip, then removes his hand and reads. 'The double wave on the seal. White and gold.' He reads the two-column entry slowly. 'What was erased. What was restored.' He sets the letter down. 'Matilda tends the garden. She keeps the garden's records. This is the only record I have seen that describes what she records.' He reads Fra Pietro's analysis, then Ser Taddeo's. 'The author knew the Augustinian tradition. He organized his transcription using its vocabulary because that was the vocabulary that fit. He was not performing erudition; he was using the most precise framework available.' He picks up his pen. 'The garden has records. Someone should have expected that.'
+
+> *Revised `desc`:* In the Weimar archive in the morning, Sweelinck examines the vellum first, before reading the letter. He touches it once with his fingertip, then removes his hand and reads. 'The double wave on the seal. White and gold.' He reads the two-column entry slowly. 'What was erased. What was restored.' He sets the letter down. 'Matilda tends the garden. She keeps the garden's records. This is the only record I have seen that describes what she records.' He reads Fra Pietro's analysis, then Ser Taddeo's. 'The author knew the Augustinian tradition. He organized his transcription using its vocabulary because that was the vocabulary that fit. He was not performing erudition; he was using the most precise framework available.' He picks up his pen. 'The garden has records. Someone should have expected that.'
+
+> *Original `hint`:* Account to Sweelinck for the letter and its four witnesses (CHA, DC 12).
+
+> *Revised `hint`:* Account to Sweelinck for the letter and its four witnesses (CHA · Persuasion, DC 12).
+
+> *Original `failText`:* N/A — delivery act.
+
+> *Revised `failText`:* Sweelinck files the letter under allegory. Matilda's two columns, what was erased and what was restored, sit in the wrong drawer until you can show him they are a registry.
+
+
+### `flr_11_act5`
+
+> *Original `desc`:* Weimar Archive, afternoon. Sweelinck opens the register to the last entry first. He reads: mortuus est. He closes the register and sits with it in his hands for a moment before opening it to the first page. He reads the register front to back. Then Fra Domenico's cipher identification. Then the White exile network letter. Then Ser Bartolomeo's comparative annotation in full. 'Twelve of fourteen predictions confirmed in the register. The registrant knew about the prophecy. He did not record it; he recorded its fulfillment. He watched what was promised come true, year by year, and he wrote it down. Not because it proved anything about the afterlife. Because it was accurate. And accuracy, to a notary, is a form of respect.' He picks up his pen. 'The Love that moves the sun and the other stars also, apparently, keeps accurate records.'
+
+> *Revised `desc`:* In the Weimar archive in the afternoon, Sweelinck opens the register to the last entry first. He reads: mortuus est. He closes the register and sits with it in his hands for a moment before opening it to the first page. He reads the register front to back. Then Fra Domenico's cipher identification. Then the White exile network letter. Then Ser Bartolomeo's comparative annotation in full. 'Twelve of fourteen predictions confirmed in the register. The registrant knew about the prophecy. He did not record it; he recorded its fulfillment. He watched what was promised come true, year by year, and he wrote it down. Not because it proved anything about the afterlife. Because it was accurate. And accuracy, to a notary, is a form of respect.' He picks up his pen. 'The love that turns the sun and the stars, it seems, also keeps good records.'
+
+> *Original `hint`:* Account to Sweelinck for the register and its comparison (CHA, DC 12).
+
+> *Revised `hint`:* Account to Sweelinck for the register and its comparison (CHA · Persuasion, DC 12).
+
+> *Original `passText`:* Sweelinck enters the register under Cacciaguida's Prophecy — Notarial Record of Fulfillment, 1302–1321, Registrant: Cavalcanti Collateral Branch. You receive the Archive Receipt: Prophecy Fulfilled. Quest complete.
+
+> *Revised `passText`:* Sweelinck enters the register under Cacciaguida's Prophecy — Notarial Record of Fulfillment, 1302–1321, Registrant: Cavalcanti Collateral Branch. You receive the Archive Receipt: Prophecy Fulfilled.
+
+> *Original `failText`:* N/A — delivery act.
+
+> *Revised `failText`:* Sweelinck files the register as a prophecy, not as a notary's record of its fulfilment. The twelve confirmed entries wait in the wrong drawer until you can show him the difference.
 
 
 ---
