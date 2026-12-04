@@ -220,8 +220,8 @@ draft that added deltas by hand was wrong on four rows.
 
 | Measure | Start of day | Now |
 |---|---:|---:|
-| Arcs through the pass | 0 | 216 (+10 ADA titles) |
-| Fields written by textpack | 0 | 3,283 (sum of the apply receipts) |
+| Arcs through the pass | 0 | 220 (+10 ADA titles) |
+| Fields written by textpack | 0 | 3,336 (sum of the apply receipts) |
 | Quests | 2,853 | 2,723 (130 twins retired: §TEXT-03 65, §TEXT-05 65) |
 | Arcs (textpack rule) | 2,703 (old rule) | 644 |
 | Quests with DC in `desc` | 267 | **0** (162 by rewrite, 105 retired with the twins) |
@@ -1641,6 +1641,34 @@ The first loop of nine puts stalled straight after the two applies: each put ran
 (read back from disk). The same puts, one at a time a minute later, returned in about a second each.
 
 The fields in full are in Appendix AJ.
+
+### IV-AR. Forty-third pass — *The Knight in the Panther's Skin*, `tbs_c6`–`tbs_c9`; the book complete (2026-12-04)
+
+The brotherhood oath and the assault plan (`tbs_c6`–`c7`, the five-act cycles of the first pass's
+kind), then Rustaveli's dedication and the captivity ledger (`tbs_c8`–`c9`, long-form arcs in a
+different, finished voice, giving `archivus_sweelinck`). 20 quests, **53 fields**: 20 hints,
+12 `desc`, 11 `passText`, 10 `failText`. No node moves; every act stands where its text is set.
+
+**`tbs_c6`–`c7`, full pass.** "TOKEN GRANTED" twice (D27); the act-5 `desc`s opened on "Weimar
+Archive."; the outcome texts were theses in semicolon clauses and are now what you say (D29).
+`tbs_c6a1` set the oath on "the headland above Tbilisi harbor": Tbilisi is inland on the Kura, so it
+is a bluff above the river, and Sweelinck's "three men on a headland" follows it (wording, D31).
+
+**`tbs_c8`–`c9`, light touch.** Hints only, except: both act-5 `desc`s had Sweelinck cross-reference
+"TBS cycles 1-7", a design label (D27), now "the Knight in the Panther's Skin records already in this
+archive"; `tbs_c9a4`, a combat act, passed with "The fight happens at the gate with the harbor behind
+you." and never ended the fight. Both acts 4 are combat on WIS, so their hints are Perception: the
+passes are won by seeing the man first.
+
+```
+$ ./bin/api textpack apply build/textpack/tbs-b.edit.txt            ✓ written 53 · autoSaved
+$ npm run check:walk --prefix src -- --jobs 1                       ✓ 46/46 (badge 40,626 → 40,666 first)
+```
+
+*The Knight in the Panther's Skin* is complete: all 45 `tbs` quests carry a hint. Four "TOKEN
+GRANTED/TAKEN" labels remain in books not yet reached (`waw`, `nwi`, `mla`); they go with those
+books. Next by census are twelve books of 35 quests each, none with a hint: `lhr`, `lcy`, `lgw`,
+`gci`, `inv`, `bhd`, `sdq`, `plw`, `gdn`, `boo`, `alf`, `ksu`, … The fields in full are in Appendix AK.
 
 ## V. Considerations
 
@@ -13624,6 +13652,241 @@ Every changed field, original then revised. A `hint` had no original.
 > *Original `desc`:* Ophelia came over on the same ship and waits by the boathouse. The letter is hers, and she has to choose to let it go: to let it become a record of what the court did with it, not a keepsake. You have to show her that the archive keeping her hurt is kinder than her carrying it alone.
 
 > *Revised `desc`:* Ophelia waits by the boathouse at the end of the dock. The letter is hers, and she has to choose to let it go: to let it become a record of what the court did with it, not a keepsake. You have to show her that the archive keeping her hurt is kinder than her carrying it alone.
+
+## Appendix AK — forty-third pass, *The Knight in the Panther's Skin* `tbs_c6`–`tbs_c9`
+
+Every changed field, original then revised. A `hint` had no original.
+
+### `tbs_c6a1`
+
+> *Original `desc`:* The night before the assault on Kajeti, Tariel, Avtandil, and Pridon gather on the headland above Tbilisi harbor. The ritual requires each man to name the thing he would sacrifice for the others. Avtandil names his queen's command. Tariel names his grief — the most valuable thing he has left. Pridon names his kingdom. You witness. No one asked you to witness.
+
+> *Revised `desc`:* The night before the assault on Kajeti, Tariel, Avtandil and Pridon gather on the bluff above the river at Tbilisi. The rite asks each man to name the thing he would give up for the others. Avtandil names his queen's command. Tariel names his grief, the most valuable thing he has left. Pridon names his kingdom. You are there as witness, though no one asked you to be.
+
+> *Revised `hint`:* Hold all three oaths word for word (WIS · Insight, DC 11).
+
+> *Original `passText`:* You hold the exact words of all three speakers in memory long enough to write them down. Three men, three names, in the order spoken. Tariel's last, because his was the hardest. TOKEN GRANTED: Brotherhood Oath Inscription.
+
+> *Revised `passText`:* You keep the exact words of all three long enough to write them down: three men, three names, in the order spoken, Tariel's last because his was the hardest. You receive the Brotherhood Oath Inscription.
+
+> *Original `failText`:* You write two accurately and paraphrase the third. You note the paraphrase. The record is honest about its own gap.
+
+> *Revised `failText`:* You get two down exactly and the third only in paraphrase, and you mark the paraphrase as such. The record is honest about its own gap.
+
+
+### `tbs_c6a2`
+
+> *Original `desc`:* On the road south, a court official from Pridon's kingdom intercepts you. Pridon named his kingdom as the thing he would sacrifice — in political hands, this could be used as a territorial renunciation against him.
+
+> *Revised `desc`:* On the road south an official from Pridon's kingdom stops you. Pridon named his kingdom as the thing he would give up, and in the wrong hands that line could be read as renouncing his territory.
+
+> *Revised `hint`:* Persuade the official the oath is no renunciation (CHA · Persuasion, DC 12).
+
+> *Original `passText`:* The inscription is a philosophical document about the nature of sworn brotherhood, not a political renunciation; it cannot be used to press a territorial claim. The older official to the younger: 'We're done here.' They go.
+
+> *Revised `passText`:* You show him it records the nature of a sworn brotherhood, not a political act, and cannot be used to press a claim to land. The older official turns to the younger. 'We're done here.' They go.
+
+> *Original `failText`:* He takes a copy. You retain the original. The copy is now on the road ahead.
+
+> *Revised `failText`:* He takes a copy before you can stop him. You keep the original, but the copy is on the road ahead of you now.
+
+
+### `tbs_c6a3`
+
+> *Original `desc`:* In Damascus, a legal philosopher reads the inscription. A feudal administrator present wants to use it as evidence that sworn brotherhood is legally subordinate to feudal duty — that Avtandil's disobedience of King Rostevan was criminal and the oath was illegal.
+
+> *Revised `desc`:* In the lower city of Damascus a legal philosopher reads the inscription. A feudal administrator with him wants it as proof that sworn brotherhood ranks below feudal duty: that Avtandil's disobedience to King Rostevan was a crime and the oath unlawful.
+
+> *Revised `hint`:* See what the administrator wants the oath to prove (WIS · Insight, DC 12).
+
+> *Original `passText`:* The inscription records what was sworn, not a legal ruling on its validity. The archive receives the evidence; the court makes the ruling. The scholar adds his analysis as a companion document.
+
+> *Revised `passText`:* You see it in time and say so: the inscription records what was sworn, not a ruling on whether it was lawful. The archive takes the evidence; a court makes the ruling. The philosopher adds his analysis as a companion document.
+
+> *Original `failText`:* The administrator adds a legal opinion in the margin. The inscription travels to Weimar with both the analysis and the legal challenge.
+
+> *Revised `failText`:* The administrator writes a legal opinion in the margin, and the inscription goes on to Weimar with the analysis and the challenge both.
+
+
+### `tbs_c6a4`
+
+> *Original `desc`:* A Sufi theologian in Damascus argues the oath was the highest form of human act — the alignment of three souls to a single cause without material interest — and wants to file the inscription as sacred text. The inscription is a civil document, not a devotional one.
+
+> *Revised `desc`:* A Sufi theologian in Damascus holds that the oath was the highest kind of human act, three souls aligned to one cause without gain, and wants the inscription kept as sacred text. It is a civil document, not a devotional one.
+
+> *Revised `hint`:* Persuade the theologian to keep a copy, not the original (CHA · Persuasion, DC 11).
+
+> *Original `passText`:* The sacred and the civil are not opposed; the inscription belongs in the archive, not a mosque library. The theologian copies it for his own study and releases the original.
+
+> *Revised `passText`:* You tell him the sacred and the civil are not opposed, and the inscription belongs in an archive, not a mosque library. He copies it for his own study and lets the original go.
+
+> *Original `failText`:* He requests the original. You decline and carry it. He has the copy.
+
+> *Revised `failText`:* He asks for the original, and you refuse and carry it on. He keeps his copy, and his displeasure.
+
+
+### `tbs_c6a5`
+
+> *Original `desc`:* Weimar Archive. Sweelinck reads the inscription. 'Three men on a headland. Each named the most valuable thing he possessed as the price of what he was about to ask of the others. Avtandil named his queen's command. Tariel named his grief. Pridon named his kingdom. The archive has no category for this.' He creates one.
+
+> *Revised `desc`:* In the Weimar archive, Archivus Sweelinck reads the inscription. 'Three men on a bluff above a river. Each named the most valuable thing he had as the price of what he was about to ask of the others. Avtandil his queen's command. Tariel his grief. Pridon his kingdom. The archive has no category for this.' He means to make one.
+
+> *Revised `hint`:* Tell Sweelinck what makes the oath different (INT · History, DC 11).
+
+> *Original `passText`:* Sweelinck creates: Sworn Brotherhood Records, First Entry. The Kajeti Oath: the oath that overrides feudal obligation by requiring each man to name what the oath costs him; sworn friendship creates obligations that throne-oaths cannot — not because they are higher, but because they are different; what is named in brotherhood is given, not pledged.
+
+> *Revised `passText`:* You tell him this oath binds where a throne's oath cannot, not because it is higher but because it is different: what is named in brotherhood is given, not pledged. Sweelinck opens a new heading: Sworn Brotherhood Records, first entry, the Kajeti Oath.
+
+> *Original `failText`:* Sweelinck files it under Military Records — Pre-Battle Agreements. The specific character of the sworn gift is lost.
+
+> *Revised `failText`:* Sweelinck files it under military records, agreements before battle. What was given is lost in the heading.
+
+
+### `tbs_c7a1`
+
+> *Original `desc`:* The night before departure. Pridon's map-maker produces the only tactical document for the assault on Kajeti: a tide-chart with three annotations — gate location, tower stairs, prisoner's window. No other copy exists. The fortress has never been taken. The plan requires the gate to be held from inside by someone with no exit strategy.
+
+> *Revised `desc`:* The night before the march, Pridon's map-maker lays out the only plan of the assault on Kajeti: a tide chart with three notes on it, the gate, the tower stairs, the prisoner's window. There is no other copy. The fortress has never been taken, and the plan needs the gate held from inside by someone with no way out.
+
+> *Revised `hint`:* Read the plan until you see what the gate costs (INT · Investigation, DC 12).
+
+> *Original `passText`:* You read the plan completely enough to understand what the gate defends and why losing it loses everything. The gate is not the hardest part. The hardest part is staying in it when the noise stops. TOKEN GRANTED: Kajeti Assault Plan.
+
+> *Revised `passText`:* You read it until you understand what the gate defends and why losing it loses everything. The gate is not the hardest part. The hardest part is staying in it when the noise stops. You receive the Kajeti Assault Plan.
+
+> *Original `failText`:* You understand the gate but not the tower stairs. Pridon adds a verbal briefing. The plan still works.
+
+> *Revised `failText`:* You understand the gate but not the tower stairs, and Pridon has to walk you through them by lamplight. The plan still holds.
+
+
+### `tbs_c7a2`
+
+> *Original `desc`:* On the road to Caffa, a Genoese commercial factor intercepts the party. He has heard there is a plan to assault a sea-fortress. He wants to buy the plan — to sell it to the fortress's owner.
+
+> *Revised `desc`:* On the road toward Caffa a Genoese factor falls in with the party. He has heard there is a plan to storm a sea fortress, and he wants to buy it and sell it to the fortress's lord.
+
+> *Revised `hint`:* Persuade the factor the plan is worthless to him (CHA · Persuasion, DC 13).
+
+> *Original `passText`:* The plan is useless to the fortress's owner after the assault has launched — it is a historical document, not an intelligence asset. The factor accepts the argument with visible disappointment.
+
+> *Revised `passText`:* You point out that once the assault is under way the plan is worth nothing to the lord: it is history, not intelligence. The factor takes it with visible disappointment.
+
+> *Original `failText`:* He sends a rider ahead. You change the departure timing by one day. The plan still works.
+
+> *Revised `failText`:* He sends a rider ahead, and you have to put the sailing back a day. The plan still holds.
+
+
+### `tbs_c7a3`
+
+> *Original `desc`:* In Caffa, the Genoese harbor master wants to document the assault plan as a model for future Black Sea fortress operations. The tide-chart and annotations are exactly the material the harbor authority should hold.
+
+> *Revised `desc`:* In Caffa the Genoese harbour master wants to keep the plan as a model for future attacks on Black Sea fortresses. A tide chart with notes is exactly what his office collects.
+
+> *Revised `hint`:* See why the plan will not serve a second time (WIS · Insight, DC 11).
+
+> *Original `passText`:* The plan's value is specific to this fortress at this tide — a historical document of one assault, not a replicable model. The harbor master receives a copy with site-specific notations highlighted. The original travels.
+
+> *Revised `passText`:* You see, and tell him, that it fits this fortress at this tide and no other: a record of one assault, not a method. He takes a copy with the site notes marked. The original travels.
+
+> *Original `failText`:* He files it as general doctrine. You request it back on grounds of provenance. He releases it.
+
+> *Revised `failText`:* He files it as general doctrine before you can speak, and you have to ask for it back on grounds of provenance. He gives it up, slowly.
+
+
+### `tbs_c7a4`
+
+> *Original `desc`:* The ship's captain, reading the plan for the night crossing, adds her own navigational notes — current charts, wind patterns, the exact heading for the gate approach in the dark. She wants to keep the plan with her navigational records.
+
+> *Revised `desc`:* The ship's captain reads the plan for the night crossing and adds her own notes in the margin: the currents, the winds, the exact heading for the gate in the dark. She wants to keep the plan with her own sailing records.
+
+> *Revised `hint`:* Persuade the captain her notes belong beside the plan (CHA · Persuasion, DC 11).
+
+> *Original `passText`:* Her navigational notes belong in the archive alongside the plan, not in private records. She makes them a formal attachment. Both travel to Weimar.
+
+> *Revised `passText`:* You tell her that her notes belong in the archive beside the plan, not in a private chest. She writes them up as a formal attachment, and both go to Weimar.
+
+> *Original `failText`:* She keeps her notes. The plan travels without them. Sweelinck will note the gap.
+
+> *Revised `failText`:* She keeps her notes, and the plan goes on without them. Sweelinck will see the gap.
+
+
+### `tbs_c7a5`
+
+> *Original `desc`:* Weimar Archive. Sweelinck reads the tide-chart and its annotations. 'Three men stormed a sea-fortress that had never been taken. The plan required the gate to be held from inside by someone with no exit. The tide-chart tells you where to approach and when. The annotations tell you where the stairs are. The plan had to work because there was no second plan.'
+
+> *Revised `desc`:* In the Weimar archive, Archivus Sweelinck reads the tide chart and its notes. 'They stormed a sea fortress no one had ever taken. The plan needed the gate held from inside by someone with no way out. The chart tells you where to come in and when; the notes tell you where the stairs are. It had to work, because there was no second plan.'
+
+> *Revised `hint`:* Tell Sweelinck what the plan records (INT · History, DC 11).
+
+> *Original `passText`:* Sweelinck creates: Tactical Records — Impregnable Fortresses Taken, First Entry. The Kajeti Assault Plan: the single-use tactical document that succeeded because the alternative was not returning; the tide-chart as the record of how one fortress fell once, at one tide, in conditions that will not repeat; the gate that had to hold.
+
+> *Revised `passText`:* You tell him it is a plan made for one use, that worked because the alternative was not coming back: how one fortress fell, once, at one tide, in conditions that will not come again. Sweelinck opens a new heading: Tactical Records, Impregnable Fortresses Taken, first entry, the Kajeti Assault Plan.
+
+> *Original `failText`:* Sweelinck files it under Naval Records — Black Sea Operations. The specificity and the cost are lost in the category.
+
+> *Revised `failText`:* Sweelinck files it under naval records of the Black Sea. The one tide, and the cost, are lost in the heading.
+
+
+### `tbs_c8a1`
+
+> *Revised `hint`:* Read what the lord's lawyers need the dedication to be (WIS · Insight, DC 12).
+
+
+### `tbs_c8a2`
+
+> *Revised `hint`:* Leave Tbilisi by the way he isn't watching (DEX · Stealth, DC 13).
+
+
+### `tbs_c8a3`
+
+> *Revised `hint`:* Persuade Amin to wait for the archive (CHA · Persuasion, DC 14).
+
+
+### `tbs_c8a4`
+
+> *Revised `hint`:* Read the junction before you ride into it (WIS · Perception, DC 12).
+
+
+### `tbs_c8a5`
+
+> *Original `desc`:* Archivus Sweelinck reads Rustaveli's dedication to Queen Tamar. He reads it carefully and slowly, as he reads everything. He sets it down. He says: 'This is the oldest copy of the dedication in any Western collection. Possibly in any collection outside Georgia.' He looks at you. 'And a local lord wants it as a property deed.' He does not phrase this as a question. He picks up his pen. 'Literary Records — Medieval Georgian — Royal Panegyric. Rustaveli's dedication to Queen Tamar, c.1207. A literary tribute in the Persian qasida tradition adapted for Georgian court poetry — not a political deed, not a statement of alliance, not an instrument of any kind other than literary. Filed under the poet's name and the patron's name. Cross-reference: TBS cycles 1-7, which derive from the poem the dedication introduces.' He writes the notation in the margin of the intake record: 'A dedication is a literary act. It does not transfer property, create alliances, or bind successors.' He closes the manuscript. 'The lord can read that notation when he applies for access.'
+
+> *Revised `desc`:* Archivus Sweelinck reads Rustaveli's dedication to Queen Tamar, carefully and slowly, as he reads everything. He sets it down. 'This is the oldest copy of the dedication in any Western collection. Possibly in any collection outside Georgia.' He looks at you. 'And a local lord wants it as a property deed.' It is not a question. He picks up his pen. 'Literary Records, Medieval Georgian, Royal Panegyric. Rustaveli's dedication to Queen Tamar, c. 1207. A literary tribute in the Persian qasida tradition adapted for the Georgian court, not a political deed, not a statement of alliance, not an instrument of any kind but a literary one. Filed under the poet's name and the patron's. Cross-reference: the Knight in the Panther's Skin records already in this archive, which come from the poem this dedication introduces.' In the margin of the intake record he writes: 'A dedication is a literary act. It does not transfer property, create alliances, or bind successors.' He closes the manuscript. 'The lord can read that notation when he applies for access.'
+
+> *Revised `hint`:* Let Sweelinck file it in his own words (WIS · Insight, DC 11).
+
+
+### `tbs_c9a1`
+
+> *Revised `hint`:* Understand what Mkhitaryan is really asking the archive for (WIS · Insight, DC 12).
+
+
+### `tbs_c9a2`
+
+> *Revised `hint`:* Persuade the claimant's men the ledger is already in transit (CHA · Persuasion, DC 13).
+
+
+### `tbs_c9a3`
+
+> *Revised `hint`:* Show the notary what Georgian law made of the sale (INT · History, DC 14).
+
+
+### `tbs_c9a4`
+
+> *Revised `hint`:* Spot the hired man before he spots you (WIS · Perception, DC 12).
+
+> *Original `passText`:* You see him before he sees you — he is watching the main harbor road and you approach from the factor quarter's internal passage. He commits before he has the right position. The fight happens at the gate with the harbor behind you.
+
+> *Revised `passText`:* You see him before he sees you: he is watching the main harbour road, and you come through the factor quarter's inner passage. He moves before he has his footing, and the fight at the gate is short. He ends it sitting in the road, and the harbour is behind you.
+
+
+### `tbs_c9a5`
+
+> *Original `desc`:* Archivus Sweelinck reads the ledger fragment. He reads the transaction entry: the specific date, the description of the prisoner, the price, the destination. He is quiet for a long time. 'This is a crime,' he says. 'Documented in a commercial ledger by the person who profited from it. And someone wants to use it as a deed of property.' He sets it on the table. 'Historical Records — Documents of Captivity. The archive receives this as a primary document of a specific illegal act of captivity, c.1200s, recording the forced transfer of a Georgian noblewoman. Cross-reference: TBS cycles 1-7, the Knight in the Panther's Skin — the events this ledger documents, and the rescue that followed, are the subject of Rustaveli's poem. The poem is in the archive. The crime the poem describes is now in the archive too.' He writes one more line in the intake record: 'Receipt by this archive does not constitute evidence of property title. A record of illegal captivity is not a deed. Any legal claim based on this document should cite this notation alongside the document itself.' He closes the ledger. 'The claimant can read that when he applies for access.'
+
+> *Revised `desc`:* Archivus Sweelinck reads the ledger fragment: the date, the description of the prisoner, the price, the destination. He is quiet a long time. 'This is a crime,' he says. 'Written in a commercial ledger by the man who profited from it. And someone wants to use it as a deed of property.' He sets it on the table. 'Historical Records, Documents of Captivity. The archive receives this as a primary record of a particular unlawful captivity, in the early thirteenth century: the forced transfer of a Georgian noblewoman. Cross-reference: the Knight in the Panther's Skin records already in this archive. The events this ledger documents, and the rescue that followed, are the subject of Rustaveli's poem. The poem is in the archive. Now the crime it describes is here too.' He writes one more line in the intake record: 'Receipt by this archive is no evidence of title. A record of unlawful captivity is not a deed. Any claim that cites this document must cite this notation with it.' He closes the ledger. 'The claimant can read that when he applies for access.'
+
+> *Revised `hint`:* Let Sweelinck write the refusal into the record (WIS · Insight, DC 11).
 
 
 ---
