@@ -19,11 +19,17 @@
 
 ---
 
+## Archived 2026-12-04 — §TEXT-16 (Tinatin's court off the goblin cave; Hamlet to the Danish dock)
+
+### §TEXT-16 — `tbs_c1` triggers at `TBS`, the goblin cave, not Tbilisi; Hamlet's letter has a Danish node after all (NEW 2026-12-04 during §TEXT-01, 🟡 move what has a node, as the user chose for §TEXT-10)
+
+- [x] ✅ SHIPPED 2026-12-04 `c9c0cad2` **§TEXT-16 — `tbs_c1a1`–`a5` (Queen Tinatin's throne room, the road east, the border stone) were at `TBS`, "Void Shaman's Sanctum" (`epic_goblin_cave`): the `tbs` prefix and the node code collided.** Moved to `RUH` (Arabia), Tinatin's kingdom. `shk_05_act1`–`4` (Hamlet's letter), which §TEXT-15 left at `BK` for want of an Elsinore node, moved to `DNS` (Danish Shore — Fengo Court Departure Dock). Each id occurs once in `play.html`; their gates read only their own arcs' flags. Read back from disk: all nine moved. `check:walk` 46/46. Record: lab report §IV-AQ.
+
 ## Archived 2026-12-03 — §TEXT-15 (Shakespeare scenes off the Birka shore)
 
 ### §TEXT-15 — ten Shakespeare scenes set in London and Venice trigger on the Birka shore (NEW 2026-12-03 during §TEXT-01, 🟡 move what has a node, as the user chose for §TEXT-10)
 
-- [x] ✅ SHIPPED 2026-12-03 `1c71c5d1` **§TEXT-15 — `shk_04`–`shk_07` acts 1–4 all trigger at `BK`; three of the four arcs belong where the map has a node.** Moved through `./bin/api put`: `shk_04_act1`–`3` (Iachimo's bracelet and Posthumus's man, in Britain) and `shk_07_act1`–`4` (the Agincourt muster roll, the king's men, the families on the road) → `LON`; `shk_06_act1`–`3` (Shylock's bond) → `VEN`. Each id occurs once in `play.html`; none carries a gate or pass flag. Read back from disk: all ten at their new nodes. Left at `BK`: `shk_05_act1`–`4` (Hamlet's letter; Elsinore has no node), rewritten to land at Birka off a ship from Elsinore. `check:walk` 46/46. Record: lab report §IV-AO.
+- [x] ✅ SHIPPED 2026-12-03 `1c71c5d1` **§TEXT-15 — `shk_04`–`shk_07` acts 1–4 all trigger at `BK`; three of the four arcs belong where the map has a node.** Moved through `./bin/api put`: `shk_04_act1`–`3` (Iachimo's bracelet and Posthumus's man, in Britain) and `shk_07_act1`–`4` (the Agincourt muster roll, the king's men, the families on the road) → `LON`; `shk_06_act1`–`3` (Shylock's bond) → `VEN`. Each id occurs once in `play.html`; none carries a gate or pass flag. Read back from disk: all ten at their new nodes. Left at `BK`: `shk_05_act1`–`4` (Hamlet's letter; Elsinore has no node), rewritten to land at Birka off a ship from Elsinore. **Corrected by §TEXT-16:** `DNS` is the Danish court's dock; they now trigger there. `check:walk` 46/46. Record: lab report §IV-AO.
 
 ## Archived 2026-12-03 — §TEXT-14 (Grettir's crossing at Reykjaness)
 

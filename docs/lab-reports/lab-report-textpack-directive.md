@@ -220,8 +220,8 @@ draft that added deltas by hand was wrong on four rows.
 
 | Measure | Start of day | Now |
 |---|---:|---:|
-| Arcs through the pass | 0 | 211 (+10 ADA titles) |
-| Fields written by textpack | 0 | 3,179 (sum of the apply receipts) |
+| Arcs through the pass | 0 | 216 (+10 ADA titles) |
+| Fields written by textpack | 0 | 3,283 (sum of the apply receipts) |
 | Quests | 2,853 | 2,723 (130 twins retired: §TEXT-03 65, §TEXT-05 65) |
 | Arcs (textpack rule) | 2,703 (old rule) | 644 |
 | Quests with DC in `desc` | 267 | **0** (162 by rewrite, 105 retired with the twins) |
@@ -1597,6 +1597,50 @@ $ npm run check:walk --prefix src -- --jobs 1                       ✓ 46/46 (b
 
 The Shakespeare book is complete: all 47 `shk` quests carry a hint. The fields in full are in
 Appendix AI.
+
+### IV-AQ. Forty-second pass — *The Knight in the Panther's Skin*, `tbs_c1`–`tbs_c5`; §TEXT-16 (2026-12-04)
+
+Next by census: `tbs`, Rustaveli's *The Knight in the Panther's Skin*, 45 quests in nine arcs, none
+with a `hint`. Its arcs carry their own givers (`tinatin_tbs`, `maro_tbs`, `rostevan_tbs`,
+`nestan_tbs`, `asmat_tbs`, …) and `tbs_c8`–`c9` give `archivus_sweelinck`: no §TEXT-11 work. This
+pass: Tinatin's capsule, the name-tablet in Tariel's cell, the crossroads inquiry, Nestan-Darejan's
+letter, Asmat's vigil. 25 quests, **100 fields**: 25 hints, 25 `desc`, 25 `passText`, 25 `failText`.
+
+**Labels and mechanics.** "TOKEN GRANTED: …" and "TOKEN TAKEN: …" closed five `passText`s (D27); each is
+now "You receive …" or the act of giving. `tbs_c2a4`'s `desc` ended on the combat rule "They will stop
+at half health or if given a reason to wait", and its `passText` hedged "Both guards down or persuaded
+to wait"; it now tells one outcome.
+
+**Fails that were instructions.** `tbs_c2a2` ("Try again — find the question…"), `tbs_c2a3` ("Try
+again with fewer words…"), `tbs_c2a5` ("Name the one thing you have seen…"): each act's flag gates the
+next, so these are retries, and each fail now says what went wrong and leaves the answer unsaid (P6).
+
+**A contradiction.** `tbs_c3a3`'s pass had you withhold the passage on the warrior's fighting and then
+said "The archive receives the complete document." Now the commander's copy leaves it out and the
+archive has the whole. The argument `passText`s, written as semicolon theses, are now what you say
+(D29), and the five act-5 `desc`s open in the house form rather than on "Weimar Archive."
+
+**Place (§TEXT-16).** All of `tbs_c1` triggered at `TBS`. That code is the goblin cave's "Void
+Shaman's Sanctum" (`epic_goblin_cave`, act 5), not Tbilisi: the arc prefix and the node code
+collided. Tinatin's throne room is in Arabia, and the map has `RUH` Arabia, so all five acts move
+there. `tbs_c1a3` named "the shale road east of the Alazani ford", a Georgian river two thousand miles
+from Arabia; the ford stays and the name goes. **Correction to §IV-AO:** that pass said Elsinore had
+no node and left Hamlet's letter at `BK`. `DNS`, "Danish Shore — Fengo Court Departure Dock", is the
+Danish court's dock (Fengo is the older story's Claudius). `shk_05_act1`–`4` move to `DNS`, and three
+fields are rewritten to stand on the dock (Appendix AJ).
+
+```
+$ ./bin/api textpack apply build/textpack/tbs-a.edit.txt            ✓ written 100 · autoSaved
+$ ./bin/api textpack apply build/textpack/shk05-dns.edit.txt        ✓ written 4 · autoSaved
+$ ./bin/api put quest <id> activateNode=RUH|DNS   (×9)              ✓ autoSaved
+$ npm run check:walk --prefix src -- --jobs 1                       ✓ 46/46 (badge 40,576 → 40,626 first)
+```
+
+The first loop of nine puts stalled straight after the two applies: each put ran into its 30 s
+`timeout` and the harness moved the loop to the background, where it was stopped. Nothing had moved
+(read back from disk). The same puts, one at a time a minute later, returned in about a second each.
+
+The fields in full are in Appendix AJ.
 
 ## V. Considerations
 
@@ -13126,6 +13170,460 @@ Every changed field, original then revised. A `hint` had no original.
 > *Original `failText`:* N/A — delivery act.
 
 > *Revised `failText`:* Sweelinck files the register as a prophecy, not as a notary's record of its fulfilment. The twelve confirmed entries wait in the wrong drawer until you can show him the difference.
+
+## Appendix AJ — forty-second pass, *The Knight in the Panther's Skin* `tbs_c1`–`tbs_c5`
+
+Every changed field, original then revised. A `hint` had no original.
+
+### `tbs_c1a1`
+
+> *Original `desc`:* The throne room of Queen Tinatin's Arabian court. The champion Avtandil is being formally commissioned to ride east and find a mysterious weeping knight. Tinatin descends her throne — something queens do not do — and places a sealed message capsule in Avtandil's palm. Her fingers do not linger. Her face does not change. You are assigned as escort to the border. The capsule is warm from being held.
+
+> *Revised `desc`:* In the throne room of Queen Tinatin's court in Arabia, the champion Avtandil is commissioned to ride east and find a weeping knight no one can name. Tinatin comes down from her throne, which queens do not do, and puts a sealed message capsule in his palm. Her fingers do not linger and her face does not change. You are assigned to escort him to the border. The capsule is warm from her hand.
+
+> *Revised `hint`:* Read what passes between the queen and her champion (WIS · Insight, DC 12).
+
+> *Original `passText`:* You accept the charge and read the scene correctly: she has put herself in his pocket inside a case of bone, and smiled while doing it. The capsule will tell whoever finds him who sent him and why. You form up the escort detail.
+
+> *Revised `passText`:* You see it for what it is: she has put herself in his pocket in a case of bone, and smiled while she did it. Whoever finds him will know who sent him and why. You form up the escort.
+
+> *Original `failText`:* You hesitate at the door-post. Tinatin's attention remains on Avtandil. You are reassigned from escort-captain to escort-member. The commission still stands.
+
+> *Revised `failText`:* You hesitate at the door-post, and Tinatin's attention stays on Avtandil. You ride out as one of the escort, not its captain. The commission stands.
+
+
+### `tbs_c1a2`
+
+> *Original `desc`:* Three days east, camped in pines. Avtandil is carrying something too large to set down. At the fire he opens his mail coat and takes out the capsule. He turns it in his fingers without opening it. 'She said: come back. Not as a command. The way you say something when you know you cannot make it a command.' The road ahead is unknown country. Your role is to keep the party safe and moving.
+
+> *Revised `desc`:* Three days east, camped in pines, Avtandil is carrying something too heavy to set down. At the fire he opens his mail coat and takes out the capsule, and turns it in his fingers without opening it. 'She said come back. Not as a command. The way you say something when you know you cannot make it one.' The country ahead is unknown, and the party is yours to keep safe and moving.
+
+> *Revised `hint`:* Keep the party's pace through the hard country (CON, DC 11).
+
+> *Original `passText`:* You keep the party's pace and morale through difficult terrain without drawing attention to the weight he is carrying. By morning the outriders are rested and Avtandil has slept.
+
+> *Revised `passText`:* You hold the pace through bad ground without once drawing attention to what he is carrying. By morning the outriders are rested and Avtandil has slept.
+
+> *Original `failText`:* You push the pace too hard. A horse throws a shoe. Half a day lost. Avtandil waits without reproach while you arrange the repair.
+
+> *Revised `failText`:* You push too hard and a horse throws a shoe. Half a day goes on the repair, and Avtandil waits without a word of reproach.
+
+
+### `tbs_c1a3`
+
+> *Original `desc`:* The shale road east of the Alazani ford, midday. Eight armed men from both treelines. Avtandil draws and you move to take the wider arc. In the fighting Avtandil takes a cut across his forearm. The message capsule's cord snaps in the scramble and it falls in the shale. You see it fall.
+
+> *Revised `desc`:* At midday at a ford on the shale road east, eight armed men break from both treelines. Avtandil draws and you take the wider arc. In the fighting he takes a cut across the forearm, the capsule's cord snaps, and it falls into the shale. You see it fall.
+
+> *Revised `hint`:* Fight the wider arc and reach the capsule (STR · Athletics, DC 13).
+
+> *Original `passText`:* Both groups down. You retrieve the capsule from the stones before Avtandil's attention comes back to it. The seal is cracked but holding. You hand it back without comment. He stares at it: 'I thought it was gone.' You: 'It held.'
+
+> *Revised `passText`:* Both groups go down. You take the capsule from the stones before Avtandil looks for it; the seal is cracked but holding. You hand it back without a word. He stares at it. 'I thought it was gone.' 'It held.'
+
+> *Original `failText`:* The brigands are driven off but Avtandil retrieves the capsule himself from the stones. He finds it cracked. A wave of cold recognition crosses his face before he puts it away.
+
+> *Revised `failText`:* The brigands are driven off, but Avtandil finds the capsule in the stones himself, cracked. Something cold crosses his face before he puts it away.
+
+
+### `tbs_c1a4`
+
+> *Original `desc`:* The border marker — a standing stone carved with the kingdom's device. The escort's commission ends here. Avtandil dismounts and looks east for a long time, then back west toward the court. 'If I'm not back in three years, tell her nothing. She will know.' He takes the cracked capsule from his neck and holds it out. 'Take this back to her. I don't need it found on a dead man.'
+
+> *Revised `desc`:* The border stone is carved with the kingdom's device, and the escort's commission ends here. Avtandil dismounts and looks east a long time, then back west toward the court. 'If I am not back in three years, tell her nothing. She will know.' He takes the cracked capsule from his neck and holds it out. 'Take this back to her. I don't want it found on a dead man.'
+
+> *Revised `hint`:* Give him the one answer that sends him on (CHA · Persuasion, DC 12).
+
+> *Original `passText`:* 'She gave it to you. Not to me.' Long silence. He puts the capsule back inside his mail. He mounts. He does not look back again. He turned down the one thing that could have brought him home early — and that is exactly what she knew he would do.
+
+> *Revised `passText`:* 'She gave it to you. Not to me.' A long silence. He puts the capsule back inside his mail, mounts, and does not look back again. He has turned down the one thing that might have brought him home early, which is exactly what she knew he would do.
+
+> *Original `failText`:* You reach for it. He pulls it back at the last moment — not indecision, but recognition. He holds it a long time, then puts it back himself. He mounts without speaking.
+
+> *Revised `failText`:* You reach for it, and at the last moment he pulls it back: not doubt, but recognition. He holds it a long time, puts it away himself, and mounts without speaking.
+
+
+### `tbs_c1a5`
+
+> *Original `desc`:* Three years later. The throne room, morning. Avtandil has returned with Tariel and the woman Tariel spent three years dying for. He places the cracked capsule — worn and darkened from three years at a warrior's skin — in Tinatin's hands. She opens it. She reads the two words inside. She holds it to the candle. The silk burns in three seconds. She holds the empty bone cylinder.
+
+> *Revised `desc`:* Three years later, in the throne room in the morning, Avtandil has come back with Tariel and the woman Tariel spent three years dying for. He puts the cracked capsule, worn dark from three years against a warrior's skin, in Tinatin's hands. She opens it, reads the two words inside, and holds the silk to the candle. It burns in three breaths. She is left holding the empty bone.
+
+> *Revised `hint`:* Watch the queen, not the court (WIS · Insight, DC 11).
+
+> *Original `passText`:* 'It worked,' she says. Not to the court. To him. Avtandil crosses the room without protocol and takes her hand in front of everyone. The bone cylinder falls from her open palm and rolls across the stone floor. No one picks it up. You stand at the door-post where you stood three years ago.
+
+> *Revised `passText`:* 'It worked,' she says, not to the court but to him. Avtandil crosses the room without ceremony and takes her hand in front of everyone. The bone cylinder falls from her palm and rolls across the floor, and no one picks it up. You stand at the door-post where you stood three years ago.
+
+> *Original `failText`:* You arrive a moment late and see the ash settling from her palm. The room is very quiet. You understand what has just completed.
+
+> *Revised `failText`:* You look up a moment late and see only the ash settling from her palm. The room is very quiet, and you understand what has just been finished.
+
+
+### `tbs_c2a1`
+
+> *Original `desc`:* Court physician Maro has tried food, water, medicines, three clergymen, two musicians, and the court jester. The warrior in the panther's skin lies on the cell floor and speaks only in verse — always the same woman, always her name, always the cadences of absolute loss. 'He will die within the month. Not from starvation, precisely. From refusing to be in the world.' She holds out a blank cedar tablet. 'Write down anything he says about her. I have run out of things to try.'
+
+> *Revised `desc`:* The court physician Maro has tried food, water, medicine, three clergymen, two musicians and the jester. The warrior in the panther's skin lies on the cell floor and speaks only in verse, always of the same woman, always her name, always in the cadence of absolute loss. 'He will die within the month. Not from hunger, exactly. From refusing to be in the world.' She holds out a blank cedar tablet. 'Write down anything he says about her. I have run out of things to try.'
+
+> *Revised `hint`:* Show Maro you see what might keep him alive (WIS · Insight, DC 12).
+
+> *Original `passText`:* You tell Maro the difference between making someone want to live and finding the single remaining obligation that makes staying possible — that the question is not 'do you want to live' but 'who will do the one thing you have not yet done.' She hands over the tablet without another word. TOKEN GRANTED: The Name-Tablet.
+
+> *Revised `passText`:* You tell her the question is not whether he wants to live but who will do the one thing he has not yet done: find the last obligation that makes staying possible. She hands you the tablet without another word. You receive the Name-Tablet.
+
+> *Original `failText`:* 'You're going to tell him to think of people who love him.' She is not unkind. 'Come back at the afternoon bell with a better answer.'
+
+> *Revised `failText`:* 'You are going to tell him to think of the people who love him.' She is not unkind. 'Come back at the afternoon bell with something better.'
+
+
+### `tbs_c2a2`
+
+> *Original `desc`:* The cell. The warrior recites the way a man prays when he has stopped expecting an answer: a woman whose face, when she turns it away, makes the world go dark. He says it three times. Then the letter-verse: about a woman who gave him a letter that he killed a man over. He says this one only once. It costs him more. He has stopped.
+
+> *Revised `desc`:* In the cell the warrior recites the way a man prays when he has stopped expecting an answer: a woman whose face, turned away, makes the world go dark. He says it three times. Then a verse about a letter she gave him, which he killed a man over. That one he says only once, and it costs him more. Then he stops.
+
+> *Revised `hint`:* Find the question he will answer (WIS · Insight, DC 12).
+
+> *Original `passText`:* You ask about the letter — specifically, what happens to the letter's words when he is gone. After a long silence: 'The letter exists.' He says nothing more. But he has stopped reciting. You write 'the letter exists' on the cedar tablet. The blank is no longer blank.
+
+> *Revised `passText`:* You ask about the letter: what happens to its words when he is gone. After a long silence he says, 'The letter exists.' Nothing more, but he has stopped reciting. You write it on the cedar tablet, and the blank is no longer blank.
+
+> *Original `failText`:* The question was too direct. He turns his face to the wall. Try again — find the question he will answer before the approach is lost.
+
+> *Revised `failText`:* The question is too direct, and he turns his face to the wall. There will be another chance, but not many.
+
+
+### `tbs_c2a3`
+
+> *Original `desc`:* The warrior is looking at the tablet. He did not expect anyone to write down what he said. Something changes in his face — not softening, exactly. Recognition. 'You wrote it down.' 'Yes.' 'Why?' He wants to know if you are writing down evidence, or writing down witness. These are different things.
+
+> *Revised `desc`:* The warrior is looking at the tablet. He did not expect anyone to write down what he said, and something in his face changes: not softening, recognition. 'You wrote it down.' 'Yes.' 'Why?' He wants to know whether you are taking evidence or bearing witness. They are different things.
+
+> *Revised `hint`:* Tell him why you wrote it down (CHA · Persuasion, DC 13).
+
+> *Original `passText`:* You tell him: a man about to die has one remaining act — to put her name in a record that will exist after him; the record begins with what you wrote but is completed by what he writes; he is the only one who knows her name. After a long silence he takes the tablet and writes her name. He hands it back.
+
+> *Revised `passText`:* You tell him that a man about to die has one act left, to put her name in a record that outlasts him; you began it, but only he can finish it, because only he knows her name. After a long silence he takes the tablet and writes it, and hands it back.
+
+> *Original `failText`:* He goes still. The answer sounded like leverage. He is not wrong — it is leverage. Try again with fewer words. The argument is true; the delivery was wrong.
+
+> *Revised `failText`:* He goes still. What you said sounded like leverage, and he is not wrong: it was. The argument is true, but you have said it badly, and he waits to see if you can say it plainly.
+
+
+### `tbs_c2a4`
+
+> *Original `desc`:* Two guards outside the cell. The court captain's voice through the planks: the physician's assessment is terminal; take him to the lower level before the morning count. They open the door ready to use force. If they move him now, the last conversation is over. They will stop at half health or if given a reason to wait.
+
+> *Revised `desc`:* Two guards stand outside the cell, and through the planks you hear the captain: the physician's verdict is terminal, so take him to the lower level before the morning count. The door opens on men ready to use force. If they move him now, the last conversation is over.
+
+> *Revised `hint`:* Hold the door until the guards think better of it (STR · Athletics, DC 12).
+
+> *Original `passText`:* Both guards down or persuaded to wait. The cell is quiet again. The warrior watched without moving. 'You could have let them take me.' 'Yes.' He picks up the tablet and writes a place-name beneath her name — a direction, something specific. The tablet now holds three inscriptions.
+
+> *Revised `passText`:* You hold the doorway until the guards decide the morning count can wait. The cell is quiet again. The warrior watched without moving. 'You could have let them take me.' 'Yes.' He picks up the tablet and writes a place-name beneath her name, a direction. The tablet now holds three inscriptions.
+
+> *Original `failText`:* They take the warrior to the lower level. You follow. The conversation continues there — context harsher, the exchange not yet lost.
+
+> *Revised `failText`:* They take him down to the lower level, and you follow. The conversation goes on there, in a harsher room, not yet lost.
+
+
+### `tbs_c2a5`
+
+> *Original `desc`:* 'If I write my name,' he says, 'it means I am agreeing to be found. To be someone she can ask for when she is free. It means I believe she will be free.' He looks up. He is not asking for hope. He needs you to have looked at the situation and found the belief reasonable.
+
+> *Revised `desc`:* 'If I write my name,' he says, 'I agree to be found. To be someone she can ask for when she is free. It means I believe she will be free.' He looks up. He is not asking you for hope. He needs to know you have looked at the facts and found the belief reasonable.
+
+> *Revised `hint`:* Tell him what you have seen that makes it reasonable (CHA · Persuasion, DC 11).
+
+> *Original `passText`:* You tell him what you actually believe: the woman who sent a letter commanding a war rather than endure an unwanted marriage is not the kind who stays captive; writing his name is not hope, it is the single remaining obligation — to be findable. He takes the tablet. He writes his name. 'Take it to the physician. Tell her I will eat tomorrow.' TOKEN TAKEN: The Name-Tablet.
+
+> *Revised `passText`:* You tell him what you believe: a woman who sent a letter that started a war rather than accept an unwanted marriage is not one who stays a prisoner, and writing his name is not hope but the last obligation, to be findable. He writes his name. 'Take it to the physician. Tell her I will eat tomorrow.' You give the Name-Tablet to Maro.
+
+> *Original `failText`:* He sets the tablet down without writing. Name the one thing you have seen in the past hours that suggests she would act. He has been telling you about her. You should know.
+
+> *Revised `failText`:* He sets the tablet down unsigned. He has been telling you about her all afternoon, and you have not yet found the one thing in it that says she would act.
+
+
+### `tbs_c3a1`
+
+> *Original `desc`:* A warrior in black armour has been at the mountain road crossroads for three days, turning away all who approach. He disarmed two military delegations without effort. You are the third delegation — alone, without drawn steel. He is not mad. He is not cursed. He is weeping with the absolute attention of a man who has decided that grief is the only honest thing left to do.
+
+> *Revised `desc`:* At the mountain crossroads in Georgia, a warrior in black armour has turned back everyone who approached for three days, and disarmed two military delegations without effort. You are the third delegation, alone, with no steel drawn. He is not mad and not cursed. He is weeping with the whole attention of a man who has decided grief is the only honest thing left to do.
+
+> *Revised `hint`:* See what the man at the crossroads is asking for (WIS · Insight, DC 12).
+
+> *Original `passText`:* You sit down on the far side of the road and wait. You understand before speaking: a man who blocked a road for three days is not asking to be moved, he is asking to be seen. After an hour he speaks. You write what he says. He does not object. TOKEN GRANTED: Crossroads Inquiry.
+
+> *Revised `passText`:* You sit down on the far side of the road and wait. A man who blocks a road for three days is not asking to be moved; he is asking to be seen. After an hour he speaks, and you write down what he says. He does not object. You receive the Crossroads Inquiry.
+
+> *Original `failText`:* You speak first. He looks at you with the patience of a man who has turned down many approaches. You sit down instead and wait. You receive the inquiry at the afternoon bell.
+
+> *Revised `failText`:* You speak first, and he looks at you with the patience of a man who has refused many approaches. You sit and wait instead, and he does not speak until the afternoon bell.
+
+
+### `tbs_c3a2`
+
+> *Original `desc`:* On the road to Tbilisi with the inquiry in hand, a royal courier intercepts you. The court wants the warrior declared mad and the road cleared by force. The inquiry contradicts this — the warrior is coherent and has stated specific conditions. The courier wants you to summarize it as 'incoherent grief-speech.'
+
+> *Revised `desc`:* On the road to Tbilisi with the inquiry, a royal courier stops you. The court wants the warrior declared mad and the road cleared by force. The inquiry says otherwise: he is coherent and has named specific conditions. The courier wants you to report it as incoherent grief.
+
+> *Revised `hint`:* Persuade the courier the written record speaks for itself (CHA · Persuasion, DC 12).
+
+> *Original `passText`:* The warrior's conditions are specific and can be met; summarizing as madness closes the avenue. The courier accepts that a written record makes a verbal summary unnecessary.
+
+> *Revised `passText`:* You show him the conditions are specific and can be met, and that calling them madness closes the only way through. He accepts that a written record makes his spoken summary unnecessary.
+
+> *Original `failText`:* He files his own verbal report first. You file the inquiry alongside. Both reach the court. The verbal summary created a presumption you must now argue against.
+
+> *Revised `failText`:* He rides ahead and gives his spoken report first. Your inquiry reaches the court beside it, but now it has a presumption of madness to argue against.
+
+
+### `tbs_c3a3`
+
+> *Original `desc`:* At the Georgian court in Tbilisi, a military commander wants to use the inquiry to identify and conscript the warrior — a man who disarmed two military delegations without injury is valuable. The inquiry was gathered as a record of grief, not a military assessment.
+
+> *Revised `desc`:* At the court in Tbilisi a military commander wants the inquiry to find and conscript the warrior: a man who disarmed two delegations without wounding anyone is worth having. But the inquiry was taken as a record of grief, not a soldier's assessment.
+
+> *Revised `hint`:* See the use the commander means to make of it (WIS · Insight, DC 11).
+
+> *Original `passText`:* You see this before the commander does: the inquiry cannot be used as a scouting document without violating the terms under which the warrior spoke. You withhold the section on his fighting capability. The archive receives the complete document.
+
+> *Revised `passText`:* You see it before he asks: used as a scouting report, the inquiry would break the terms on which the warrior spoke. You keep the passage on his fighting out of the commander's copy. The archive will have the whole.
+
+> *Original `failText`:* The commander reads the full inquiry and adds a military note in the margin. It will travel to Weimar with both texts.
+
+> *Revised `failText`:* The commander reads the full inquiry and writes a military note in its margin. It will go to Weimar with both.
+
+
+### `tbs_c3a4`
+
+> *Original `desc`:* A court historian wants to use the inquiry as evidence that the warrior is a named casualty from a recent battle — grief with an assigned cause. The inquiry records what he said, not what caused it. Assigning a cause the warrior did not name violates the record.
+
+> *Revised `desc`:* A court historian wants the inquiry as proof that the warrior is a named casualty of a recent battle: grief with a cause attached. The inquiry records what he said, not what caused it, and a cause he did not name would falsify it.
+
+> *Revised `hint`:* Persuade the historian to leave the question open (CHA · Persuasion, DC 11).
+
+> *Original `passText`:* The historian receives a copy with the identity question explicitly unresolved. The archive holds more when it holds the ambiguity.
+
+> *Revised `passText`:* You persuade him that the archive holds more when it holds the doubt. He takes a copy with the warrior's identity marked unresolved.
+
+> *Original `failText`:* He adds an appendix identifying the warrior by inference. The inquiry travels with the appendix and the dissent.
+
+> *Revised `failText`:* He adds an appendix naming the warrior by inference. The inquiry travels on with the appendix and your written dissent.
+
+
+### `tbs_c3a5`
+
+> *Original `desc`:* Weimar Archive. Sweelinck reads the inquiry. 'He sat at a crossroads for three days and wept. He was not mad. He had conditions. The court wanted him declared mad because madness allows a different kind of response than grief does.' He considers the category.
+
+> *Revised `desc`:* In the Weimar archive, Archivus Sweelinck reads the inquiry. 'He sat at a crossroads for three days and wept. He was not mad. He had conditions. The court wanted him called mad because madness allows a different answer from the one grief does.' He considers where it belongs.
+
+> *Revised `hint`:* Tell Sweelinck what the inquiry records (INT · Investigation, DC 11).
+
+> *Original `passText`:* Sweelinck creates: Grief as Public Obstruction, First Entry. The Crossroads Inquiry: grief occupies public space with the full sincerity of a man who has nothing left to pretend with; the distinction between the cursed and the broken is the distinction the court must make before acting; the archive holds the statement of a man who asked to be seen, not moved.
+
+> *Revised `passText`:* You tell him it is the statement of a man who asked to be seen, not moved, and that the line between the cursed and the broken is one a court must draw before it acts. Sweelinck opens a new heading: Grief as Public Obstruction, first entry, the Crossroads Inquiry.
+
+> *Original `failText`:* Sweelinck files it under Unexplained Road Incidents. The document is accessible but the quality of the grief is lost in the category.
+
+> *Revised `failText`:* Sweelinck files it under unexplained road incidents. It can be found, but the grief is lost in the heading.
+
+
+### `tbs_c4a1`
+
+> *Original `desc`:* The princess's tower in Tbilisi, late afternoon. A smuggler carries a letter from the highest window to a champion she trusts. You intercept it. He does not argue. The letter is sealed, wrapped in oilskin. Brief. You do not know if delivering it will start a war or condemn the princess to a marriage she has already refused in the only way available to her.
+
+> *Revised `desc`:* Below the princess's tower in Tbilisi, late in the afternoon, a smuggler carries a letter from the highest window to a champion she trusts. You stop him, and he does not argue. The letter is sealed and wrapped in oilskin, and short. You do not know whether delivering it starts a war or leaves the princess to a marriage she has refused the only way she can.
+
+> *Revised `hint`:* Understand what the letter will do the moment it is read (WIS · Insight, DC 12).
+
+> *Original `passText`:* You understand what you hold: the sealed document that binds someone to an act of war the moment it is received. You carry it sealed toward the scholar in Aleppo who must receive it as a document, not an order. TOKEN GRANTED: The Nestan-Darejan Letter.
+
+> *Revised `passText`:* You see what you hold: a sealed letter that binds its reader to an act of war the moment it is opened. You carry it sealed toward the scholar in Aleppo, who must receive it as a document, not an order. You receive the Nestan-Darejan Letter.
+
+> *Original `failText`:* You hesitate long enough that the smuggler reappears with a second copy — she prepared for interception. You take both. The first is the original. The second complicates provenance.
+
+> *Revised `failText`:* You hesitate long enough for the smuggler to come back with a second copy; she had planned for interception. You take both. The first is the original, and the second muddies its provenance.
+
+
+### `tbs_c4a2`
+
+> *Original `desc`:* Between Tbilisi and Aleppo, a Mamluk checkpoint. The officer recognizes oilskin-wrapped letters as the format used for political communications across the Georgian-Mamluk border. He wants to open it.
+
+> *Revised `desc`:* South of Tbilisi, on the road to Aleppo, a Mamluk checkpoint stops you. The officer knows oilskin-wrapped letters: it is how political letters cross the Georgian-Mamluk border. He wants it opened.
+
+> *Revised `hint`:* Persuade the officer it is scholarship, not politics (CHA · Persuasion, DC 13).
+
+> *Original `passText`:* This is a scholarly courier carrying a case study in legal philosophy, not active political correspondence. The framing holds. The letter passes sealed.
+
+> *Revised `passText`:* You tell him you carry a case study in legal philosophy to a scholar, not live political correspondence. He accepts it, and the letter passes sealed.
+
+> *Original `failText`:* He opens it. He cannot read Georgian and seals it back, noting the language in his register. The letter travels with that notation.
+
+> *Revised `failText`:* He opens it, finds he cannot read Georgian, and seals it again, entering the language in his register. The letter goes on with that note against it.
+
+
+### `tbs_c4a3`
+
+> *Original `desc`:* In Aleppo, a legal philosopher has been waiting for exactly this kind of document. He reads the letter: the command that was simultaneously an act of love and a declaration of war. A Mamluk court official then wants the letter as diplomatic evidence of Georgian instability.
+
+> *Revised `desc`:* In the storytellers' quarter of Aleppo, a legal philosopher has been waiting for exactly such a document. He reads the letter: a command that was at once an act of love and a declaration of war. Then a Mamluk court official arrives and wants it as diplomatic evidence of Georgian instability.
+
+> *Revised `hint`:* Persuade the official the letter is philosophy, not diplomacy (CHA · Persuasion, DC 12).
+
+> *Original `passText`:* The letter is a philosophical document about the nature of command authority, not a diplomatic instrument; it goes to the archive, not the court. The official accepts the distinction with visible reluctance.
+
+> *Revised `passText`:* You argue that it is a document about the nature of command, not a diplomatic instrument, and it goes to the archive, not the court. The official accepts the distinction with visible reluctance.
+
+> *Original `failText`:* He claims diplomatic jurisdiction. The scholar files a counter-claim. The letter travels during the dispute and arrives with both claims attached.
+
+> *Revised `failText`:* He claims diplomatic jurisdiction and the scholar files a counter-claim. The letter travels while they dispute it, and arrives at Weimar with both claims attached.
+
+
+### `tbs_c4a4`
+
+> *Original `desc`:* A second Aleppo scholar — a theologian — argues the letter should be suppressed: a woman commanding her lover to commit murder is sin, not love. The letter should not be preserved.
+
+> *Revised `desc`:* A second Aleppo scholar, a theologian, says the letter should be suppressed: a woman commanding her lover to kill is sin, not love, and should not be kept.
+
+> *Revised `hint`:* Show the theologian that keeping is not endorsing (WIS · Insight, DC 11).
+
+> *Original `passText`:* The archive preserves the record of what happened, not a moral endorsement. Suppressing documents because they contain commands to sin destroys the record of every war started by a letter. He accepts the distinction between archiving and endorsing.
+
+> *Revised `passText`:* You tell him the archive keeps the record of what happened, not a blessing on it; suppress every letter that commands a sin and you lose the record of every war a letter began. He accepts the difference between keeping and approving.
+
+> *Original `failText`:* He attaches a theological caveat. The letter travels with both the analysis and the caveat.
+
+> *Revised `failText`:* He attaches a theological caveat, and the letter goes on with the analysis and the caveat both.
+
+
+### `tbs_c4a5`
+
+> *Original `desc`:* Weimar Archive. Sweelinck reads the letter and the scholar's analysis. 'She was imprisoned before a marriage she did not choose. She had one instrument: a letter commanding an act she knew would cost him everything. The letter created the war, the crime, and the love story simultaneously.'
+
+> *Revised `desc`:* In the Weimar archive, Archivus Sweelinck reads the letter and the scholar's analysis. 'She was shut in a tower before a marriage she did not choose. She had one instrument: a letter commanding an act she knew would cost him everything. The letter made the war, the crime and the love story all at once.'
+
+> *Revised `hint`:* Tell Sweelinck what kind of document the letter is (INT · Investigation, DC 11).
+
+> *Original `passText`:* Sweelinck creates: Command Documents That Create Their Own Consequences, First Entry. The Nestan-Darejan Letter: the command that was simultaneously an act of love and a declaration of war; the only form of authority available to the imprisoned; the archive holds the letter and notes that the consequences were intended, accepted, and irreversible at the moment of sealing.
+
+> *Revised `passText`:* You tell him it is the only authority the imprisoned had, a command whose consequences were intended, accepted and irreversible the moment it was sealed. Sweelinck opens a new heading: Command Documents That Create Their Own Consequences, first entry, the Nestan-Darejan Letter.
+
+> *Original `failText`:* Sweelinck files it under Correspondence — Political Letters. Accessible but without the specific category it earned.
+
+> *Revised `failText`:* Sweelinck files it under political correspondence. It can be found, but without the heading it earned.
+
+
+### `tbs_c5a1`
+
+> *Original `desc`:* Asmat has lived alone at the edge of Tariel's forest for two years. Not cursed, not compelled by any oath anyone witnessed. She stayed because someone had to, and no one else did. She needs a message carried deeper into the forest. She will not send it with anyone who does not understand why she is here.
+
+> *Revised `desc`:* At the edge of Tariel's forest, off the Georgian mountain road, Asmat has lived alone for two years: not cursed, not bound by any oath anyone heard. She stayed because someone had to and no one else did. She needs a message carried deeper into the forest, and she will not send it with anyone who does not understand why she is there.
+
+> *Revised `hint`:* Show Asmat you know waiting from watching (WIS · Insight, DC 11).
+
+> *Original `passText`:* You understand: not pity, recognition. She needs to see you understand the difference between waiting and watching. She gives you both the message and her written vigil record — 'Someone should know what two years at the edge of a forest produces.' TOKEN GRANTED: Asmat's Vigil Record.
+
+> *Revised `passText`:* It is recognition she wants, not pity, and you give it. She hands you the message and her written vigil record. 'Someone should know what two years at the edge of a forest produces.' You receive Asmat's Vigil Record.
+
+> *Original `failText`:* She gives you the message but not the record. 'Come back with what he says. Then I'll show you the record.'
+
+> *Revised `failText`:* She gives you the message but keeps the record. 'Come back with what he says. Then I'll show you.'
+
+
+### `tbs_c5a2`
+
+> *Original `desc`:* On the road toward Constantinople, a Byzantine scholar intercepts you at a waystation. He has heard of Asmat's vigil and wants to classify it as monastic vocation — the hesychast who chooses isolation in service of another's spiritual crisis. The vigil was not monastic. It was practical. She brought food and news.
+
+> *Revised `desc`:* At a waystation on the road toward Constantinople, a Byzantine scholar stops you. He has heard of Asmat's vigil and wants to class it as a monastic vocation, the hermit who chooses solitude for another's spiritual crisis. It was not monastic. It was practical: she brought food and news.
+
+> *Revised `hint`:* Persuade the scholar the vigil was labour, not vocation (CHA · Persuasion, DC 12).
+
+> *Original `passText`:* The hesychast classification erases the labor and elevates only the suffering. The scholar receives the record as a document of practical care, not spiritual vocation.
+
+> *Revised `passText`:* You show him that the hermit's reading erases the work and raises only the suffering. He takes the record as a document of practical care.
+
+> *Original `failText`:* He adds a monastic classification to his notes. The record travels with both readings.
+
+> *Revised `failText`:* He adds a monastic classification to his notes, and the record travels with both readings.
+
+
+### `tbs_c5a3`
+
+> *Original `desc`:* At the Byzantine court, a court lady wants the vigil record as legal evidence to argue for elevating servants who choose to stay beyond their obligation. The vigil record should not be used in a legal argument without Asmat's knowledge. It can be studied, not deployed.
+
+> *Revised `desc`:* At the Byzantine court, a lady of the court wants the vigil record as legal evidence, to argue for raising servants who stay beyond their obligation. It should not be used in a lawsuit without Asmat's knowledge. It can be studied, not deployed.
+
+> *Revised `hint`:* See what the court lady means to do with it (WIS · Insight, DC 12).
+
+> *Original `passText`:* The court lady accepts the boundary. She receives a copy for study. The original continues to Weimar.
+
+> *Revised `passText`:* You see where her argument leads and draw the line before she reaches it. She accepts it and takes a copy for study. The original goes on to Weimar.
+
+> *Original `failText`:* She presents the record at a court session before you can intervene. The archive receives the original before the session's conclusion.
+
+> *Revised `failText`:* She reads from the record at a court session before you can stop her. You get the original away to Weimar before the session ends.
+
+
+### `tbs_c5a4`
+
+> *Original `desc`:* A Byzantine archivist wants to file the vigil record under women's devotional literature — the same category as hagiographies of women who waited for martyred husbands. The vigil is a secular document, not a devotional one.
+
+> *Revised `desc`:* In the Galata scriptorium a Byzantine archivist wants to file the vigil record with women's devotional writing, beside the lives of women who waited for martyred husbands. The vigil is a secular document, not a devotional one.
+
+> *Revised `hint`:* Persuade the archivist it needs its own category (CHA · Persuasion, DC 11).
+
+> *Original `passText`:* The archivist creates a new category: Solitary Vigil Records — Practical Care Under Impossible Conditions. He files Asmat's record as its first entry.
+
+> *Revised `passText`:* The archivist opens a new category, Solitary Vigil Records: practical care under impossible conditions, and files Asmat's record as its first entry.
+
+> *Original `failText`:* He files it under devotional literature with a note questioning the classification. Sweelinck will refile it.
+
+> *Revised `failText`:* He files it with devotional writing, adding a note that questions the choice. Sweelinck will have to refile it.
+
+
+### `tbs_c5a5`
+
+> *Original `desc`:* Weimar Archive. Sweelinck reads the vigil record. 'She brought food and news for two years. She did not leave. She was not bound by oath. She stayed because someone had to, and she was there.'
+
+> *Revised `desc`:* In the Weimar archive, Archivus Sweelinck reads the vigil record. 'She brought food and news for two years. She did not leave. No oath held her. She stayed because someone had to, and she was there.'
+
+> *Revised `hint`:* Tell Sweelinck what the vigil was (INT · Investigation, DC 11).
+
+> *Original `passText`:* Sweelinck creates: Solitary Vigil Records — Sustained Witness in Impossible Conditions, First Entry. Asmat's Vigil: the person who remains when everyone with better options has left; care performed without witness, without reward, without the certainty of outcome; the archive names this witness as presence.
+
+> *Revised `passText`:* You tell him it is the record of the one who stays when everyone with better options has gone: care given without witness, reward or certainty. Sweelinck opens a new heading: Solitary Vigil Records, Sustained Witness in Impossible Conditions, first entry, Asmat's Vigil.
+
+> *Original `failText`:* Sweelinck files it under Women's Correspondence. The practical labor and the distinction are lost.
+
+> *Revised `failText`:* Sweelinck files it under women's correspondence, and the work and the distinction are both lost.
+
+### Hamlet's letter at `DNS`
+
+### `shk_05_act1`
+
+> *Original `desc`:* At the Birka landing, off a ship from Elsinore, you are handed the letter Hamlet wrote to Ophelia. It was for her alone, a declaration of love written in private. Her father Polonius read it aloud to King Claudius instead, and a private letter became a move in court politics.
+
+> *Revised `desc`:* On the dock below the Danish court, where the royal couriers sail, you are handed the letter Hamlet wrote to Ophelia. It was for her alone, a declaration of love written in private. Her father Polonius read it aloud to King Claudius instead, and a private letter became a move in court politics.
+
+
+### `shk_05_act2`
+
+> *Original `desc`:* Polonius has men watching the landing. He does not want the letter in an archive, where it would show that he read his daughter's private letter to the king and used Hamlet's love as evidence.
+
+> *Revised `desc`:* Polonius has men watching the dock. He does not want the letter in an archive, where it would show that he read his daughter's private letter to the king and used Hamlet's love as evidence.
+
+> *Original `passText`:* You go out with the fish carts while the watchers count passengers. The letter stays inside your coat.
+
+> *Revised `passText`:* You go out with the courier's porters while the watchers count passengers. The letter stays inside your coat.
+
+
+### `shk_05_act3`
+
+> *Original `desc`:* Ophelia came over on the same ship and waits by the boathouse. The letter is hers, and she has to choose to let it go: to let it become a record of what the court did with it, not a keepsake. You have to show her that the archive keeping her hurt is kinder than her carrying it alone.
+
+> *Revised `desc`:* Ophelia waits by the boathouse at the end of the dock. The letter is hers, and she has to choose to let it go: to let it become a record of what the court did with it, not a keepsake. You have to show her that the archive keeping her hurt is kinder than her carrying it alone.
 
 
 ---
